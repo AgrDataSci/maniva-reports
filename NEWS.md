@@ -1,3 +1,8 @@
+# maniva-reports (development)
+
+- A request for an analysis, not a report, goes to tricot-analysis-workflows, which delivers a zipped project in the template-repo-data-analysis layout. `SKILL.md` and `AGENTS.md` say so in one line each, so an agent that loads this skill directly still hands over.
+- `tests/check-report.py` packs the report folder into `output/<folder>.zip` and lists it with the PDF and the Word file, so the folder reaches the user as one file. Step 9 of `SKILL.md` delivered the folder before, but the check did not list it. Point to the folder instead when the user works in a clone of this repository. Zips are ignored by git.
+
 # maniva-reports 0.2.0 (2026-11-23)
 
 - Page numbers in the contents of every report type. Chrome has no `target-counter()`, so the renderers print twice. The Python renderer reads the named destinations of the first print, the R renderer finds each heading in the page text with pdftools. Contents entries link to their sections. Headings with a page break before them are now listed too.

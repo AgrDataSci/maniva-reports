@@ -17,8 +17,12 @@ Logos the team can place on a report, one name per organisation in lowercase wit
 | `cgiar-digital-transformation` | CGIAR Digital Transformation, which maniva is developed under | Reports and material produced through maniva | Traced from a PNG supplied by the team, 2026 |
 | `pabra` | Pan-Africa Bean Research Alliance | PABRA reports | Traced from a PNG supplied by the team, 2026 |
 | `pabra-30-years` | PABRA with the badge of its 30 years | PABRA material of the anniversary | Traced from a PNG supplied by the team, 2026 |
+| `worldveg.png` | World Vegetable Center, round mark with "WorldVeg" | White pages, reports with WorldVeg as data producer or partner | PNG supplied by the team, December 2026, white margin trimmed. 180 pixels high, so keep it small until WorldVeg sends a vector file |
+| `norway.png` | Norway, the flag mark with "Norway", the funder mark of the Norwegian government, transparent background | Any light background, reports on work Norway funds, directly or through Norad or the Crop Trust | PNG supplied by the team, December 2026, transparent margin trimmed |
 
 Every mark comes in three files. SVG is the vector the PDF renderer uses. PDF is the same vector for other tools, such as Word, PowerPoint or InDesign. PNG is 400 pixels high and goes in the Word version of a report. White variants exist only as PNG, with a transparent background.
+
+`worldveg` and `norway` exist only as PNG until their organisations send vector files. The PDF renderer takes a PNG path in `report.yml` as it takes an SVG.
 
 Traced logos were turned from pixels into vector shapes by colour, so they scale but lose fine detail. Replace them with the official vector file when the organisation sends one.
 
