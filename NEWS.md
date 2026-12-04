@@ -1,5 +1,6 @@
 # maniva-reports (development)
 
+- New logos for partners of the BOLD work in Ecuador, IICA, INIAP and NMBU, and the Crop Trust in colour (`crop-trust`). `crop-trust-white` now comes from the high-resolution horizontal negative logo, as SVG, PDF and PNG.
 - A request for an analysis, not a report, goes to tricot-analysis-workflows, which delivers a zipped project in the template-repo-data-analysis layout. `SKILL.md` and `AGENTS.md` say so in one line each, so an agent that loads this skill directly still hands over.
 - `tests/check-report.py` packs the report folder into `output/<folder>.zip` and lists it with the PDF and the Word file, so the folder reaches the user as one file. Step 9 of `SKILL.md` delivered the folder before, but the check did not list it. Point to the folder instead when the user works in a clone of this repository. Zips are ignored by git.
 
