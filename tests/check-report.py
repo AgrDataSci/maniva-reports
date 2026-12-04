@@ -7,14 +7,15 @@ Why
     before it offers a link, and that checks tell descriptive screening from validated analysis.
     This script lists the files that exist, so the assistant links only those, and runs the
     mechanical part of the checklist in docs/report-standard.md. Looking at every page stays a
-    human and assistant task.
+    human and assistant task. It also packs the report folder into one zip, so the folder reaches
+    the user as a single file, the way tricot-analysis-workflows delivers an analysis project.
 
 Usage, from the repository root
     python3 tests/check-report.py reports/<folder> [settings.yml]
 
 Exit status 1 when a check fails. Print the "Deliver" list to the user, nothing else.
 """
-import glob, json, os, re, subprocess, sys
+import glob, json, os, re, subprocess, sys, zipfile
 import yaml
 
 report = os.path.abspath(sys.argv[1])
@@ -79,6 +80,23 @@ if os.path.exists(pdf):
         n = len(re.findall(r'(?<![\w])' + re.escape(bad) + r'(?![\w])', txt))
         if n:
             fail(f'"{bad}" appears {n} times in the PDF text. A value or a template field did not resolve.')
+
+# 6. the report folder as one zip, written to output/ and offered with the PDF and Word file.
+# The folder holds no participant-level data (AGENTS.md), so the zip carries none. Local clutter
+# and earlier zips stay out.
+skip_dirs = {'__pycache__', '.Rproj.user', '.git'}
+skip_files = {'.DS_Store', '.Rhistory', '.RData', '.Rapp.history'}
+folder = os.path.basename(report)
+zpath = os.path.join(out, folder + '.zip')
+with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED) as z:
+    for root, dirs, files in os.walk(report):
+        dirs[:] = sorted(d for d in dirs if d not in skip_dirs)
+        for f in sorted(files):
+            if f in skip_files or f.endswith(('.pyc', '.zip')):
+                continue
+            path = os.path.join(root, f)
+            z.write(path, os.path.join(folder, os.path.relpath(path, report)))
+deliver.append(zpath)
 
 print('Checks failed:' if fails else 'All checks passed.')
 for m in fails: print('  FAIL ', m)
