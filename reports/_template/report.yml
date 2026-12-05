@@ -36,6 +36,7 @@ colophon:
   handle: ""                # CGSpace handle, empty until issued
   licence: "CC BY 4.0"
   ai_statement: ""          # added after the standard statement of template/colophon.yml
+  generated_by: ""          # only for a report in another language, a translation of the statement that keeps "maniva (de Sousa et al. 2026)"
 
 approved: false             # true once the authors approve, which changes the statement in the colophon
 

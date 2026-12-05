@@ -30,6 +30,9 @@ render_report = function(report) {
   # 1b. tables inserted from result files, <!-- insert: output/tables/<file>.csv -->
   lines = insert_tables(lines, report)
 
+  # 1c. every report cites maniva, the statement and the reference (template/colophon.yml)
+  lines = cite_maniva(lines, cfg, read_colophon(cfg))
+
   # 2. markdown to HTML
   body = commonmark::markdown_html(paste(lines, collapse = "\n"), extensions = TRUE)
 
@@ -181,7 +184,7 @@ render_report = function(report) {
 
   # 9. colophon and contents, annual type only
   front = ""
-  shared = yaml::read_yaml(file.path("template", "colophon.yml"))
+  shared = read_colophon(cfg)
   if (annual) {
     co = cfg$colophon
     ff = file.path(report, "output", "tables", "funders.csv")
@@ -271,6 +274,51 @@ render_report = function(report) {
 }
 
 
+#' Shared colophon text, with the statement in the language of the report
+#'
+#' A report in another language sets colophon.generated_by in report.yml to a translation of the
+#' statement. It must keep the in-text citation of maniva as written, or the renderer stops.
+read_colophon = function(cfg) {
+
+  shared = yaml::read_yaml(file.path("template", "colophon.yml"))
+  own = cfg$colophon$generated_by
+  if (!is.null(own) && nzchar(own)) {
+    if (!grepl(shared$maniva_intext, own, fixed = TRUE)) {
+      stop("colophon.generated_by in report.yml must keep \"", shared$maniva_intext, "\" as written")
+    }
+    shared$generated_by = own
+  }
+  shared
+
+}
+
+
+#' Cite maniva in the text of every report
+#'
+#' Every report generated with maniva-reports states that it was generated with AI through
+#' maniva and cites it. The colophon of an annual report prints the statement, so the other
+#' types get it as a short section before the references. Every type lists the maniva reference,
+#' added here when the authors have not listed it. A reference list is created when the text
+#' has none.
+cite_maniva = function(lines, cfg, shared) {
+
+  if (!any(grepl("^## +References\\s*$", lines))) lines = c(lines, "", "## References", "")
+  if (!identical(cfg$type, "annual") && !any(grepl(shared$maniva_intext, lines, fixed = TRUE))) {
+    stmt = gsub("\\s+", " ", trimws(paste(shared$generated_by,
+                                         if (isTRUE(cfg$approved)) shared$reviewed else shared$not_reviewed,
+                                         if (is.null(cfg$level_text)) "" else cfg$level_text)))
+    at = grep("^## +References\\s*$", lines)[1] - 1
+    lines = append(lines, c("## Use of artificial intelligence", "", stmt, ""), after = at)
+  }
+  if (!any(grepl(shared$maniva_doi, lines, fixed = TRUE))) {
+    at = grep("^## +References\\s*$", lines)[1]
+    lines = append(lines, c("", paste0("- ", trimws(shared$maniva_citation))), after = at)
+  }
+  lines
+
+}
+
+
 #' Analysis level of a report and its colophon text
 #'
 #' From analysis_level in report.yml, else output/preflight.json written by tests/preflight.py,
@@ -296,7 +344,7 @@ with_analysis_level = function(cfg, report) {
 render_docx = function(report, cfg, lines, out_docx) {
 
   annual = identical(cfg$type, "annual")
-  shared = yaml::read_yaml(file.path("template", "colophon.yml"))
+  shared = read_colophon(cfg)
   page = "\n```{=openxml}\n<w:p><w:r><w:br w:type=\"page\"/></w:r></w:p>\n```\n"
   md = paste(lines, collapse = "\n")
   split_figs = regmatches(md, gregexpr("<!-- split -->\\s*!\\[[^]]*\\]\\(([^)]+)\\)", md, perl = TRUE))[[1]]

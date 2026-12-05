@@ -1,5 +1,10 @@
 # maniva-reports (development)
 
+- Every report cites maniva, whatever its type, length or language. The statement of `template/colophon.yml` now opens with "This report was generated with artificial intelligence through maniva (de Sousa et al. 2026), an open commons of evidence, protocols, data and analysis for agricultural research, following the maniva-reports standard." A new "Cite maniva" section in `SKILL.md`, and `AGENTS.md`, the report standards and the templates say so.
+- The R renderer adds the statement as a section before the references in technical reports, keeps it in the colophon of annual reports, and adds the maniva reference to every reference list that lacks it (`cite_maniva()`). A report in another language sets `colophon.generated_by` to a translation, which must keep "maniva (de Sousa et al. 2026)" as written (`read_colophon()`).
+- `tests/check-report.py` fails a report whose PDF or Word file lacks the statement or the maniva DOI.
+- The India, Tanzania and synthetic examples re-rendered with the new statement. The India technical report gains the section and the reference in `content/report.md`.
+
 - New logos for partners of the BOLD work in Ecuador, IICA, INIAP and NMBU, and the Crop Trust in colour (`crop-trust`). `crop-trust-white` now comes from the high-resolution horizontal negative logo, as SVG, PDF and PNG.
 - A request for an analysis, not a report, goes to tricot-analysis-workflows, which delivers a zipped project in the template-repo-data-analysis layout. `SKILL.md` and `AGENTS.md` say so in one line each, so an agent that loads this skill directly still hands over.
 - `tests/check-report.py` packs the report folder into `output/<folder>.zip` and lists it with the PDF and the Word file, so the folder reaches the user as one file. Step 9 of `SKILL.md` delivered the folder before, but the check did not list it. Point to the folder instead when the user works in a clone of this repository. Zips are ignored by git.

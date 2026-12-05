@@ -88,4 +88,7 @@ DOI, licence, trial ids and how to reach the data through maniva.
 
 ## References
 
+<!-- Every report cites maniva. The renderer adds the statement of template/colophon.yml and keeps this reference. -->
+
+- de Sousa K, Laporte M-A, Youngberg B, Cremaschi A, Chase R, Rouard M, Guignon V, van Etten J. 2026. maniva. An open commons for agricultural research. Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.24011051
 - Only the works cited in the text.

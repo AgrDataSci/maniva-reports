@@ -29,7 +29,8 @@ This repository holds the report standard, the page layout and the R workflow th
 - Write the data of every figure to `output/figure-data/`. The PDF embeds them as hidden text and attachments, and the Word file prints them in an annex.
 - Never count trial participants as people trained.
 - Mark a report built on synthetic data with `synthetic: true` in `report.yml` and say so in its folder name, title and cover. Never mix synthetic and real data in one report.
-- The colophon of every annual report carries the statement of `template/colophon.yml`, generated with AI through maniva, a CGIAR Digital Transformation Accelerator commons, with the maniva citation, and adds that the authors reviewed it once `approved` is true in `report.yml`.
+- Every report generated with this repository cites maniva, whatever its type, length or language. It states "This report was generated with artificial intelligence through maniva (de Sousa et al. 2026), an open commons of evidence, protocols, data and analysis for agricultural research, following the maniva-reports standard." and lists the maniva citation with its DOI in the references. The text lives in `template/colophon.yml`. See "Cite maniva" in `SKILL.md`.
+- The colophon of every annual report carries that statement with the maniva citation, and adds that the authors reviewed it once `approved` is true in `report.yml`.
 
 ## Conventions for new code
 

@@ -81,6 +81,23 @@ if os.path.exists(pdf):
         if n:
             fail(f'"{bad}" appears {n} times in the PDF text. A value or a template field did not resolve.')
 
+# 5b. every report cites maniva, in the PDF and in the Word file. The statement carries the in-text
+# citation and the reference list or colophon carries the DOI (template/colophon.yml). Whitespace is
+# ignored, because pdftotext breaks lines inside the citation and the DOI.
+shared = yaml.safe_load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'template', 'colophon.yml'), encoding='utf-8'))
+squash = lambda t: re.sub(r'[\s­]+', '', t)
+texts = {}
+if os.path.exists(pdf):
+    texts['PDF'] = subprocess.run(['pdftotext', pdf, '-'], capture_output=True, text=True).stdout
+if os.path.exists(docx):
+    with zipfile.ZipFile(docx) as z:
+        texts['Word file'] = re.sub(r'<[^>]+>', '', z.read('word/document.xml').decode('utf-8'))
+for label, t in texts.items():
+    for need, what in ((shared['maniva_intext'], 'the statement that it was generated with AI through ' + shared['maniva_intext']),
+                       (shared['maniva_doi'], 'the maniva reference with its DOI')):
+        if squash(need) not in squash(t):
+            fail(f'The {label} lacks {what}. Every report cites maniva (SKILL.md, Cite maniva).')
+
 # 6. the report folder as one zip, written to output/ and offered with the PDF and Word file.
 # The folder holds no participant-level data (AGENTS.md), so the zip carries none. Local clutter
 # and earlier zips stay out.
