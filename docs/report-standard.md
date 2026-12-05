@@ -57,7 +57,8 @@ Keep this order. Leave a section out only when the data cannot support it, and s
 | Limitations and next steps | What the results cannot support, what to change next season, and what the team will do with the results | Limits listed in each decision record |
 | Data availability | Where the data are, the licence, the DOI and how to reach them through maniva | CITATION.cff of tricot-data |
 | Contributors and acknowledgements | Names, affiliations and roles from the trial metadata, funders with grant numbers | `metadata$contributors` and `metadata$funder` of each trial |
-| References | Only works cited in the text | |
+| Use of artificial intelligence | That the report was generated with AI through maniva, with the in-text citation, in the language of the report, and the analysis level | Model statement in `template/colophon.yml`, added by the renderer |
+| References | Only works cited in the text, always with the maniva citation | `template/colophon.yml` |
 
 Add a section on climate or environment when the report links trials with weather or soil data. Follow `decisions/climate-environment.md` and the environment-data layer for it.
 
@@ -110,3 +111,4 @@ The decision records in tricot-analysis-workflows govern. These are the points a
 8. Every page of the PDF was looked at. No table row is cut, no label overlaps, no figure is unreadable in greyscale.
 9. The cover says draft until the authors approve and the R scripts have run.
 10. The data statement gives the DOI, the licence and the path to the files.
+11. The report cites maniva. The PDF and the Word file say, in the language of the report, that it was generated with AI through maniva with an in-text citation, and list the maniva citation with its DOI. `tests/check-report.py` checks the DOI.

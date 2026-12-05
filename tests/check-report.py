@@ -81,6 +81,24 @@ if os.path.exists(pdf):
         if n:
             fail(f'"{bad}" appears {n} times in the PDF text. A value or a template field did not resolve.')
 
+# 5b. every report cites maniva, in the PDF and in the Word file. The maniva reference with its DOI
+# must be there in every language. The statement is a model that the agent may translate or
+# reword, so its English wording only raises a note. Whitespace is ignored, because pdftotext
+# breaks lines inside the citation and the DOI.
+shared = yaml.safe_load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'template', 'colophon.yml'), encoding='utf-8'))
+squash = lambda t: re.sub(r'[\s­]+', '', t)
+texts = {}
+if os.path.exists(pdf):
+    texts['PDF'] = subprocess.run(['pdftotext', pdf, '-'], capture_output=True, text=True).stdout
+if os.path.exists(docx):
+    with zipfile.ZipFile(docx) as z:
+        texts['Word file'] = re.sub(r'<[^>]+>', '', z.read('word/document.xml').decode('utf-8'))
+for label, t in texts.items():
+    if squash(shared['maniva_doi']) not in squash(t):
+        fail(f'The {label} lacks the maniva reference with its DOI. Every report cites maniva (SKILL.md, Cite maniva).')
+    elif squash(shared['maniva_intext']) not in squash(t) and not (cfg.get('colophon') or {}).get('generated_by'):
+        notes.append(f'The {label} has the maniva reference but not the English statement. Check that it says, in its own language, that the report was generated with AI through maniva and cites it.')
+
 # 6. the report folder as one zip, written to output/ and offered with the PDF and Word file.
 # The folder holds no participant-level data (AGENTS.md), so the zip carries none. Local clutter
 # and earlier zips stay out.

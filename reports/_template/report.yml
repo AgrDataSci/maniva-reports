@@ -14,7 +14,7 @@ authors: []
 institutions: []
 
 theme: cgiar
-logos: []        # for example ../../logos/cgiar.svg, see logos/README.md, or files the authors supply
+logos: []        # ids of logos/registry.json, such as cgiar, or paths such as ../../logos/cgiar.svg, or files the authors supply. See logos/README.md
 boundaries: null # path to an official boundary file for the map, when one is required
 
 # Three to five headline numbers for the cover, from output/overview.csv.
@@ -36,6 +36,7 @@ colophon:
   handle: ""                # CGSpace handle, empty until issued
   licence: "CC BY 4.0"
   ai_statement: ""          # added after the standard statement of template/colophon.yml
+  generated_by: ""          # the statement in the language of the report, modelled on template/colophon.yml, citing maniva
 
 approved: false             # true once the authors approve, which changes the statement in the colophon
 

@@ -1,0 +1,909 @@
+{
+  "schema_version": "1.0.0",
+  "updated": "2026-12-05",
+  "description": "Logos of the organisations that may appear on a maniva report. Institutions hold variants, variants hold files. The marks belong to their organisations and are not covered by the licence of this repository.",
+  "institutions": [
+    {
+      "id": "cgiar",
+      "name": "CGIAR",
+      "aliases": [
+        "CGIAR System Organization"
+      ],
+      "category": "cgiar",
+      "status": "current",
+      "replaced_by": null,
+      "variants": [
+        {
+          "id": "cgiar",
+          "label": "With the tagline \"Science for a food-secure future\"",
+          "status": "current",
+          "background": "light",
+          "vector_type": "extracted",
+          "canonical": "svg",
+          "files": {
+            "svg": "cgiar.svg",
+            "pdf": "cgiar.pdf",
+            "png": "cgiar.png"
+          },
+          "aspect": 2.3,
+          "png_height": 400,
+          "png_transparent": true,
+          "optical_scale": 1.0,
+          "source": "CGIAR Portfolio Narrative 2025, cover"
+        },
+        {
+          "id": "cgiar-no-tagline",
+          "label": "Without the tagline, for small sizes",
+          "status": "current",
+          "background": "light",
+          "vector_type": "extracted",
+          "canonical": "svg",
+          "files": {
+            "svg": "cgiar-no-tagline.svg",
+            "pdf": "cgiar-no-tagline.pdf",
+            "png": "cgiar-no-tagline.png"
+          },
+          "aspect": 2.69,
+          "png_height": 400,
+          "png_transparent": true,
+          "optical_scale": 1.0,
+          "source": "CGIAR Portfolio Narrative 2025, cover"
+        },
+        {
+          "id": "cgiar-white",
+          "label": "Reversed, for dark covers and bands",
+          "status": "current",
+          "background": "dark",
+          "vector_type": "raster",
+          "canonical": "png",
+          "files": {
+            "png": "cgiar-white.png"
+          },
+          "aspect": 2.55,
+          "png_height": 203,
+          "png_transparent": true,
+          "optical_scale": 1.0,
+          "source": "Name tag of the Opportunity Crops India Workshop, 2026",
+          "note": "203 pixels high, cut from a name tag. Keep it small until CGIAR sends a vector file"
+        }
+      ]
+    },
+    {
+      "id": "cgiar-digital-transformation",
+      "name": "CGIAR Digital Transformation",
+      "aliases": [
+        "DTA",
+        "Digital Transformation Accelerator",
+        "CGIAR Digital Transformation Accelerator"
+      ],
+      "category": "cgiar-programme",
+      "status": "current",
+      "replaced_by": null,
+      "variants": [
+        {
+          "id": "cgiar-digital-transformation",
+          "label": "Lockup with the CGIAR mark",
+          "status": "current",
+          "background": "light",
+          "vector_type": "traced",
+          "canonical": "svg",
+          "files": {
+            "svg": "cgiar-digital-transformation.svg",
+            "pdf": "cgiar-digital-transformation.pdf",
+            "png": "cgiar-digital-transformation.png"
+          },
+          "aspect": 2.89,
+          "png_height": 400,
+          "png_transparent": true,
+          "optical_scale": 1.0,
+          "source": "Traced from a PNG supplied by the team, 2026",
+          "use": "Reports and material produced through maniva"
+        }
+      ]
+    },
+    {
+      "id": "alliance-bioversity-ciat",
+      "name": "Alliance of Bioversity International and CIAT",
+      "aliases": [
+        "Alliance",
+        "Bioversity International",
+        "CIAT",
+        "IPGRI",
+        "International Plant Genetic Resources Institute",
+        "International Center for Tropical Agriculture"
+      ],
+      "category": "cgiar-centre",
+      "status": "current",
+      "replaced_by": null,
+      "note": "In the text of a report, use the legal name, Bioversity International (IPGRI) or CIAT",
+      "variants": [
+        {
+          "id": "alliance-bioversity-ciat",
+          "label": "Current mark",
+          "status": "current",
+          "background": "light",
+          "vector_type": "extracted",
+          "canonical": "svg",
+          "files": {
+            "svg": "alliance-bioversity-ciat.svg",
+            "pdf": "alliance-bioversity-ciat.pdf",
+            "png": "alliance-bioversity-ciat.png"
+          },
+          "aspect": 1.88,
+          "png_height": 400,
+          "png_transparent": false,
+          "optical_scale": 1.0,
+          "source": "CGIAR Portfolio Narrative 2025, back cover"
+        },
+        {
+          "id": "alliance-bioversity-ciat-white",
+          "label": "Reversed, for dark covers and bands",
+          "status": "current",
+          "background": "dark",
+          "vector_type": "raster",
+          "canonical": "png",
+          "files": {
+            "png": "alliance-bioversity-ciat-white.png"
+          },
+          "aspect": 1.89,
+          "png_height": 244,
+          "png_transparent": true,
+          "optical_scale": 1.0,
+          "source": "Name tag of the Opportunity Crops India Workshop, 2026",
+          "note": "244 pixels high, cut from a name tag. Keep it small until the Alliance sends a vector file"
+        }
+      ]
+    },
+    {
+      "id": "africarice",
+      "name": "AfricaRice",
+      "aliases": [
+        "Africa Rice Center"
+      ],
+      "category": "cgiar-centre",
+      "status": "current",
+      "replaced_by": null,
+      "variants": [
+        {
+          "id": "africarice",
+          "label": "Current mark",
+          "status": "current",
+          "background": "light",
+          "vector_type": "extracted",
+          "canonical": "svg",
+          "files": {
+            "svg": "africarice.svg",
+            "pdf": "africarice.pdf",
+            "png": "africarice.png"
+          },
+          "aspect": 1.29,
+          "png_height": 400,
+          "png_transparent": false,
+          "optical_scale": 1.0,
+          "source": "CGIAR Portfolio Narrative 2025, back cover"
+        }
+      ]
+    },
+    {
+      "id": "cifor",
+      "name": "Center for International Forestry Research",
+      "aliases": [
+        "CIFOR"
+      ],
+      "category": "cgiar-centre",
+      "status": "historical",
+      "replaced_by": "landscape-alliance",
+      "variants": [
+        {
+          "id": "cifor",
+          "label": "Current mark",
+          "status": "current",
+          "background": "light",
+          "vector_type": "extracted",
+          "canonical": "svg",
+          "files": {
+            "svg": "cifor.svg",
+            "pdf": "cifor.pdf",
+            "png": "cifor.png"
+          },
+          "aspect": 1.05,
+          "png_height": 400,
+          "png_transparent": false,
+          "optical_scale": 1.0,
+          "source": "CGIAR Portfolio Narrative 2025, back cover"
+        }
+      ]
+    },
+    {
+      "id": "world-agroforestry",
+      "name": "World Agroforestry",
+      "aliases": [
+        "ICRAF",
+        "International Centre for Research in Agroforestry"
+      ],
+      "category": "cgiar-centre",
+      "status": "historical",
+      "replaced_by": "landscape-alliance",
+      "variants": [
+        {
+          "id": "world-agroforestry",
+          "label": "Current mark",
+          "status": "current",
+          "background": "light",
+          "vector_type": "extracted",
+          "canonical": "svg",
+          "files": {
+            "svg": "world-agroforestry.svg",
+            "pdf": "world-agroforestry.pdf",
+            "png": "world-agroforestry.png"
+          },
+          "aspect": 1.0,
+          "png_height": 400,
+          "png_transparent": false,
+          "optical_scale": 1.0,
+          "source": "CGIAR Portfolio Narrative 2025, back cover"
+        }
+      ]
+    },
+    {
+      "id": "landscape-alliance",
+      "name": "Landscape Alliance",
+      "aliases": [
+        "CIFOR-ICRAF",
+        "CIFOR & ICRAF in action"
+      ],
+      "category": "cgiar-centre",
+      "status": "current",
+      "replaced_by": null,
+      "note": "Operating name of CIFOR and ICRAF since June 2026. Only raster files so far, see the requests in logos/README.md",
+      "variants": [
+        {
+          "id": "landscape-alliance",
+          "label": "Stacked mark with \"CIFOR & ICRAF in action\"",
+          "status": "current",
+          "background": "light",
+          "vector_type": "raster",
+          "canonical": "png",
+          "files": {
+            "png": "landscape-alliance.png"
+          },
+          "aspect": 0.85,
+          "png_height": 459,
+          "png_transparent": false,
+          "optical_scale": 1.35,
+          "source": "JPEG supplied by the team, December 2026, white margin trimmed and saved as PNG",
+          "note": "459 pixels high, from a small JPEG with a white background. Keep it small until Landscape Alliance sends a vector file"
+        },
+        {
+          "id": "landscape-alliance-white",
+          "label": "Horizontal mark for dark backgrounds, light text",
+          "status": "current",
+          "background": "dark",
+          "vector_type": "raster",
+          "canonical": "png",
+          "files": {
+            "png": "landscape-alliance-white.png"
+          },
+          "aspect": 3.94,
+          "png_height": 400,
+          "png_transparent": true,
+          "optical_scale": 1.0,
+          "source": "PNG supplied by the team, December 2026, 3413 by 866 pixels, reduced to 400 pixels high"
+        }
+      ]
+    },
+    {
+      "id": "cimmyt",
+      "name": "International Maize and Wheat Improvement Center",
+      "aliases": [
+        "CIMMYT"
+      ],
+      "category": "cgiar-centre",
+      "status": "current",
+      "replaced_by": null,
+      "variants": [
+        {
+          "id": "cimmyt",
+          "label": "Current mark",
+          "status": "current",
+          "background": "light",
+          "vector_type": "extracted",
+          "canonical": "svg",
+          "files": {
+            "svg": "cimmyt.svg",
+            "pdf": "cimmyt.pdf",
+            "png": "cimmyt.png"
+          },
+          "aspect": 1.8,
+          "png_height": 400,
+          "png_transparent": false,
+          "optical_scale": 1.0,
+          "source": "CGIAR Portfolio Narrative 2025, back cover"
+        },
+        {
+          "id": "cimmyt-previous",
+          "label": "Earlier mark with the full name in one line",
+          "status": "historical",
+          "background": "light",
+          "vector_type": "vector",
+          "canonical": "svg",
+          "files": {
+            "svg": "cimmyt-previous.svg",
+            "pdf": "cimmyt-previous.pdf",
+            "png": "cimmyt-previous.png"
+          },
+          "aspect": 4.06,
+          "png_height": 400,
+          "png_transparent": true,
+          "optical_scale": 1.0,
+          "source": "Vector file supplied by the team, 2026",
+          "use": "Only where the earlier mark is asked for"
+        }
+      ]
+    },
+    {
+      "id": "cip",
+      "name": "International Potato Center",
+      "aliases": [
+        "CIP",
+        "Centro Internacional de la Papa"
+      ],
+      "category": "cgiar-centre",
+      "status": "current",
+      "replaced_by": null,
+      "variants": [
+        {
+          "id": "cip",
+          "label": "Current mark with \"A CGIAR Research Center\"",
+          "status": "current",
+          "background": "light",
+          "vector_type": "extracted",
+          "canonical": "svg",
+          "files": {
+            "svg": "cip.svg",
+            "pdf": "cip.pdf",
+            "png": "cip.png"
+          },
+          "aspect": 2.1,
+          "png_height": 400,
+          "png_transparent": false,
+          "optical_scale": 1.0,
+          "source": "CGIAR Portfolio Narrative 2025, back cover"
+        },
+        {
+          "id": "cip-without-tagline",
+          "label": "Without the CGIAR line, transparent background",
+          "status": "current",
+          "background": "light",
+          "vector_type": "vector",
+          "canonical": "svg",
+          "files": {
+            "svg": "cip-without-tagline.svg",
+            "pdf": "cip-without-tagline.pdf",
+            "png": "cip-without-tagline.png"
+          },
+          "aspect": 2.6,
+          "png_height": 400,
+          "png_transparent": true,
+          "optical_scale": 1.0,
+          "source": "Vector file supplied by the team, 2026"
+        }
+      ]
+    },
+    {
+      "id": "icarda",
+      "name": "International Center for Agricultural Research in the Dry Areas",
+      "aliases": [
+        "ICARDA"
+      ],
+      "category": "cgiar-centre",
+      "status": "current",
+      "replaced_by": null,
+      "variants": [
+        {
+          "id": "icarda",
+          "label": "Current mark",
+          "status": "current",
+          "background": "light",
+          "vector_type": "extracted",
+          "canonical": "svg",
+          "files": {
+            "svg": "icarda.svg",
+            "pdf": "icarda.pdf",
+            "png": "icarda.png"
+          },
+          "aspect": 2.96,
+          "png_height": 400,
+          "png_transparent": false,
+          "optical_scale": 1.0,
+          "source": "CGIAR Portfolio Narrative 2025, back cover"
+        }
+      ]
+    },
+    {
+      "id": "icrisat",
+      "name": "International Crops Research Institute for the Semi-Arid Tropics",
+      "aliases": [
+        "ICRISAT"
+      ],
+      "category": "cgiar-centre",
+      "status": "current",
+      "replaced_by": null,
+      "variants": [
+        {
+          "id": "icrisat",
+          "label": "Current mark",
+          "status": "current",
+          "background": "light",
+          "vector_type": "raster-in-svg",
+          "canonical": "png",
+          "files": {
+            "svg": "icrisat.svg",
+            "pdf": "icrisat.pdf",
+            "png": "icrisat.png"
+          },
+          "aspect": 2.76,
+          "png_height": 400,
+          "png_transparent": false,
+          "optical_scale": 1.0,
+          "source": "CGIAR Portfolio Narrative 2025, back cover",
+          "note": "The SVG and PDF hold a 321-pixel image, not vector shapes. Keep it small until ICRISAT sends a vector file"
+        }
+      ]
+    },
+    {
+      "id": "ifpri",
+      "name": "International Food Policy Research Institute",
+      "aliases": [
+        "IFPRI"
+      ],
+      "category": "cgiar-centre",
+      "status": "current",
+      "replaced_by": null,
+      "variants": [
+        {
+          "id": "ifpri",
+          "label": "Current mark",
+          "status": "current",
+          "background": "light",
+          "vector_type": "extracted",
+          "canonical": "svg",
+          "files": {
+            "svg": "ifpri.svg",
+            "pdf": "ifpri.pdf",
+            "png": "ifpri.png"
+          },
+          "aspect": 1.85,
+          "png_height": 400,
+          "png_transparent": false,
+          "optical_scale": 1.0,
+          "source": "CGIAR Portfolio Narrative 2025, back cover"
+        }
+      ]
+    },
+    {
+      "id": "iita",
+      "name": "International Institute of Tropical Agriculture",
+      "aliases": [
+        "IITA"
+      ],
+      "category": "cgiar-centre",
+      "status": "current",
+      "replaced_by": null,
+      "variants": [
+        {
+          "id": "iita",
+          "label": "Current mark",
+          "status": "current",
+          "background": "light",
+          "vector_type": "extracted",
+          "canonical": "svg",
+          "files": {
+            "svg": "iita.svg",
+            "pdf": "iita.pdf",
+            "png": "iita.png"
+          },
+          "aspect": 2.09,
+          "png_height": 400,
+          "png_transparent": false,
+          "optical_scale": 1.0,
+          "source": "CGIAR Portfolio Narrative 2025, back cover"
+        }
+      ]
+    },
+    {
+      "id": "ilri",
+      "name": "International Livestock Research Institute",
+      "aliases": [
+        "ILRI"
+      ],
+      "category": "cgiar-centre",
+      "status": "current",
+      "replaced_by": null,
+      "variants": [
+        {
+          "id": "ilri",
+          "label": "Current mark",
+          "status": "current",
+          "background": "light",
+          "vector_type": "extracted",
+          "canonical": "svg",
+          "files": {
+            "svg": "ilri.svg",
+            "pdf": "ilri.pdf",
+            "png": "ilri.png"
+          },
+          "aspect": 1.0,
+          "png_height": 400,
+          "png_transparent": false,
+          "optical_scale": 1.0,
+          "source": "CGIAR Portfolio Narrative 2025, back cover"
+        }
+      ]
+    },
+    {
+      "id": "irri",
+      "name": "International Rice Research Institute",
+      "aliases": [
+        "IRRI"
+      ],
+      "category": "cgiar-centre",
+      "status": "current",
+      "replaced_by": null,
+      "variants": [
+        {
+          "id": "irri",
+          "label": "Current mark",
+          "status": "current",
+          "background": "light",
+          "vector_type": "extracted",
+          "canonical": "svg",
+          "files": {
+            "svg": "irri.svg",
+            "pdf": "irri.pdf",
+            "png": "irri.png"
+          },
+          "aspect": 2.58,
+          "png_height": 400,
+          "png_transparent": false,
+          "optical_scale": 1.0,
+          "source": "CGIAR Portfolio Narrative 2025, back cover"
+        }
+      ]
+    },
+    {
+      "id": "iwmi",
+      "name": "International Water Management Institute",
+      "aliases": [
+        "IWMI"
+      ],
+      "category": "cgiar-centre",
+      "status": "current",
+      "replaced_by": null,
+      "variants": [
+        {
+          "id": "iwmi",
+          "label": "Current mark",
+          "status": "current",
+          "background": "light",
+          "vector_type": "extracted",
+          "canonical": "svg",
+          "files": {
+            "svg": "iwmi.svg",
+            "pdf": "iwmi.pdf",
+            "png": "iwmi.png"
+          },
+          "aspect": 1.81,
+          "png_height": 400,
+          "png_transparent": false,
+          "optical_scale": 1.0,
+          "source": "CGIAR Portfolio Narrative 2025, back cover"
+        }
+      ]
+    },
+    {
+      "id": "worldfish",
+      "name": "WorldFish",
+      "aliases": [],
+      "category": "cgiar-centre",
+      "status": "current",
+      "replaced_by": null,
+      "variants": [
+        {
+          "id": "worldfish",
+          "label": "Current mark",
+          "status": "current",
+          "background": "light",
+          "vector_type": "extracted",
+          "canonical": "svg",
+          "files": {
+            "svg": "worldfish.svg",
+            "pdf": "worldfish.pdf",
+            "png": "worldfish.png"
+          },
+          "aspect": 2.06,
+          "png_height": 400,
+          "png_transparent": false,
+          "optical_scale": 1.0,
+          "source": "CGIAR Portfolio Narrative 2025, back cover"
+        }
+      ]
+    },
+    {
+      "id": "crop-trust",
+      "name": "Crop Trust",
+      "aliases": [
+        "Global Crop Diversity Trust"
+      ],
+      "category": "funder",
+      "status": "current",
+      "replaced_by": null,
+      "variants": [
+        {
+          "id": "crop-trust",
+          "label": "Horizontal positive, in colour",
+          "status": "current",
+          "background": "light",
+          "vector_type": "vector",
+          "canonical": "svg",
+          "files": {
+            "svg": "crop-trust.svg",
+            "pdf": "crop-trust.pdf",
+            "png": "crop-trust.png"
+          },
+          "aspect": 2.27,
+          "png_height": 400,
+          "png_transparent": true,
+          "optical_scale": 1.0,
+          "source": "High-resolution horizontal positive logo supplied by the team, December 2026",
+          "use": "Reports on work the Crop Trust funds or leads, such as BOLD"
+        },
+        {
+          "id": "crop-trust-white",
+          "label": "Horizontal negative, white",
+          "status": "current",
+          "background": "dark",
+          "vector_type": "vector",
+          "canonical": "svg",
+          "files": {
+            "svg": "crop-trust-white.svg",
+            "pdf": "crop-trust-white.pdf",
+            "png": "crop-trust-white.png"
+          },
+          "aspect": 2.27,
+          "png_height": 400,
+          "png_transparent": true,
+          "optical_scale": 1.0,
+          "source": "High-resolution horizontal negative logo supplied by the team, December 2026"
+        }
+      ]
+    },
+    {
+      "id": "icar",
+      "name": "Indian Council of Agricultural Research",
+      "aliases": [
+        "ICAR"
+      ],
+      "category": "national-partner",
+      "status": "current",
+      "replaced_by": null,
+      "variants": [
+        {
+          "id": "icar",
+          "label": "Current mark",
+          "status": "current",
+          "background": "light",
+          "vector_type": "vector",
+          "canonical": "svg",
+          "files": {
+            "svg": "icar.svg",
+            "pdf": "icar.pdf",
+            "png": "icar.png"
+          },
+          "aspect": 0.81,
+          "png_height": 400,
+          "png_transparent": true,
+          "optical_scale": 1.0,
+          "source": "Vector file supplied by the team, 2026"
+        }
+      ]
+    },
+    {
+      "id": "pabra",
+      "name": "Pan-Africa Bean Research Alliance",
+      "aliases": [
+        "PABRA"
+      ],
+      "category": "research-network",
+      "status": "current",
+      "replaced_by": null,
+      "variants": [
+        {
+          "id": "pabra",
+          "label": "Current mark",
+          "status": "current",
+          "background": "light",
+          "vector_type": "traced",
+          "canonical": "svg",
+          "files": {
+            "svg": "pabra.svg",
+            "pdf": "pabra.pdf",
+            "png": "pabra.png"
+          },
+          "aspect": 1.73,
+          "png_height": 400,
+          "png_transparent": true,
+          "optical_scale": 1.0,
+          "source": "Traced from a PNG supplied by the team, 2026"
+        },
+        {
+          "id": "pabra-30-years",
+          "label": "With the badge of its 30 years",
+          "status": "current",
+          "background": "light",
+          "vector_type": "traced",
+          "canonical": "svg",
+          "files": {
+            "svg": "pabra-30-years.svg",
+            "pdf": "pabra-30-years.pdf",
+            "png": "pabra-30-years.png"
+          },
+          "aspect": 2.73,
+          "png_height": 400,
+          "png_transparent": true,
+          "optical_scale": 1.0,
+          "source": "Traced from a PNG supplied by the team, 2026",
+          "use": "PABRA material of the anniversary"
+        }
+      ]
+    },
+    {
+      "id": "worldveg",
+      "name": "World Vegetable Center",
+      "aliases": [
+        "WorldVeg",
+        "AVRDC"
+      ],
+      "category": "international-partner",
+      "status": "current",
+      "replaced_by": null,
+      "variants": [
+        {
+          "id": "worldveg",
+          "label": "Round mark with \"WorldVeg\"",
+          "status": "current",
+          "background": "light",
+          "vector_type": "raster",
+          "canonical": "png",
+          "files": {
+            "png": "worldveg.png"
+          },
+          "aspect": 3.09,
+          "png_height": 180,
+          "png_transparent": false,
+          "optical_scale": 1.0,
+          "source": "PNG supplied by the team, December 2026, white margin trimmed",
+          "note": "180 pixels high. Keep it small until WorldVeg sends a vector file"
+        }
+      ]
+    },
+    {
+      "id": "iica",
+      "name": "Inter-American Institute for Cooperation on Agriculture",
+      "aliases": [
+        "IICA",
+        "Instituto Interamericano de Cooperación para la Agricultura"
+      ],
+      "category": "international-partner",
+      "status": "current",
+      "replaced_by": null,
+      "variants": [
+        {
+          "id": "iica",
+          "label": "Wordmark with the seal",
+          "status": "current",
+          "background": "light",
+          "vector_type": "raster",
+          "canonical": "png",
+          "files": {
+            "png": "iica.png"
+          },
+          "aspect": 2.72,
+          "png_height": 400,
+          "png_transparent": true,
+          "optical_scale": 1.0,
+          "source": "PNG supplied by the team, December 2026, transparent margin trimmed"
+        }
+      ]
+    },
+    {
+      "id": "iniap",
+      "name": "Instituto Nacional de Investigaciones Agropecuarias",
+      "aliases": [
+        "INIAP"
+      ],
+      "category": "national-partner",
+      "status": "current",
+      "replaced_by": null,
+      "variants": [
+        {
+          "id": "iniap",
+          "label": "With the Gobierno del Ecuador mark, as supplied",
+          "status": "current",
+          "background": "light",
+          "vector_type": "raster",
+          "canonical": "png",
+          "files": {
+            "png": "iniap.png"
+          },
+          "aspect": 6.4,
+          "png_height": 400,
+          "png_transparent": false,
+          "optical_scale": 1.0,
+          "source": "PNG supplied by the team, December 2026, white margin trimmed",
+          "note": "Opaque near-white background. Keep the government co-branding as supplied"
+        }
+      ]
+    },
+    {
+      "id": "nmbu",
+      "name": "Norwegian University of Life Sciences",
+      "aliases": [
+        "NMBU",
+        "Norges miljø- og biovitenskapelige universitet"
+      ],
+      "category": "university",
+      "status": "current",
+      "replaced_by": null,
+      "variants": [
+        {
+          "id": "nmbu",
+          "label": "Mark with the full name",
+          "status": "current",
+          "background": "light",
+          "vector_type": "raster",
+          "canonical": "png",
+          "files": {
+            "png": "nmbu.png"
+          },
+          "aspect": 2.73,
+          "png_height": 400,
+          "png_transparent": false,
+          "optical_scale": 1.0,
+          "source": "PNG supplied by the team, December 2026, white margin trimmed"
+        }
+      ]
+    },
+    {
+      "id": "norway",
+      "name": "Norway",
+      "aliases": [
+        "Government of Norway",
+        "Norad",
+        "Norwegian Agency for Development Cooperation"
+      ],
+      "category": "funder",
+      "status": "current",
+      "replaced_by": null,
+      "variants": [
+        {
+          "id": "norway",
+          "label": "Flag mark with \"Norway\", the funder mark of the Norwegian government",
+          "status": "current",
+          "background": "light",
+          "vector_type": "raster",
+          "canonical": "png",
+          "files": {
+            "png": "norway.png"
+          },
+          "aspect": 5.28,
+          "png_height": 400,
+          "png_transparent": true,
+          "optical_scale": 1.0,
+          "source": "PNG supplied by the team, December 2026, transparent margin trimmed",
+          "use": "Reports on work Norway funds, directly or through Norad or the Crop Trust"
+        }
+      ]
+    }
+  ]
+}

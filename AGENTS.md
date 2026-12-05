@@ -23,13 +23,14 @@ This repository holds the report standard, the page layout and the R workflow th
 - Separate what the data show from what the authors conclude and from what you infer.
 - Keep the section on limitations in `content/report.md`. An author can leave it out of one rendered version through `exclude_sections` in `report.yml`.
 - Put a report on internal or unpublished data in `reports/private/`, which git ignores, and never push it to a public repository. Do not copy participant-level data into a report folder. Read the trial files from their source.
-- Use logos only from `logos/` of this repository, or from files the user supplies. Do not download logos, and never redraw or recolour one.
+- Use logos only from `logos/` of this repository, or from files the user supplies. Pick them through `logos/registry.json`, by id. Do not download logos, and never redraw, trace or recolour one. After any change to `logos/`, update the registry and run `tests/check-logos.py`.
 - Do not present a theme as the official brand of an organisation. A theme is a set of colours and fonts the team chose.
 - Print every reporting field, filled or empty. Suggest Impact Areas, SDGs (always with SDG 17) and the innovation readiness level only with the rules of `docs/annual-report-standard.md`, labelled as suggestions, never as a principal score. Never fill an outcome status, budget, trainee count, innovation use or policy change yourself.
 - Write the data of every figure to `output/figure-data/`. The PDF embeds them as hidden text and attachments, and the Word file prints them in an annex.
 - Never count trial participants as people trained.
 - Mark a report built on synthetic data with `synthetic: true` in `report.yml` and say so in its folder name, title and cover. Never mix synthetic and real data in one report.
-- The colophon of every annual report carries the statement of `template/colophon.yml`, generated with AI through maniva, a CGIAR Digital Transformation Accelerator commons, with the maniva citation, and adds that the authors reviewed it once `approved` is true in `report.yml`.
+- Every report generated with this repository cites maniva, whatever its type, length or language. It says that the report was generated with AI through maniva, with an in-text citation, and lists the maniva citation with its DOI in the references. The model sentence in `template/colophon.yml` is a guide. Translate it into the language of the report or adapt its wording, and set it in `colophon.generated_by`. See "Cite maniva" in `SKILL.md`.
+- The colophon of every annual report carries that statement with the maniva citation, and adds that the authors reviewed it once `approved` is true in `report.yml`.
 
 ## Conventions for new code
 

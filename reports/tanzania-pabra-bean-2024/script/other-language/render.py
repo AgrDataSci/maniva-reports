@@ -205,13 +205,48 @@ def tiles_html(ts):
 authors = [a['name'] for a in people]
 author_line = ', '.join(authors[:-1]) + (' and ' if len(authors) > 1 else '') + (authors[-1] if authors else '')
 inst = ' &middot; '.join(esc(i) for i in cfg.get('institutions') or [])
-logos = ''.join(f'<img src="{esc(p)}" alt="">' for p in cfg.get('logos') or [])
+# logos, each a file path or an id of logos/registry.json. Each sits in a box of fixed height and
+# maximum width (template/report.css), so a long wordmark does not outweigh a compact mark. The
+# registry may give a mark an optical_scale, set by hand after looking at a layout.
+def resolve_logos(items):
+    reg = json.load(open(os.path.join(root, 'logos', 'registry.json'), encoding='utf-8'))
+    insts = {i['id']: i for i in reg['institutions']}
+    by_var = {v['id']: (i, v) for i in reg['institutions'] for v in i['variants']}
+    rel = os.path.relpath(os.path.join(root, 'logos'), report).replace(os.sep, '/')
+    out = []
+    for it in items or []:
+        key = (it.get('variant') or it.get('institution')) if isinstance(it, dict) else it
+        if '/' in key or '.' in key:  # a file path, relative to the report folder, as before
+            i, v = by_var.get(os.path.splitext(os.path.basename(key))[0], (None, None))
+            out.append({'src': key, 'png': re.sub(r'[.](svg|pdf)$', '.png', key), 'name': i['name'] if i else '',
+                        'scale': v['optical_scale'] if v else 1.0, 'aspect': v['aspect'] if v else None})
+            continue
+        if key in by_var:
+            i, v = by_var[key]
+        elif key in insts:
+            i = insts[key]
+            if not i['variants']:
+                sys.exit(f'No logo file for {i["name"]} yet. See the requests in logos/README.md.')
+            v = next((x for x in i['variants'] if x['status'] == 'current' and x['background'] == 'light'), i['variants'][0])
+        else:
+            sys.exit(f'Logo {key} is neither a file nor an id in logos/registry.json.')
+        if i['status'] == 'historical':
+            print(f'note: {i["name"]} now works as {insts[i["replaced_by"]]["name"]}. Its logo is kept for earlier reports.', file=sys.stderr)
+        out.append({'src': f'{rel}/{v["files"][v["canonical"]]}', 'png': f'{rel}/{v["files"]["png"]}', 'name': i['name'],
+                    'scale': v['optical_scale'], 'aspect': v['aspect']})
+    return out
+
+logo_list = resolve_logos(cfg.get('logos'))
+def logo_img(l):
+    style = f' style="--logo-scale: {l["scale"]}"' if l['scale'] != 1 else ''
+    return f'<img src="{esc(l["src"])}" alt="{esc(l["name"])}"{style}>'
+logos = ''.join(logo_img(l) for l in logo_list)
 status = f'<div class="status">{esc(cfg["status"])}</div>' if cfg.get('status') else ''
 hl = cfg.get('highlights') or []
 if wp:
     photo = cfg.get('cover_photo')
     pic = f'<img src="{esc(photo["file"])}" alt="">' if photo else ''
-    cover = f'''<section class="cover wp"><div class="head">{f'<img src="{esc(cfg["logos"][0])}" alt="">' if cfg.get("logos") else '<span></span>'}
+    cover = f'''<section class="cover wp"><div class="head">{logo_img(logo_list[0]) if logo_list else '<span></span>'}
 <div class="label">{esc(cfg.get("kicker", "Working Paper"))}</div></div>
 <div class="band"><h1>{esc(cfg["title"])}</h1>{f'<div class="sub">{esc(cfg["subtitle"])}</div>' if cfg.get("subtitle") else ""}
 <div class="by">{esc(author_line or cfg.get("corporate_author", ""))}</div><div class="date">{esc(str(cfg.get("date", "")))}</div>{status}</div>
@@ -241,6 +276,9 @@ else:
 front = ''
 back = ''
 shared = yaml.safe_load(open(os.path.join(root, 'template', 'colophon.yml'), encoding='utf-8'))
+# the statement in the language of the report, written by the agent from the model in colophon.yml
+if (cfg.get('colophon') or {}).get('generated_by'):
+    shared['generated_by'] = cfg['colophon']['generated_by']
 if wp:
     co = cfg.get('colophon') or {}
     unit = theme.get('unit') or {}
@@ -450,7 +488,11 @@ if annual:
 hl = cfg.get('highlights') or []
 tile_rows = '\n'.join(f'| {t["label"].capitalize()} | {t["value"]} | {"In " + str(cfg.get("reporting_year")) if t.get("period") == "year" else (cfg.get("period_label") or "")} |'
                       for t in hl)
-logo_md = ' '.join(f'![]({re.sub(r"[.]svg$", ".png", p)}){{height=1.4cm}}' for p in cfg.get('logos') or [])
+# Word, 1.4 cm high by default, and no wider than 4.9 cm, the same box as the PDF
+def logo_height(l, h=1.4, w=4.9):
+    h = h * l['scale']
+    return round(min(h, w / l['aspect']) if l['aspect'] else h, 2)
+logo_md = ' '.join(f'![]({l["png"]}){{height={logo_height(l)}cm}}' for l in logo_list)
 co = cfg.get('colophon') or {}
 def styled(style, txt):
     return f'::: {{custom-style="{style}"}}\n{txt}\n:::\n' if txt else ''

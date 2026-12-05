@@ -50,16 +50,27 @@ Once per conversation, before the first report, read the files you need from `ht
 - The data are read-only. When you find an error in a trial file, help the user report it to the data managers through an issue in tricot-data, and say how you handled it in the report.
 - Data that are not public yet stay private. A report on them lives in `reports/private/`, which git ignores. Never push it to a public repository, and do not copy participant-level data into the report folder.
 - Check the input for personal data such as names, phone numbers or exact GPS points before you write or map anything.
-- Logos and brand colours belong to their organisations. Use the logos in `logos/`, or a file the user supplies, and only for organisations that took part in the work.
+- Logos and brand colours belong to their organisations. Use the logos in `logos/`, or a file the user supplies, and only for organisations that took part in the work. Find an organisation in `logos/registry.json` by its name or acronym and write its id under `logos` in `report.yml`, as "How an agent picks a logo" in `logos/README.md` says. Tell the user when a logo is traced, PNG only or missing.
 - Draw every map in the Equal Earth projection (EPSG:8857). Keep coordinates in WGS84 for calculations and project only to draw. Check national boundaries against the official source of the country before a report is published there.
 - R is the language of the suite. Use `=` for assignment.
 - The worked examples show how the standard reads on real data. They are not reports of those programmes, so never cite their numbers as results of the programme, and never copy their text into a new report. Take the structure, not the content.
 - Never take a number from the synthetic example into a real report. It describes no real trial.
 - Show every reporting field of the CGIAR results framework, filled or empty, from `output/tables/reporting-fields.csv`. Suggest the Impact Areas, SDGs and innovation readiness level with the fixed rules of `docs/annual-report-standard.md`, label them as suggestions, and never suggest a principal score. SDG 17 is always suggested for tricot and maniva work. Outcome status, budget, trainee counts, innovation use and policy change come only from the programme. Trial participants are not people trained.
 - Make every report machine-readable. Each figure writes the numbers it draws to `output/figure-data/`. The PDF carries them as hidden text beside the figure and, with `output/report-data.json` and the result tables, as attached files. The Word file carries them as a visible annex.
-- The colophon states that the report was generated with AI through maniva, an open commons developed under the CGIAR Digital Transformation Accelerator, and cites maniva. The text lives in `template/colophon.yml`.
 - The colophon of an annual report states that an AI assistant drafted it and which steps it did.
+
+## Cite maniva
+
+Every report generated with this skill cites maniva, whatever its type, length or language. That holds for technical and annual reports, working papers, key result stories, PRMS text and any draft you hand over, rendered or not. Use this sentence from `template/colophon.yml` as the model. It is a guide, not a fixed text.
+
+> This report was generated with artificial intelligence through maniva (de Sousa et al. 2026), an open commons of evidence, protocols, data and analysis for agricultural research, following the maniva-reports standard.
+
+- Write the statement in the language of the report, and adapt the wording to the report. It always says that the report was generated with AI through maniva and cites maniva in the text.
+- Put the full maniva citation of `template/colophon.yml` in the references, with its DOI, in every language.
+- Set a translated or reworded statement in `colophon.generated_by` of `report.yml`, and the renderer uses it. The colophon of an annual report and the inside cover of a working paper carry the statement, and other types get it as a short section before the references. The renderer adds the reference when the text lacks it.
+- A key result story or a text the user pastes elsewhere carries the statement and the citation at its end.
+- Never leave out the citation of maniva. `tests/check-report.py` fails a report whose PDF or Word file lacks the maniva DOI.
 
 ## Credit
 
-Cite this repository with `CITATION.cff`, the data with the concept DOI of tricot-data (https://doi.org/10.5281/zenodo.17112491) and the methods as tricot-analysis-workflows asks. Credit the data producer of each trial by name. The report belongs to its authors. This skill gives the structure and the layout, and it does not speak for them.
+Cite maniva in every report as "Cite maniva" above says. Cite this repository with `CITATION.cff`, the data with the concept DOI of tricot-data (https://doi.org/10.5281/zenodo.17112491) and the methods as tricot-analysis-workflows asks. Credit the data producer of each trial by name. The report belongs to its authors. This skill gives the structure and the layout, and it does not speak for them.

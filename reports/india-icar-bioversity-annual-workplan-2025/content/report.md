@@ -248,9 +248,14 @@ Field implementation was led by the BAIF Development Research Foundation. Names 
 
 We thank the 646 farmers who grew, observed and ranked the varieties. The trials were implemented under the ICAR-Bioversity Annual Workplan, funded by the Indian Council of Agricultural Research (ICAR). Data curation and publication were supported by the Gates Foundation (1000FARMS, INV-031561), the Kingdom of Norway through the Global Crop Diversity Trust (BOLD Work Package 7, CONT-1773) and the CGIAR Digital Transformation Accelerator.
 
+## Use of artificial intelligence
+
+This report was generated with artificial intelligence through maniva (de Sousa et al. 2026), an open commons of evidence, protocols, data and analysis for agricultural research, following the maniva-reports standard. maniva is developed under the CGIAR Digital Transformation Accelerator. An AI assistant read the data and documents named in this report, ran the analysis code, drew the figures and drafted the text from the result tables. Every number comes from a result table that is published with the report, and the code that produced it is open.
+
 ## References
 
 - de Sousa K, Laporte M-A, et al. Global multi-crop agricultural trial data supported by citizen science. Zenodo. https://doi.org/10.5281/zenodo.17112491
+- de Sousa K, Laporte M-A, Youngberg B, Cremaschi A, Chase R, Rouard M, Guignon V, van Etten J. 2026. maniva. An open commons for agricultural research. Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.24011051
 - de Sousa K, van Etten J, Manners R, et al. (2024). The tricot approach. An agile framework for decentralized on-farm testing supported by citizen science. A retrospective. Agronomy for Sustainable Development 44, 8. https://doi.org/10.1007/s13593-023-00937-1
 - Turner HL, van Etten J, Firth D, Kosmidis I (2020). Modelling rankings in R. The PlackettLuce package. Computational Statistics 35, 1027-1057. https://doi.org/10.1007/s00180-020-00959-3
 - van Etten J, de Sousa K, Aguilar A, et al. (2019). Crop variety management for climate adaptation supported by citizen science. PNAS 116, 4194-4199. https://doi.org/10.1073/pnas.1813720116
