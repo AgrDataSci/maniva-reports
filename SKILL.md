@@ -50,7 +50,7 @@ Once per conversation, before the first report, read the files you need from `ht
 - The data are read-only. When you find an error in a trial file, help the user report it to the data managers through an issue in tricot-data, and say how you handled it in the report.
 - Data that are not public yet stay private. A report on them lives in `reports/private/`, which git ignores. Never push it to a public repository, and do not copy participant-level data into the report folder.
 - Check the input for personal data such as names, phone numbers or exact GPS points before you write or map anything.
-- Logos and brand colours belong to their organisations. Use the logos in `logos/`, or a file the user supplies, and only for organisations that took part in the work.
+- Logos and brand colours belong to their organisations. Use the logos in `logos/`, or a file the user supplies, and only for organisations that took part in the work. Find an organisation in `logos/registry.json` by its name or acronym and write its id under `logos` in `report.yml`, as "How an agent picks a logo" in `logos/README.md` says. Tell the user when a logo is traced, PNG only or missing.
 - Draw every map in the Equal Earth projection (EPSG:8857). Keep coordinates in WGS84 for calculations and project only to draw. Check national boundaries against the official source of the country before a report is published there.
 - R is the language of the suite. Use `=` for assignment.
 - The worked examples show how the standard reads on real data. They are not reports of those programmes, so never cite their numbers as results of the programme, and never copy their text into a new report. Take the structure, not the content.

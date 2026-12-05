@@ -65,7 +65,9 @@ A cover photograph comes only from the authors, with its credit, and the report 
 
 ## Logos
 
-The logos of CGIAR, its centres and close partners are in `logos/`, cut from publications the team supplied, with a README that gives the source and the rules. List them under `logos` in `report.yml` with paths relative to the report folder. Any other logo comes from the authors, who put it in the report folder. A report carries a logo only for an organisation that took part in the work. They sit in one row at equal height, at the foot of a `band` cover and at the top of an `annual` cover. Never stretch, recolour or crop a logo.
+The logos of CGIAR, its centres and close partners are in `logos/`, recorded in `logos/registry.json` with what each file holds and where it comes from. `logos/README.md` gives the rules and the files still to request. List them under `logos` in `report.yml` by id, such as `cgiar`, or by path relative to the report folder. Any other logo comes from the authors, who put it in the report folder. A report carries a logo only for an organisation that took part in the work.
+
+Logos sit at the foot of a `band` cover and at the top of an `annual` cover. Each sits in a box of fixed height and maximum width, 12 mm by 36 mm on a `band` cover, 15 mm by 45 mm on an `annual` cover and 18 mm by 62 mm on a `working_paper` cover, so a long wordmark does not outweigh a compact mark. A row that does not fit wraps onto a second line. The Word file uses the same box, 1.4 cm by 4.9 cm. `optical_scale` in the registry adjusts one mark by hand after looking at a layout. Never stretch, recolour or crop a logo.
 
 ## Charts
 

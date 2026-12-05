@@ -14,7 +14,7 @@ authors: []
 institutions: []
 
 theme: cgiar
-logos: []        # for example ../../logos/cgiar.svg, see logos/README.md, or files the authors supply
+logos: []        # ids of logos/registry.json, such as cgiar, or paths such as ../../logos/cgiar.svg, or files the authors supply. See logos/README.md
 boundaries: null # path to an official boundary file for the map, when one is required
 
 # Three to five headline numbers for the cover, from output/overview.csv.

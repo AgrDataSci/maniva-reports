@@ -33,8 +33,10 @@ body { margin: 0; }
 .tile .l { font: 500 8.2pt/1.25 var(--font-body), sans-serif; margin-top: 2mm; color: #e7f3ee; }
 .cover .authors { font: 600 10.5pt/1.45 var(--font-body), sans-serif; color: var(--primary-dark); }
 .cover .inst { font: 8.8pt/1.5 var(--font-body), sans-serif; color: var(--muted); margin-top: 1.5mm; }
-.cover .logos { display: flex; gap: 8mm; align-items: center; margin-top: 8mm; }
-.cover .logos img { height: 12mm; width: auto; }
+.cover .logos { display: flex; flex-wrap: wrap; gap: 5mm 8mm; align-items: center; margin-top: 8mm; }
+/* each logo in a box of fixed height and maximum width, so long wordmarks do not outweigh compact
+   marks. --logo-scale comes from optical_scale in logos/registry.json, 1 by default */
+.cover .logos img { height: calc(12mm * var(--logo-scale, 1)); width: auto; max-width: 36mm; object-fit: contain; }
 .cover .meta { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 9mm; padding-top: 4mm;
   border-top: 0.3mm solid var(--rule); font: 8.5pt var(--font-body), sans-serif; color: var(--muted); }
 .cover .status { font: 600 7.5pt var(--font-body), sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-dark);
@@ -89,8 +91,8 @@ figcaption .fignum { font-weight: 700; color: var(--primary-dark); }
 
 /* annual cover, after the CGIAR Portfolio Narrative: logos on white, title on a deep band, photograph below */
 .cover.annual { background: #fff; }
-.cover.annual .logobar { height: 34mm; padding: 0 22mm; display: flex; align-items: center; gap: 7mm; flex: 0 0 auto; }
-.cover.annual .logobar img { height: 15mm; width: auto; }
+.cover.annual .logobar { min-height: 34mm; padding: 4mm 22mm; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 5mm 7mm; flex: 0 0 auto; }
+.cover.annual .logobar img { height: calc(15mm * var(--logo-scale, 1)); width: auto; max-width: 45mm; object-fit: contain; }
 .cover.annual .band { background: var(--deep); color: var(--cover-text); padding: 14mm 22mm 13mm 22mm; flex: 0 0 auto; }
 .cover.annual .band .kicker { font: 500 10.5pt var(--font-body), sans-serif; color: var(--cover-text); margin-bottom: 6mm; }
 .cover.annual h1 { font: 400 32pt/1.12 var(--font-display), var(--font-body), sans-serif; color: var(--highlight); margin: 0 0 5mm 0; max-width: 165mm; }
@@ -195,7 +197,7 @@ body.wp h2.newpage { break-before: page; margin-top: 0; }
 .cover.wp { position: relative; z-index: 1; background: #fff; margin-right: -10mm; }
 .cover.wp .head { height: 74mm; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 20mm 13mm 30mm; position: relative; flex: 0 0 auto; }
 .cover.wp .head::before { content: ""; position: absolute; left: 0; top: 0; width: 15mm; height: 100%; background: var(--strip); }
-.cover.wp .head img { height: 18mm; width: auto; margin-bottom: 9mm; }
+.cover.wp .head img { height: calc(18mm * var(--logo-scale, 1)); width: auto; max-width: 62mm; object-fit: contain; margin-bottom: 9mm; }
 .cover.wp .head .label { font: 700 9pt var(--font-body), "Liberation Sans", sans-serif; color: var(--ink); }
 .cover.wp .band { background: var(--primary-dark); color: #fff; padding: 22mm 20mm 10mm 30mm; flex: 0 0 auto; }
 .cover.wp h1 { font: 400 19pt/1.3 var(--font-display), "Liberation Serif", serif; color: var(--highlight); margin: 0 0 3mm 0; max-width: 150mm; }

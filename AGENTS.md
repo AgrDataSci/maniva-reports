@@ -23,7 +23,7 @@ This repository holds the report standard, the page layout and the R workflow th
 - Separate what the data show from what the authors conclude and from what you infer.
 - Keep the section on limitations in `content/report.md`. An author can leave it out of one rendered version through `exclude_sections` in `report.yml`.
 - Put a report on internal or unpublished data in `reports/private/`, which git ignores, and never push it to a public repository. Do not copy participant-level data into a report folder. Read the trial files from their source.
-- Use logos only from `logos/` of this repository, or from files the user supplies. Do not download logos, and never redraw or recolour one.
+- Use logos only from `logos/` of this repository, or from files the user supplies. Pick them through `logos/registry.json`, by id. Do not download logos, and never redraw, trace or recolour one. After any change to `logos/`, update the registry and run `tests/check-logos.py`.
 - Do not present a theme as the official brand of an organisation. A theme is a set of colours and fonts the team chose.
 - Print every reporting field, filled or empty. Suggest Impact Areas, SDGs (always with SDG 17) and the innovation readiness level only with the rules of `docs/annual-report-standard.md`, labelled as suggestions, never as a principal score. Never fill an outcome status, budget, trainee count, innovation use or policy change yourself.
 - Write the data of every figure to `output/figure-data/`. The PDF embeds them as hidden text and attachments, and the Word file prints them in an annex.

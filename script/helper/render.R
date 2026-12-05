@@ -151,7 +151,7 @@ render_report = function(report) {
   au = unlist(cfg$authors)
   author_line = if (length(au) > 1) paste(paste(au[-length(au)], collapse = ", "), "and", au[length(au)]) else paste(au, collapse = "")
   inst = paste(esc(unlist(cfg$institutions)), collapse = " &middot; ")
-  logos = paste(vapply(unlist(cfg$logos), function(p) paste0("<img src=\"", p, "\" alt=\"\">"), character(1)), collapse = "")
+  logos = paste(vapply(resolve_logos(cfg$logos, report), logo_img, character(1)), collapse = "")
   kicker = if (is.null(cfg$kicker)) "Technical report" else cfg$kicker
   tiles_of = function(ts) paste(vapply(ts, function(t) {
     paste0("<div class=\"tile\"><div class=\"n\">", esc(as.character(t$value)), "</div><div class=\"l\">", esc(t$label), "</div></div>")
@@ -274,6 +274,53 @@ render_report = function(report) {
 }
 
 
+#' Logos of a report, from file paths or ids of logos/registry.json
+#'
+#' Each entry of logos in report.yml is a file path relative to the report folder, as before, or
+#' an institution or variant id of the registry, or a list with institution and variant. An
+#' institution id takes its current variant for light backgrounds. Each logo then sits in a box
+#' of fixed height and maximum width (template/report.css), with the optical_scale of the
+#' registry, so a long wordmark does not outweigh a compact mark.
+resolve_logos = function(items, report) {
+
+  reg = jsonlite::fromJSON(file.path("logos", "registry.json"), simplifyVector = FALSE)
+  insts = setNames(reg$institutions, vapply(reg$institutions, function(i) i$id, character(1)))
+  vars = list()
+  for (i in reg$institutions) for (v in i$variants) vars[[v$id]] = list(i = i, v = v)
+  # path from the report folder to logos/, however deep the folder is
+  depth = length(strsplit(substring(normalizePath(report), nchar(normalizePath(".")) + 2), "/")[[1]])
+  rel = paste(c(rep("..", depth), "logos"), collapse = "/")
+  lapply(items, function(it) {
+    key = if (is.list(it)) (if (!is.null(it$variant)) it$variant else it$institution) else it
+    if (grepl("[/.]", key)) {
+      hit = vars[[tools::file_path_sans_ext(basename(key))]]
+      return(list(src = key, png = sub("[.](svg|pdf)$", ".png", key), name = if (is.null(hit)) "" else hit$i$name,
+                  scale = if (is.null(hit)) 1 else hit$v$optical_scale, aspect = if (is.null(hit)) NULL else hit$v$aspect))
+    }
+    if (!is.null(vars[[key]])) {
+      i = vars[[key]]$i
+      v = vars[[key]]$v
+    } else if (!is.null(insts[[key]])) {
+      i = insts[[key]]
+      if (length(i$variants) == 0) stop("No logo file for ", i$name, " yet. See the requests in logos/README.md.")
+      ok = vapply(i$variants, function(x) x$status == "current" && x$background == "light", logical(1))
+      v = i$variants[[if (any(ok)) which(ok)[1] else 1]]
+    } else {
+      stop("Logo ", key, " is neither a file nor an id in logos/registry.json.")
+    }
+    if (i$status == "historical") message("note: ", i$name, " now works as ", insts[[i$replaced_by]]$name, ". Its logo is kept for earlier reports.")
+    list(src = paste0(rel, "/", v$files[[v$canonical]]), png = paste0(rel, "/", v$files$png), name = i$name,
+         scale = v$optical_scale, aspect = v$aspect)
+  })
+
+}
+
+logo_img = function(l) {
+  style = if (l$scale != 1) paste0(" style=\"--logo-scale: ", l$scale, "\"") else ""
+  paste0("<img src=\"", l$src, "\" alt=\"", l$name, "\"", style, ">")
+}
+
+
 #' Shared colophon text, with the statement in the language of the report
 #'
 #' The statement of template/colophon.yml is a model. A report in another language, or one that
@@ -392,7 +439,13 @@ render_docx = function(report, cfg, lines, out_docx) {
     per = if (identical(t$period, "year")) paste("In", cfg$reporting_year) else if (identical(t$period, "cumulative")) cfg$period_label else ""
     paste0("| ", tools::toTitleCase(t$label), " | ", t$value, " | ", per, " |")
   }, character(1))
-  logos = paste0("![](", sub("[.]svg$", ".png", unlist(cfg$logos)), "){height=1.4cm}", collapse = " ")
+  # Word, 1.4 cm high by default and no wider than 4.9 cm, the same box as the PDF
+  logo_list = resolve_logos(cfg$logos, report)
+  logos = paste(vapply(logo_list, function(l) {
+    h = 1.4 * l$scale
+    if (!is.null(l$aspect)) h = min(h, 4.9 / l$aspect)
+    paste0("![](", l$png, "){height=", round(h, 2), "cm}")
+  }, character(1)), collapse = " ")
   byline = if (!is.null(cfg$corporate_author)) cfg$corporate_author else paste(unlist(cfg$authors), collapse = ", ")
   front = paste0(if (length(cfg$logos) > 0) logos else "", "\n\n**", cfg$kicker, "**\n\n",
                  styled("Title", cfg$title), styled("Subtitle", cfg$subtitle), styled("Author", byline),
