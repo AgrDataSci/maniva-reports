@@ -28,6 +28,10 @@ fonts:
   mono: "DejaVu Sans Mono"
   docx: "Arial"              # Word version, a font every reader has
 
+# Stories layout, one colour per story, in this order. All are colours of this theme, from the
+# colours above and the charts below.
+story_colours: ["#065F4A", "#332288", "#44AA99", "#882255", "#FCC72E", "#494D5A"]
+
 # Status chips, RTB. Always printed with the word.
 status:
   on_track: "#88C445"

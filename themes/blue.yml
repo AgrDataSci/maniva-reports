@@ -1,0 +1,52 @@
+# blue theme, for the stories layout above all.
+# Every colour is read from the vector fills of an annual report the team supplied, the 2025 annual
+# report of the Alliance of Bioversity International and CIAT, or sampled from its flat areas where
+# marked, except deep, a darker step of its navy. This is the team's choice of colours, not an
+# official brand template.
+name: blue
+
+colours:
+  primary: "#275B9B"         # headings, table headers, bars. White text on it reads at 6.9 to 1
+  primary_dark: "#173F6E"    # tiles, bold text
+  ground: "#2893D1"          # the blue of the contents page of the stories layout, with large white text
+  deep: "#102C4D"            # cover shade, a darker step of #173F6E
+  highlight: "#FFD00A"       # kicker on the cover shade
+  accent: "#FFD00A"          # bars above headings, numbers on tiles
+  accent_dark: "#173F6E"     # subheadings, status tag
+  tint: "#F0F0F0"            # even table rows, panels
+  year_tint: "#FFE8A2"       # the reporting year in the year box
+  ink: "#020203"             # body text
+  muted: "#525252"           # captions and footer, sampled
+  rule: "#EEEDED"            # table lines and dividers
+  cover_text: "#FFFFFF"
+  cover_subtext: "#A6CDE5"   # light blue, sampled
+  link_underline: "#66B2DE"  # light blue, sampled
+
+fonts:
+  body: "Barlow"
+  display: "Barlow"
+  mono: "DejaVu Sans Mono"
+  docx: "Arial"              # Word version, a font every reader has
+
+# Stories layout, one colour per story, in this order
+story_colours: ["#2893D1", "#8E4292", "#358641", "#F08223", "#CAC92D", "#BB3C27"]
+
+# Status chips, always printed with the word
+status:
+  on_track: "#358641"
+  delayed: "#FFD00A"
+  off_track: "#BB3C27"
+
+# Chart colours
+charts:
+  single: "#2893D1"          # one series and the reporting year
+  single_light: "#66B2DE"    # intervals, secondary bars, earlier years
+  not_different: "#A0A0A0"   # trials where entries do not differ
+  positive: "#275B9B"        # two opposed series, for example women or most preferred
+  negative: "#F08223"        # two opposed series, for example men or least preferred. Never a green and red pair
+  missing: "#EEEDED"         # not stated, no data
+  sequential: ["#A6CDE5", "#66B2DE", "#2893D1", "#173F6E"]   # light to dark
+  qualitative: ["#2893D1", "#8E4292", "#358641", "#F08223", "#CAC92D", "#BB3C27", "#173F6E"]
+  map_fill: "#E0E0E0"        # countries outside the focus
+  map_focus: "#F0F0F0"
+  map_line: "#A0A0A0"

@@ -13,3 +13,7 @@ reports/*/output/*.zip
 
 # Reports on unpublished or internal data stay local, never in this public repository
 reports/private/
+
+# Photos the stories layout copies from tricot-workshop at render time
+reports/*/output/photos/
+reports/*/*/output/photos/

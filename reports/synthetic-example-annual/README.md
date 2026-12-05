@@ -21,6 +21,17 @@ python3 tests/check-synthetic.py reports/synthetic-example-annual
 
 In R, `Rscript script/01-analysis.R reports/synthetic-example-annual`, then `02-figures.R`, `03-render.R` and `Rscript tests/test-synthetic.R`.
 
+## Stories layout
+
+`stories.yml` renders the same synthetic results in the stories layout and the blue theme, from `content/stories.md`, to `output/synthetic-example-stories-2024.pdf` and `.docx`. The photos come from the cleared photos of tricot-workshop and illustrate tricot trials in general. They do not show the synthetic trials, and the text says so.
+
+```
+MANIVA_PHOTOS=../tricot-workshop/assets/img/photos python3 reports/synthetic-example-annual/script/other-language/render.py reports/synthetic-example-annual stories.yml
+python3 tests/check-report.py reports/synthetic-example-annual stories.yml
+```
+
+In R, `Rscript script/03-render.R reports/synthetic-example-annual stories.yml`, not executed yet.
+
 ## Status
 
 The Python draft passes all 22 checks (23 November 2026). The R scripts have not run on it yet. The fixture is built so that SYN-01 is the true favourite and SYN-08 the least preferred, the 2024B trial has no final ranking, and about 3% of farmers have no recorded gender.
