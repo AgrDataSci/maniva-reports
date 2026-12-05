@@ -276,13 +276,14 @@ figure.photo { position: relative; margin: 0 0 4mm 0; break-inside: avoid; }
 figure.photo img { width: 100%; display: block; border-radius: 2mm; }
 
 /* contents, a full page on the theme colour */
-.contents.stories { page: full; height: 297mm; background: var(--primary); color: #fff; padding: 34mm 22mm 20mm 22mm; break-after: page; }
+.contents.stories { page: full; height: 297mm; background: var(--ground, var(--primary)); color: #fff; padding: 34mm 22mm 20mm 22mm; break-after: page; }
 .contents.stories h2 { color: #fff; font: 800 44pt/1 var(--story-font), sans-serif; margin: 0 0 14mm 0; padding: 0; }
 .contents.stories h2::before { display: none; }
-.contents.stories li { border-bottom: 0.3mm solid rgba(255,255,255,.3); padding: 3.4mm 0; font: 500 11.5pt var(--story-font), sans-serif; }
+/* large bold text, so white keeps a contrast of 3 to 1 on a light ground such as the blue theme's */
+.contents.stories li { border-bottom: 0.3mm solid rgba(255,255,255,.4); padding: 3mm 0; font: 700 14pt/1.25 var(--story-font), sans-serif; }
 .contents.stories li a { display: flex; gap: 4mm; align-items: center; color: #fff; border: 0; width: 100%; }
-.contents.stories li .nm { color: #fff; font-weight: 600; flex: 1; }
-.contents.stories li .pg { color: var(--highlight); font-weight: 700; }
+.contents.stories li .nm { color: #fff; font-weight: 700; flex: 1; }
+.contents.stories li .pg { color: #fff; font-weight: 800; }
 .contents.stories .dot { width: 3.2mm; height: 3.2mm; border-radius: 50%; background: rgba(255,255,255,.35); border: 0.4mm solid rgba(255,255,255,.85); flex: 0 0 auto; }
 
 /* index of story cards */

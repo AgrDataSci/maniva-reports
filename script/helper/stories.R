@@ -93,10 +93,14 @@ story_palette = function(theme) {
 
   cols = unlist(theme$story_colours)
   if (is.null(cols)) cols = c(theme$colours$primary, theme$colours$accent_dark)
-  ink = vapply(cols, function(c) {
-    v = grDevices::col2rgb(c)[, 1] / 255
-    if (sum(c(0.2126, 0.7152, 0.0722) * v) > 0.5) "#010D09" else "#FFFFFF"
-  }, character(1))
+  # the text colour with the higher contrast ratio on the story colour, white or ink
+  lum = function(h) {
+    v = grDevices::col2rgb(h)[, 1] / 255
+    v = ifelse(v <= 0.03928, v / 12.92, ((v + 0.055) / 1.055)^2.4)
+    sum(c(0.2126, 0.7152, 0.0722) * v)
+  }
+  ratio = function(a, b) { l = sort(c(lum(a), lum(b)), decreasing = TRUE); (l[1] + 0.05) / (l[2] + 0.05) }
+  ink = vapply(cols, function(c) if (ratio(c, "#FFFFFF") >= ratio(c, "#010D09")) "#FFFFFF" else "#010D09", character(1))
   data.frame(bg = cols, ink = unname(ink), stringsAsFactors = FALSE)
 
 }

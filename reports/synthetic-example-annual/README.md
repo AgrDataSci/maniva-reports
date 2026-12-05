@@ -23,7 +23,7 @@ In R, `Rscript script/01-analysis.R reports/synthetic-example-annual`, then `02-
 
 ## Stories layout
 
-`stories.yml` renders the same synthetic results in the stories layout, from `content/stories.md`, to `output/synthetic-example-stories-2024.pdf` and `.docx`. The photos come from the cleared photos of tricot-workshop and illustrate tricot trials in general. They do not show the synthetic trials, and the text says so.
+`stories.yml` renders the same synthetic results in the stories layout and the blue theme, from `content/stories.md`, to `output/synthetic-example-stories-2024.pdf` and `.docx`. The photos come from the cleared photos of tricot-workshop and illustrate tricot trials in general. They do not show the synthetic trials, and the text says so.
 
 ```
 MANIVA_PHOTOS=../tricot-workshop/assets/img/photos python3 reports/synthetic-example-annual/script/other-language/render.py reports/synthetic-example-annual stories.yml

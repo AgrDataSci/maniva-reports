@@ -52,7 +52,7 @@ The share was 73% of 321 plots in 2023 and 68% of 294 plots in 2024. The interva
 *Figure 2. Plots rated better than the local variety by year, with 95% intervals from a bootstrap over farms. Synthetic data.*
 
 ## An early signal from the second trial
-<!-- story: photo=training-pots-abc.jpg colour=3 group="Stories from the trials" -->
+<!-- story: photo=tanzania-29.jpg colour=3 group="Stories from the trials" -->
 
 The second 2024 trial, SYN24B, has rankings up to the reproductive stage only, from 100 farmers.
 

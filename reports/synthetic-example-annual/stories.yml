@@ -1,5 +1,5 @@
 # Stories-layout version of the synthetic example, to test the layout. Synthetic data.
-# The photos come from tricot-workshop and illustrate tricot trials in general. They do not show
+# Blue theme. The photos come from tricot-workshop and illustrate tricot trials in general. They do not show
 # the synthetic trials. Render with MANIVA_PHOTOS set, or a clone of tricot-workshop next to this repository.
 type: annual
 cover_style: stories
@@ -19,10 +19,10 @@ authors: []
 institutions:
 - Synthetic Research Institute
 - Synthetic National Partner
-theme: cgiar
+theme: blue
 logos: []
 cover_photo:
-  photo: tanzania-bean-mixture.jpg
+  photo: tanzania-16.jpg
 map_bbox: null
 map_labels:
 - - Open ocean, synthetic sites

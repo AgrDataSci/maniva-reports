@@ -48,6 +48,8 @@ A theme is a YAML file with colours, fonts and chart colours. `themes/cgiar.yml`
 | `rule` | Table lines and dividers | `#E2E0DF` | Portfolio Narrative |
 | `status` (on_track, delayed, off_track) | Dots of the status chips | `#88C445`, `#F1D71B`, `#EA4636` | RTB |
 
+`themes/blue.yml` is a second theme, for the stories layout above all. Its colours are read from the vector fills of the 2025 annual report of the Alliance of Bioversity International and CIAT, which the team supplied. Navy `#173F6E`, dark blue `#275B9B` as `primary` and the bright blue `#2893D1` as `ground`, the colour of the full-page contents. Its story colours are the blue, purple, green, orange, olive and red of that report, and its font is Barlow. Like every theme it is the team's choice of colours, not an official brand template. `ground` is optional in any theme. Without it the contents page of the stories layout takes `primary`.
+
 To add a theme, copy `themes/cgiar.yml`, rename it, change the values and name it in `report.yml`. Check that white text on `primary` and `primary_dark`, and `accent` on `primary_dark`, keep a contrast ratio of at least 4.5 to 1.
 
 ## Cover styles
@@ -66,7 +68,7 @@ A cover photograph comes only from the authors, with its credit, and the report 
 
 ## Stories layout
 
-`style: stories` in `report.yml` sets a magazine layout led by photographs, for annual reports and key result stories. Its structure follows the magazine annual reports that research centres publish. The colours come from the theme (`story_colours`) and the font is Barlow, bundled in `template/fonts/barlow` under the SIL Open Font License. It is the team's layout and not the brand of any organisation. `reports/synthetic-example-annual/stories.yml` renders the synthetic example in it.
+`style: stories` in `report.yml` sets a magazine layout led by photographs, for annual reports and key result stories. Its structure follows the magazine annual reports that research centres publish. It works with any theme, and `theme: blue` gives it the blue palette. The colours come from the theme (`story_colours`, each story's text in white or ink, whichever has the higher contrast) and the font is Barlow, bundled in `template/fonts/barlow` under the SIL Open Font License. It is the team's layout and not the brand of any organisation. `reports/synthetic-example-annual/stories.yml` renders the synthetic example in it.
 
 | Part | How the authors write it | What it becomes |
 |---|---|---|
@@ -80,7 +82,7 @@ A cover photograph comes only from the authors, with its credit, and the report 
 Rules for the photographs.
 
 - They come from `assets/img/photos` of [tricot-workshop](https://github.com/AgrDataSci/tricot-workshop), named by file. The renderer finds the folder from `photos.source` in `report.yml`, the environment variable `MANIVA_PHOTOS` or a clone of tricot-workshop next to this repository.
-- Only photos marked yes in the Reports column of its `CREDITS.md` are used. The renderer stops on any other photo, on a photo without a confirmed credit, and on a photo marked small on the cover.
+- Only photos marked yes in the Reports column of its `CREDITS.md` are used. Photos marked no, among them every photo of Kauê de Sousa, stay in the workshop materials. The renderer stops on any other photo, on a photo without a confirmed credit, and on a photo marked small on the cover.
 - Every photo carries its credit, printed on it. The renderer copies each photo into `output/photos/`, which git ignores, and lists it in `output/tables/photo-credits.csv`. `tests/check-report.py` checks that list against `CREDITS.md` and the credits against the PDF.
 - A photo illustrates. It is never a result. When the people or places in a photo are not those of the trials in the report, the report says so, as the synthetic example does.
 - Quotes in a story come from people who said them, with their name and role. Never write a quote for a real person.

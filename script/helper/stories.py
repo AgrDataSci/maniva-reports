@@ -128,12 +128,16 @@ def palette(theme):
     """Story colours from the theme, each with the text colour that reads on it."""
     cols = theme.get('story_colours') or \
         [theme['colours']['primary'], theme['colours'].get('accent_dark', '#494D5A')]
-    out = []
-    for c in cols:
-        r, g, b = (int(c.lstrip('#')[i:i + 2], 16) / 255 for i in (0, 2, 4))
-        lum = 0.2126 * r + 0.7152 * g + 0.0722 * b
-        out.append((c, '#010D09' if lum > 0.5 else '#FFFFFF'))
-    return out
+    def lum(h):
+        v = [int(h.lstrip('#')[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+        v = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in v]
+        return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]
+
+    def ratio(a, b):
+        hi, lo = sorted((lum(a), lum(b)), reverse=True)
+        return (hi + 0.05) / (lo + 0.05)
+    # the text colour with the higher contrast ratio on the story colour, white or ink
+    return [(c, max(('#FFFFFF', '#010D09'), key=lambda t: ratio(c, t))) for c in cols]
 
 
 # ----------------------------------------------------------------------------- body
