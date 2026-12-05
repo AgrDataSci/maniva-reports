@@ -75,8 +75,23 @@ The decision records in tricot-analysis-workflows govern. These are the points a
 - **Groups.** Compare only groups with at least 20 valid answers each, and never the unlabelled ones. Check whether the group is confounded with site, and test within sites when it is. When the test is not significant, write that there are not yet enough answers to tell.
 - **Gender ratio.** Report the share of women and say which population it reflects. An unequal ratio is not a flaw to correct.
 - **Measured yield.** Use `value_standard` and `unit_standard` when they exist. State the protocol, the unit and the flags. When sites applied the protocol differently, compare within farms only.
+- **Zero weights and lost plots.** A zero plot weight is a plot or a farm that was not harvested, never a yield. Report the count as an outcome of the season. Drop the harvest rankings of a lost plot, since the form produced them, and keep the farm as a comparison of its two harvested plots. `decisions/data-quality.md` has the rules and the checks of rankings against weights.
+- **Harvest rows.** Select them by trait and observer. The harvest collection moment carries different names between seasons of one programme.
+- **Weather.** Compute indices with climatrends from the planting date of each farm, as `decisions/climate-environment.md` requires. District or seasonal totals are a first look and can hide what plot-level windows show. In a draft computed outside R, name every index that is not a climatrends index and every threshold the analyst chose.
 - **Open answers.** Code the reasons participants gave into themes with a documented keyword list, kept in the report folder. Report the share of participants per theme and say that the coding is by keyword. Ask a native speaker to review it before publication.
 - **Significance level.** 0.05, or 0.10 with a stated reason.
+
+## Data quality reviews
+
+A report can assess the quality of the data instead of the performance of the entries. It follows `decisions/data-quality.md` in tricot-analysis-workflows and these rules.
+
+- **Lead with what the data support.** The summary states what holds first, then the patterns a user should know.
+- **Every issue comes with its reach.** How many farms, in which seasons, and where it does not occur. An issue of one trial is never written as a property of the method or of the other trials.
+- **Every issue comes with its explanation.** Most lie in logistics, funds, the growth of a field team, the design of the form or the season. Say when an explanation fits the data and has not been tested, and name who can confirm it.
+- **No verdict tables.** A table that grades the work of a partner invites a reader to judge. Findings are sentences with their evidence.
+- **Suggestions lead by influence.** The people who ran the trials do not work for the authors. Credit what their data made possible, offer suggestions they can decline, and say which changes the authors will make in the forms or the data themselves.
+- **Results only.** The report holds results, tests and recommendations. Lessons for the data and decisions taken while drafting go to the data repository, not into the text.
+- **The limitations stay.** A weakness the report names is read as honesty. One a reader finds is read as a flaw.
 
 ## Wording
 
@@ -108,6 +123,8 @@ The decision records in tricot-analysis-workflows govern. These are the points a
 5. Names of people, institutes, funders and grants come from the metadata or the authors.
 6. The limitations section exists in `content/report.md`.
 7. tricot and maniva are lowercase everywhere. No em-dashes and no colons in running text.
+8. No file in the report folder holds a row per participant, per farm or per submitting account. Scripts read such files from a path outside the folder.
+9. In a data quality review, every issue states its reach and its explanation.
 8. Every page of the PDF was looked at. No table row is cut, no label overlaps, no figure is unreadable in greyscale.
 9. The cover says draft until the authors approve and the R scripts have run.
 10. The data statement gives the DOI, the licence and the path to the files.

@@ -48,6 +48,7 @@ Once per conversation, before the first report, read the files you need from `ht
 - Report a computed result only when the code ran in this conversation. Never show illustrative numbers as if they described the user's data.
 - Every report has a section on limitations. The author may hold it back from one version, and the file keeps it.
 - The data are read-only. When you find an error in a trial file, help the user report it to the data managers through an issue in tricot-data, and say how you handled it in the report.
+- A review of data quality is a report type of its own in tone. Follow "Data quality reviews" in `docs/report-standard.md` and `decisions/data-quality.md` in tricot-analysis-workflows. State each issue with its reach and its explanation.
 - Data that are not public yet stay private. A report on them lives in `reports/private/`, which git ignores. Never push it to a public repository, and do not copy participant-level data into the report folder.
 - Check the input for personal data such as names, phone numbers or exact GPS points before you write or map anything.
 - Logos and brand colours belong to their organisations. Use the logos in `logos/`, or a file the user supplies, and only for organisations that took part in the work. Find an organisation in `logos/registry.json` by its name or acronym and write its id under `logos` in `report.yml`, as "How an agent picks a logo" in `logos/README.md` says. Tell the user when a logo is traced, PNG only or missing.
