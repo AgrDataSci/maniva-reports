@@ -59,9 +59,31 @@ To add a theme, copy `themes/cgiar.yml`, rename it, change the values and name i
 | `band` | Technical reports. The default | Full-width band in the primary colour with the title, headline tiles below |
 | `annual` | Annual reports | After the Portfolio Narrative. Logos on white at the top, then a deep green band with the programme label, "Annual technical report" and the year, and the title in mint. A photograph below when the authors supply one, headline tiles for the year and since the start at the foot |
 | `working_paper` | Working papers, with the `cgiar-dta` theme for the Digital Transformation Accelerator | After the DTA working paper of October 2026. CGIAR logo and "Working Paper" on white with a patterned strip at the left, the title in a serif in mint on a deep green band with authors and date, and a patterned field below that holds the cover photograph. A patterned strip runs down the right edge of every text page. The back cover has the pattern, a deep green band with the CGIAR statement and the contacts, and the CGIAR and DTA logo lockup. The pattern is drawn by the renderer from the theme colours `pattern` and `pattern_mark`, never copied from the paper's artwork |
+| `stories` | Annual reports and key result stories led by photographs, with `style: stories` | A full-bleed photograph with the kicker, title, subtitle, headline tiles and date over a dark shade at the foot, and the logos on a white tab at the top. See "Stories layout" below |
 | `event` | Reports made for a workshop or event. Planned, not built yet | Dark green band with partner logos at top right, a two-tone title, a black-and-white photograph when supplied, date and place in bold |
 
-A cover photograph comes only from the authors, with its credit, and the report states the credit in the caption or the colophon.
+A cover photograph comes only from the authors, with its credit, and the report states the credit in the caption or the colophon. The stories layout takes its photographs from the cleared photos of tricot-workshop instead, as described below.
+
+## Stories layout
+
+`style: stories` in `report.yml` sets a magazine layout led by photographs, for annual reports and key result stories. Its structure follows the magazine annual reports that research centres publish. The colours come from the theme (`story_colours`) and the font is Barlow, bundled in `template/fonts/barlow` under the SIL Open Font License. It is the team's layout and not the brand of any organisation. `reports/synthetic-example-annual/stories.yml` renders the synthetic example in it.
+
+| Part | How the authors write it | What it becomes |
+|---|---|---|
+| Cover | `cover_style: stories`, `cover_photo: {photo: file.jpg}` | The photograph over the whole page, its credit at top right |
+| Contents | Nothing. Every section is listed | A full page on the primary colour, a dot of the story colour beside each story, page numbers |
+| Story | `## Title`, then `<!-- story: photo=file.jpg colour=2 group="Stories from the trials" -->` on the next line | A new page. The group in small capitals, the title in the story colour, a lede column with the first paragraph in bold, the photograph and the block quotes as pull quotes, and the rest of the text beside it. `<!-- end-stories -->` after the last story stops it from taking the next section |
+| Story index | `<!-- story-index -->` | One card per story, in its colour, with the photograph, the first sentence and the page |
+| Key numbers | `<!-- numbers -->` before a list whose items open with a bold number | Coloured blocks with the number large and its line below |
+| Photo in the text | `![Description](photo:file.jpg)` | The photograph with its credit on it |
+
+Rules for the photographs.
+
+- They come from `assets/img/photos` of [tricot-workshop](https://github.com/AgrDataSci/tricot-workshop), named by file. The renderer finds the folder from `photos.source` in `report.yml`, the environment variable `MANIVA_PHOTOS` or a clone of tricot-workshop next to this repository.
+- Only photos marked yes in the Reports column of its `CREDITS.md` are used. The renderer stops on any other photo, on a photo without a confirmed credit, and on a photo marked small on the cover.
+- Every photo carries its credit, printed on it. The renderer copies each photo into `output/photos/`, which git ignores, and lists it in `output/tables/photo-credits.csv`. `tests/check-report.py` checks that list against `CREDITS.md` and the credits against the PDF.
+- A photo illustrates. It is never a result. When the people or places in a photo are not those of the trials in the report, the report says so, as the synthetic example does.
+- Quotes in a story come from people who said them, with their name and role. Never write a quote for a real person.
 
 ## Logos
 

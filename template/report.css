@@ -237,3 +237,82 @@ section.back .foot img { height: 15mm; width: auto; }
 .contents li .pg { flex: 0 0 auto; min-width: 8mm; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
 body.wp .contents li .nm { display: flex; gap: 2mm; }
 body.wp .contents li .nm::after { content: ""; flex: 1 1 auto; border-bottom: 0.3mm dotted var(--muted); margin-bottom: 1.2mm; }
+
+/* ------------------------------------------------------------------ stories layout
+   A magazine-style layout led by photographs, for annual reports and key result stories. Set
+   style: stories in report.yml. Colours come from the theme (colours.stories), the font is Barlow
+   from template/fonts/barlow. The structure follows the magazine annual reports of research
+   centres. It is the team's layout and not the brand of any organisation.
+   script/helper/stories.py writes the HTML these rules style. */
+
+@page full { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+body.stories p { text-align: left; }
+body.stories h2 { font-weight: 700; letter-spacing: -.005em; }
+
+/* cover, a full-bleed photograph with the title over a shade */
+.cover.stories { position: relative; height: 297mm; overflow: hidden; background: var(--deep); color: #fff; display: block; page: full; }
+.cover.stories img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover.stories .shade { position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 42%, rgba(2,33,26,.86) 74%, rgba(2,33,26,.96) 100%); }
+.cover.stories .credit { right: 6mm; top: 6mm; bottom: auto; z-index: 2; }
+.cover.stories .logochip { position: absolute; left: 16mm; top: 0; z-index: 2; background: #fff; border-radius: 0 0 3mm 3mm;
+  padding: 6mm 6mm 5mm 6mm; display: flex; gap: 5mm; align-items: center; }
+.cover.stories .logochip img { height: calc(13mm * var(--logo-scale, 1)); width: auto; max-width: 40mm; object-fit: contain; }
+.cover.stories .kicker { font: 700 11pt var(--story-font), sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--highlight); margin-bottom: 4mm; }
+.cover.stories .titleblock { position: absolute; left: 16mm; right: 16mm; bottom: 14mm; z-index: 2; }
+.cover.stories h1 { font: 800 38pt/1.04 var(--story-font), sans-serif; margin: 0 0 4mm 0; color: #fff; max-width: 170mm; }
+.cover.stories .sub { font: 500 14pt/1.3 var(--story-font), sans-serif; color: var(--cover-subtext); max-width: 160mm; margin-bottom: 9mm; }
+.cover.stories .tiles { gap: 3mm; margin-bottom: 7mm; }
+.cover.stories .tile { background: rgba(255,255,255,.13); border: 0.3mm solid rgba(255,255,255,.35); }
+.cover.stories .tile .n { font-family: var(--story-font), sans-serif; font-weight: 800; color: var(--accent); }
+.cover.stories .meta { display: flex; justify-content: space-between; align-items: center; padding-top: 3mm;
+  border-top: 0.3mm solid rgba(255,255,255,.35); font: 500 9pt var(--story-font), sans-serif; color: #fff; }
+.cover.stories .status { color: #fff; border-color: #fff; }
+
+/* photo credit, printed on every photo */
+.credit { position: absolute; right: 2mm; bottom: 2mm; font: italic 500 6.6pt var(--story-font, var(--font-body)), sans-serif; color: #fff;
+  background: rgba(0,0,0,.45); padding: .5mm 1.6mm; border-radius: 1mm; }
+figure.photo { position: relative; margin: 0 0 4mm 0; break-inside: avoid; }
+figure.photo img { width: 100%; display: block; border-radius: 2mm; }
+
+/* contents, a full page on the theme colour */
+.contents.stories { page: full; height: 297mm; background: var(--primary); color: #fff; padding: 34mm 22mm 20mm 22mm; break-after: page; }
+.contents.stories h2 { color: #fff; font: 800 44pt/1 var(--story-font), sans-serif; margin: 0 0 14mm 0; padding: 0; }
+.contents.stories h2::before { display: none; }
+.contents.stories li { border-bottom: 0.3mm solid rgba(255,255,255,.3); padding: 3.4mm 0; font: 500 11.5pt var(--story-font), sans-serif; }
+.contents.stories li a { display: flex; gap: 4mm; align-items: center; color: #fff; border: 0; width: 100%; }
+.contents.stories li .nm { color: #fff; font-weight: 600; flex: 1; }
+.contents.stories li .pg { color: var(--highlight); font-weight: 700; }
+.contents.stories .dot { width: 3.2mm; height: 3.2mm; border-radius: 50%; background: rgba(255,255,255,.35); border: 0.4mm solid rgba(255,255,255,.85); flex: 0 0 auto; }
+
+/* index of story cards */
+.storycards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 5mm 0 6mm 0; }
+.storycard { display: flex; flex-direction: column; border: 0; border-radius: 2.5mm; overflow: hidden; background: var(--story); color: var(--story-ink);
+  break-inside: avoid; min-height: 70mm; }
+.storycard .pic { height: 34mm; background: var(--tint); }
+.storycard .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.storycard .txt { padding: 3.5mm 4mm 4mm 4mm; display: flex; flex-direction: column; flex: 1; }
+.storycard h3 { font: 700 11pt/1.2 var(--story-font), sans-serif; color: var(--story-ink); margin: 0 0 2mm 0; }
+.storycard p { font: 400 8.6pt/1.38 var(--story-font), sans-serif; color: var(--story-ink); margin: 0 0 3mm 0; }
+.storycard .pg { margin-top: auto; align-self: flex-start; font: 700 7.6pt var(--story-font), sans-serif; background: #fff; color: var(--ink);
+  border-radius: 4mm; padding: .8mm 3mm; }
+
+/* a story, a lede column with photo and quotes beside the text */
+section.storypage { break-before: page; }
+section.storypage .group { font: 700 9pt var(--story-font), sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--primary); margin-bottom: 2mm; }
+section.storypage h2.story-title { font: 800 22pt/1.1 var(--story-font), sans-serif; color: var(--story); margin: 0 0 7mm 0; padding: 0; }
+section.storypage h2.story-title::before { display: none; }
+.storycols { display: grid; grid-template-columns: 60mm 1fr; gap: 8mm; align-items: start; }
+.storycols aside p.lede { font: 700 12pt/1.36 var(--story-font), sans-serif; color: var(--ink); margin-bottom: 5mm; }
+.storycols .storybody { font-size: 9.8pt; line-height: 1.52; }
+.storycols .storybody h3 { color: var(--story); font-family: var(--story-font), sans-serif; font-size: 11.5pt; }
+blockquote { margin: 4mm 0; padding: 0 0 0 4mm; border-left: 1.2mm solid var(--story, var(--accent)); }
+blockquote.pull p { font: 700 11pt/1.35 var(--story-font), sans-serif; color: var(--ink); margin-bottom: 1.5mm; }
+blockquote.pull p:last-child { font: 500 8pt/1.35 var(--story-font), sans-serif; color: var(--muted); }
+
+/* blocks of key numbers */
+.numberblocks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; margin: 4mm 0 6mm 0; }
+.numberblock { background: var(--story); color: var(--story-ink); border-radius: 2.5mm; padding: 4.5mm 4.5mm 4mm 4.5mm; break-inside: avoid; }
+.numberblock .n { font: 800 24pt/1 var(--story-font), sans-serif; color: var(--story-ink); margin-bottom: 2mm; }
+.numberblock .l { font: 500 8.6pt/1.35 var(--story-font), sans-serif; color: var(--story-ink); }
+.numberblock .l strong, .numberblock .n strong { color: inherit; }

@@ -8,9 +8,9 @@
 
 
 #' Read report.yml of a report folder
-read_config = function(report) {
+read_config = function(report, settings = "report.yml") {
 
-  cfg = yaml::read_yaml(file.path(report, "report.yml"))
+  cfg = yaml::read_yaml(file.path(report, settings))
   cfg$report = normalizePath(report)
   cfg
 

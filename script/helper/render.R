@@ -8,9 +8,9 @@
 #   report.yml, turns the summary into finding cards, sets figures with their
 #   captions and applies the theme. Nothing in the text depends on the layout.
 
-render_report = function(report) {
+render_report = function(report, settings = "report.yml") {
 
-  cfg = read_config(report)
+  cfg = read_config(report, settings)
   theme = read_theme(cfg)
   cfg = with_analysis_level(cfg, report)
   esc = function(x) {
@@ -20,7 +20,10 @@ render_report = function(report) {
   }
 
   # 1. content, without the sections the authors hold back
-  lines = readLines(file.path(report, "content", "report.md"), encoding = "UTF-8")
+  lines = readLines(file.path(report, if (is.null(cfg$content)) file.path("content", "report.md") else cfg$content), encoding = "UTF-8")
+  # stories layout, magazine pages led by photographs (script/helper/stories.R)
+  stories_style = identical(cfg$style, "stories")
+  if (stories_style) photos = photo_library(cfg, report)
   section = cumsum(grepl("^## ", lines))
   heads = sub("^## ", "", lines[grepl("^## ", lines)])
   drop = which(trimws(heads) %in% unlist(cfg$exclude_sections))
@@ -144,6 +147,16 @@ render_report = function(report) {
     body = sub(st, paste0("<section class=\"story\">", h2, inner, "</section>"), body, fixed = TRUE)
   }
 
+  # 7b. stories layout. Headings get ids first, which the story cards and the contents link to.
+  found = list()
+  if (stories_style) {
+    k = 0
+    while (grepl("<h2(?! id=)", body, perl = TRUE)) { k = k + 1; body = sub("<h2(?! id=)", paste0("<h2 id=\"sec-", k, "\""), body, perl = TRUE) }
+    sb = stories_body(body, cfg, theme, photos)
+    body = sb$body
+    found = sb$stories
+  }
+
   # 8. cover from report.yml
   tiles = paste(vapply(cfg$highlights, function(t) {
     paste0("<div class=\"tile\"><div class=\"n\">", esc(as.character(t$value)), "</div><div class=\"l\">", esc(t$label), "</div></div>")
@@ -180,6 +193,11 @@ render_report = function(report) {
                    "<div class=\"meta\"><div>", esc(as.character(cfg$date)), "</div>",
                    if (!is.null(cfg$status)) paste0("<div class=\"status\">", esc(cfg$status), "</div>") else "",
                    "</div></div></section>")
+  }
+
+  if (stories_style) {
+    st_html = if (!is.null(cfg$status)) paste0("<div class=\"status\">", esc(cfg$status), "</div>") else ""
+    cover = stories_cover(cfg, photos, logos, st_html)
   }
 
   # 9. colophon and contents, annual type only
@@ -219,6 +237,11 @@ render_report = function(report) {
     front = paste0(front, "<section class=\"contents\"><h2>Table of contents</h2><ol>", items, "</ol></section>")
   }
 
+  if (stories_style) {
+    # one contents page on the theme colour, in every report type of this layout
+    front = paste0(sub("(?s)<section class=\"contents\">.*?</section>", "", front, perl = TRUE), stories_contents(heads, found))
+  }
+
   # 10. theme variables and stylesheet
   co = theme$colours
   vars = paste0(" --", gsub("_", "-", names(co)), ": ", unlist(co), ";", collapse = "")
@@ -227,10 +250,17 @@ render_report = function(report) {
   vars = paste0(":root {", vars,
                 " --font-body: \"", theme$fonts$body, "\"; --font-display: \"", theme$fonts$display,
                 "\"; --font-mono: \"", theme$fonts$mono, "\"; --footer-title: \"", gsub("\"", "'", footer), "\"; }")
+  if (stories_style) {
+    # the whole document, page footers included, takes the font of the layout
+    sf = if (is.null(cfg$story_font)) "Barlow" else cfg$story_font
+    vars = sub(paste0("--font-body: \"", theme$fonts$body, "\""), paste0("--font-body: \"", sf, "\""), vars, fixed = TRUE)
+    vars = sub(paste0("--font-display: \"", theme$fonts$display, "\""), paste0("--font-display: \"", sf, "\""), vars, fixed = TRUE)
+    vars = paste0(stories_font_css(report), "\n", sub(" }$", paste0(" --story-font: \"", sf, "\"; }"), vars))
+  }
   css = paste(readLines(file.path("template", "report.css"), encoding = "UTF-8"), collapse = "\n")
   lang = if (is.null(cfg$language)) "en" else cfg$language
   doc = paste0("<!DOCTYPE html><html lang=\"", lang, "\"><head><meta charset=\"utf-8\"><title>", esc(cfg$title), ". ",
-               esc(cfg$subtitle), "</title><style>", vars, "\n", css, "</style></head><body>\n", cover, "\n", front, "\n", body, "\n</body></html>")
+               esc(cfg$subtitle), "</title><style>", vars, "\n", css, "</style></head><body", if (stories_style) " class=\"stories\"" else "", ">\n", cover, "\n", front, "\n", body, "\n</body></html>")
 
   out_html = file.path(report, "report.html")
   writeLines(doc, out_html, useBytes = TRUE)
@@ -251,12 +281,13 @@ render_report = function(report) {
     writeLines(gsub("\\{\\{PG:[0-9]+\\}\\}", "00", doc), out_html, useBytes = TRUE)
     print_pdf()
     txt = gsub("\\s+", " ", pdftools::pdf_text(out_pdf))
-    toc = which(grepl("Table of contents", txt, fixed = TRUE))[1]
+    # the stories layout titles its contents page "Contents"
+    toc = which(grepl("Table of contents", txt, fixed = TRUE) | (stories_style & grepl("^\\s*Contents", txt)))[1]
     from = if (is.na(toc)) 1 else toc + 1
     for (i in seq_len(nrow(heads))) {
       key = gsub("\\s+", " ", trimws(heads$nm[i]))
       pg = which(grepl(key, txt, fixed = TRUE) & seq_along(txt) >= from)[1]
-      doc = sub(paste0("{{PG:", i, "}}"), if (is.na(pg)) "" else as.character(pg), doc, fixed = TRUE)
+      doc = gsub(paste0("{{PG:", i, "}}"), if (is.na(pg)) "" else as.character(pg), doc, fixed = TRUE)
       if (!is.na(pg)) from = pg
     }
     writeLines(doc, out_html, useBytes = TRUE)
@@ -264,9 +295,11 @@ render_report = function(report) {
   print_pdf()
 
   # 11b. machine-readable summary and attachments
+  if (stories_style) photos$write()
   attach_data(report, cfg, shared, out_pdf)
 
   # 12. Word version, for comments and edits, with the styles of template/reference.docx
+  if (stories_style) lines = strsplit(stories_docx_markdown(paste(lines, collapse = "\n"), photos), "\n", fixed = TRUE)[[1]]
   out_docx = render_docx(report, cfg, lines, sub("[.]pdf$", ".docx", out_pdf))
 
   c(out_pdf, out_docx)

@@ -1,4 +1,4 @@
-"""Render a maniva report folder to HTML and PDF, technical or annual type.
+"""Render a maniva report folder to HTML and PDF, technical or annual type, in the standard or the stories layout.
 
 Python mirror of script/03-render.R, kept here because this report was rendered where R was not
 available. It follows the same steps and reads the same report.yml, theme and stylesheet.
@@ -30,6 +30,11 @@ cfg = yaml.safe_load(open(os.path.join(report, sys.argv[2] if len(sys.argv) > 2 
 theme = yaml.safe_load(open(os.path.join(root, 'themes', cfg.get('theme', 'cgiar') + '.yml'), encoding='utf-8'))
 esc = html.escape
 annual = cfg.get('type') == 'annual'
+stories_style = cfg.get('style') == 'stories'  # magazine layout led by photographs, script/helper/stories.py
+if stories_style:
+    sys.path.insert(0, os.path.join(root, 'script', 'helper'))
+    import stories
+    photos = stories.Photos(cfg, root, report)
 wp = cfg.get('type') == 'working_paper'  # working paper, after the DTA working paper of October 2026
 # analysis level, from report.yml or from output/preflight.json written by tests/preflight.py
 _pf = os.path.join(report, 'output', 'preflight.json')
@@ -198,6 +203,11 @@ if st:
         inner = (hm.group(1) + f'<div class="storygrid"><div><div class="storytext">{rest}</div>{figure_html}</div>{panel}</div>')
     body = body.replace(st.group(0), f'<section class="story">{st.group(1)}{inner}</section>')
 
+# 7b. stories layout, story pages, story cards, number blocks and photos in the text
+story_list = []
+if stories_style:
+    body, story_list = stories.body(body, cfg, theme, photos)
+
 # 8. cover from report.yml ----------------------------------------------------
 def tiles_html(ts):
     return ''.join(f'<div class="tile"><div class="n">{esc(str(t["value"]))}</div><div class="l">{esc(t["label"])}</div></div>' for t in ts)
@@ -265,6 +275,8 @@ elif cfg.get('cover_style') == 'annual':
 <div class="photo">{pic}</div>
 <div class="bottom">{groups}<div class="inst">{inst}</div>
 <div class="meta"><div>{esc(str(cfg.get("date", "")))}</div>{status}</div></div></section>'''
+elif stories_style:
+    cover = stories.cover(cfg, photos, logos, status)
 else:
     cover = f'''<section class="cover"><div class="top"><div class="kicker">{esc(cfg.get("kicker", "Technical report"))}</div>
 <h1>{esc(cfg["title"])}</h1><div class="sub">{esc(cfg.get("subtitle", ""))}</div></div>
@@ -336,6 +348,10 @@ if annual:
     items = ''.join(f'<li><a href="#sec-{i}"><span class="lab">{esc(l) if l else ""}</span><span class="nm">{nm}</span><span class="pg">{{{{PG:sec-{i}}}}}</span></a></li>' for i, (l, nm) in enumerate(heads, 1))
     front += f'<section class="contents"><h2>Table of contents</h2><ol>{items}</ol></section>'
 
+if stories_style:
+    # one contents page on the theme colour, in every report type of this layout
+    front = re.sub(r'<section class="contents">.*?</section>', '', front, flags=re.S) + stories.contents(heads, story_list)
+
 # 10. theme variables and stylesheet -----------------------------------------
 c, f = theme['colours'], theme['fonts']
 st_cols = {f'status-{k.replace("_", "-")}': v for k, v in (theme.get('status') or {}).items()}
@@ -379,12 +395,19 @@ if 'pattern' in c:
     extra = f' --pattern: {pattern_svg(120, 120, 34, 7, c["pattern"], c["pattern_mark"])} 0 0 / 34mm 34mm; --strip: {strip_svg(c["pattern"], c["pattern_mark"])} 0 0 / 100% 100%;'
 variables = ':root {' + ''.join(f' --{k.replace("_", "-")}: {v};' for k, v in c.items()) + \
     ''.join(f' --{k}: {v};' for k, v in st_cols.items()) + \
-    f' --font-body: "{f["body"]}"; --font-display: "{f["display"]}"; --font-mono: "{f["mono"]}"; --footer-title: "{footer}";{extra} }}'
+    f' --font-body: "{f["body"]}"; --font-display: "{f["display"]}"; --font-mono: "{f["mono"]}"; --footer-title: "{footer}";{extra}' + \
+    (f' --story-font: "{cfg.get("story_font", "Barlow")}";' if stories_style else '') + ' }'
+if stories_style:
+    # the whole document, page footers included, takes the font of the layout
+    sf = cfg.get('story_font', 'Barlow')
+    variables = variables.replace(f'--font-body: "{f["body"]}"', f'--font-body: "{sf}"').replace(f'--font-display: "{f["display"]}"', f'--font-display: "{sf}"')
+if stories_style:
+    variables = stories.font_css(root, report) + variables
 css = open(os.path.join(root, 'template', 'report.css'), encoding='utf-8').read()
 doc = f'''<!DOCTYPE html><html lang="{cfg.get("language", "en")}"><head><meta charset="utf-8">
 <title>{esc(cfg["title"])}. {esc(cfg.get("subtitle", ""))}</title><style>{variables}
 {css}
-{page_css}</style></head><body{' class="wp"' if wp else ''}>
+{page_css}</style></head><body{' class="wp"' if wp else (' class="stories"' if stories_style else '')}>
 {cover}
 {front}
 {body}
@@ -415,6 +438,8 @@ if '{{PG:' in doc:
 print_pdf()
 
 # 11b. machine-readable summary and attachments -------------------------------
+if stories_style:
+    photos.write()  # output/tables/photo-credits.csv, read by tests/check-report.py and attached to the PDF
 # output/report-data.json holds the reporting fields, the PRMS candidates and an index of the figure
 # data. It and every aggregated result table are attached to the PDF, so a reporting tool can read
 # them without parsing the layout. No participant-level table is attached.
@@ -448,6 +473,8 @@ print(out_pdf)
 # PNG. Layout markers become plain Word content, and status chips stay as their words.
 PAGE = '\n```{=openxml}\n<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n```\n'
 md = text
+if stories_style:
+    md = stories.docx_markdown(md, photos)
 split_figs = set(re.findall(r'<!-- split -->\s*!\[[^\]]*\]\(([^)]+)\)', md))
 md = re.sub(r'<!--.*?-->\n?', '', md, flags=re.S)
 
@@ -500,7 +527,11 @@ def styled(style, txt):
 byline = cfg.get('corporate_author') or ', '.join(a['name'] for a in people)
 if wp:
     byline = ', '.join(a['name'] for a in people) or cfg.get('corporate_author', '')
-front_md = f'''{logo_md}
+cover_md = ''
+if stories_style and (cfg.get('cover_photo') or {}).get('photo'):
+    _src, _credit = photos.use(cfg['cover_photo']['photo'], 'cover')
+    cover_md = f'![]({_src}){{width=16.5cm}}\n\n*Photo {_credit}*\n\n'
+front_md = f'''{cover_md}{logo_md}
 
 **{cfg.get("kicker", "")}**
 

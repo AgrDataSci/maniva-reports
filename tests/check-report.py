@@ -46,6 +46,8 @@ notes.append(f'Analysis level {level}. Say it in one line when you deliver.')
 # 3. every figure has its data, and every figure the text names exists
 content = open(os.path.join(report, cfg.get('content') or 'content/report.md'), encoding='utf-8').read()
 for fig in re.findall(r'!\[[^\]]*\]\(([^)]+)\)', content):
+    if fig.startswith('photo:'):
+        continue  # a photo of the stories layout, checked in 3b
     if not os.path.exists(os.path.join(report, fig)):
         fail(f'Figure {fig} is named in the text but does not exist.')
     data = os.path.join(out, 'figure-data', os.path.basename(fig).rsplit('.', 1)[0] + '.csv')
@@ -56,6 +58,29 @@ for tab in re.findall(r'<!-- insert: (\S+) -->', content):
         fail(f'Table {tab} is inserted in the text but does not exist.')
 if not os.path.exists(os.path.join(out, 'report-data.json')):
     fail('No output/report-data.json.')
+
+# 3b. photos of the stories layout. Every photo the renderer used is cleared for reports in the
+# CREDITS.md of tricot-workshop, the cover photo is not a small one, and every credit is printed.
+photo_list = os.path.join(out, 'tables', 'photo-credits.csv')
+if cfg.get('style') == 'stories' or re.search(r'\]\(photo:', content):
+    import csv
+    if not os.path.exists(photo_list):
+        fail('The stories layout wrote no output/tables/photo-credits.csv. Render the report again.')
+    else:
+        used = list(csv.DictReader(open(photo_list, encoding='utf-8')))
+        named = set(re.findall(r'\]\(photo:([^)\s]+)\)', content)) | set(re.findall(r'<!-- story:.*?photo=(\S+)', content))
+        named |= {((cfg.get('cover_photo') or {}).get('photo'))} - {None}
+        for n in sorted(named - {u['file'] for u in used}):
+            fail(f'Photo {n} is named in the text or report.yml but was not rendered. Render the report again.')
+        for u in used:
+            if u['reports'] != 'yes':
+                fail(f'Photo {u["file"]} is not cleared for reports in CREDITS.md of tricot-workshop.')
+            if u['role'] == 'cover' and u['use'].startswith('small'):
+                fail(f'Photo {u["file"]} is marked small and sits on the cover.')
+        pdf_txt = subprocess.run(['pdftotext', pdf, '-'], capture_output=True, text=True).stdout if os.path.exists(pdf) else ''
+        for credit in sorted({u['credit'] for u in used}):
+            if re.sub(r'\s+', '', credit) not in re.sub(r'\s+', '', pdf_txt):
+                fail(f'The credit "{credit}" is not printed in the PDF. Every photo carries its credit.')
 
 # 4. prose rules on the text
 if '—' in content:
