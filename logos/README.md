@@ -1,42 +1,110 @@
 # Logos
 
-Logos the team can place on a report, one name per organisation in lowercase with hyphens, and a suffix for each variant. Most are cut from publications the team supplied, so the marks are the ones CGIAR and its centres used in 2025 and 2026. Others were supplied by the team as files. None is redrawn, recoloured or stretched.
+Logos of the organisations that may appear on a maniva report. [`registry.json`](registry.json) is the record of what is here. It lists each organisation with its names and acronyms, each logo variant, its files, what kind of file it really is, where it comes from and how it may be used. [`registry.schema.json`](registry.schema.json) describes the record, and `tests/check-logos.py` checks that the record matches the files.
 
-| File | Mark | Use on | Source |
-|---|---|---|---|
-| `cgiar.svg`, `cgiar.png` | CGIAR with the tagline "Science for a food-secure future" | White pages | CGIAR Portfolio Narrative 2025, cover |
-| `cgiar-no-tagline.svg`, `.png` | CGIAR without the tagline | White pages, small sizes | Same |
-| `cgiar-white.png` | CGIAR, white | Dark covers and bands | Name tag of the Opportunity Crops India Workshop, 2026 |
-| `alliance-bioversity-ciat.svg`, `.png` | Alliance of Bioversity International and CIAT | White pages | CGIAR Portfolio Narrative 2025, back cover |
-| `alliance-bioversity-ciat-white.png` | Same, white | Dark covers and bands | Name tag, 2026 |
-| `crop-trust.svg`, `.pdf`, `.png` | Crop Trust, horizontal positive, in colour | White pages, reports on work the Crop Trust funds or leads, such as BOLD | High-resolution horizontal positive logo supplied by the team, December 2026 |
-| `crop-trust-white.svg`, `.pdf`, `.png` | Crop Trust, horizontal negative, white | Dark covers and bands | High-resolution horizontal negative logo supplied by the team, December 2026, replacing the name-tag cut |
-| `africarice`, `cifor`, `cimmyt`, `cip`, `icarda`, `icrisat`, `ifpri`, `iita`, `ilri`, `irri`, `iwmi`, `world-agroforestry`, `worldfish` | CGIAR centres, current marks. `cimmyt` is the latest CIMMYT logo | White pages | CGIAR Portfolio Narrative 2025, back cover |
-| `cimmyt-previous` | CIMMYT, earlier mark with the full name in one line | White or light pages, only where the earlier mark is asked for | Vector file supplied by the team, 2026 |
-| `cip-without-tagline` | CIP with "International Potato Center" and no CGIAR line, transparent background | Any light background | Vector file supplied by the team, 2026 |
-| `icar` | Indian Council of Agricultural Research | Reports with ICAR partners | Vector file supplied by the team, 2026 |
-| `cgiar-digital-transformation` | CGIAR Digital Transformation, which maniva is developed under | Reports and material produced through maniva | Traced from a PNG supplied by the team, 2026 |
-| `pabra` | Pan-Africa Bean Research Alliance | PABRA reports | Traced from a PNG supplied by the team, 2026 |
-| `pabra-30-years` | PABRA with the badge of its 30 years | PABRA material of the anniversary | Traced from a PNG supplied by the team, 2026 |
-| `worldveg.png` | World Vegetable Center, round mark with "WorldVeg" | White pages, reports with WorldVeg as data producer or partner | PNG supplied by the team, December 2026, white margin trimmed. 180 pixels high, so keep it small until WorldVeg sends a vector file |
-| `iica.png` | Inter-American Institute for Cooperation on Agriculture (IICA), wordmark with the seal, transparent background | Any light background, reports with IICA as partner | PNG supplied by the team, December 2026, transparent margin trimmed |
-| `iniap.png` | Instituto Nacional de Investigaciones Agropecuarias (INIAP), with the Gobierno del Ecuador mark as supplied | White pages, reports with INIAP as data producer or partner | PNG supplied by the team, December 2026, white margin trimmed |
-| `nmbu.png` | Norwegian University of Life Sciences (NMBU), mark with the full name | White pages, reports with NMBU as partner | PNG supplied by the team, December 2026, white margin trimmed |
-| `norway.png` | Norway, the flag mark with "Norway", the funder mark of the Norwegian government, transparent background | Any light background, reports on work Norway funds, directly or through Norad or the Crop Trust | PNG supplied by the team, December 2026, transparent margin trimmed |
+These marks belong to their organisations. They are not covered by the licence of this repository. None is redrawn, recoloured or stretched.
 
-Every mark comes in three files. SVG is the vector the PDF renderer uses. PDF is the same vector for other tools, such as Word, PowerPoint or InDesign. PNG is 400 pixels high and goes in the Word version of a report. White variants exist only as PNG, with a transparent background, except `crop-trust-white`, which also comes as a vector.
+## What is here
 
-`worldveg`, `norway`, `iica`, `iniap` and `nmbu` exist only as PNG until their organisations send vector files. The PDF renderer takes a PNG path in `report.yml` as it takes an SVG.
+31 variants of 24 organisations, in 79 files. The record also holds Landscape Alliance, which has no file yet.
 
-Traced logos were turned from pixels into vector shapes by colour, so they scale but lose fine detail. Replace them with the official vector file when the organisation sends one.
+| Variant | Mark | Files | Type | Background | Source |
+|---|---|---|---|---|---|
+| `cgiar` | CGIAR. With the tagline "Science for a food-secure future" | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, cover |
+| `cgiar-no-tagline` | CGIAR. Without the tagline, for small sizes | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, cover |
+| `cgiar-white` | CGIAR. Reversed, for dark covers and bands | .png | PNG only | Dark | Name tag of the Opportunity Crops India Workshop, 2026 |
+| `cgiar-digital-transformation` | CGIAR Digital Transformation. Lockup with the CGIAR mark | .svg, .pdf, .png | Traced | Light | Traced from a PNG supplied by the team, 2026 |
+| `alliance-bioversity-ciat` | Alliance of Bioversity International and CIAT | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, back cover |
+| `alliance-bioversity-ciat-white` | Alliance of Bioversity International and CIAT. Reversed, for dark covers and bands | .png | PNG only | Dark | Name tag of the Opportunity Crops India Workshop, 2026 |
+| `africarice` | AfricaRice | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, back cover |
+| `cifor` | Center for International Forestry Research (historical, now Landscape Alliance) | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, back cover |
+| `world-agroforestry` | World Agroforestry (historical, now Landscape Alliance) | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, back cover |
+| `cimmyt` | International Maize and Wheat Improvement Center | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, back cover |
+| `cimmyt-previous` | International Maize and Wheat Improvement Center. Earlier mark with the full name in one line (earlier mark) | .svg, .pdf, .png | Vector | Light | Vector file supplied by the team, 2026 |
+| `cip` | International Potato Center. Current mark with "A CGIAR Research Center" | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, back cover |
+| `cip-without-tagline` | International Potato Center. Without the CGIAR line, transparent background | .svg, .pdf, .png | Vector | Light | Vector file supplied by the team, 2026 |
+| `icarda` | International Center for Agricultural Research in the Dry Areas | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, back cover |
+| `icrisat` | International Crops Research Institute for the Semi-Arid Tropics | .svg, .pdf, .png | Image in SVG | Light | CGIAR Portfolio Narrative 2025, back cover |
+| `ifpri` | International Food Policy Research Institute | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, back cover |
+| `iita` | International Institute of Tropical Agriculture | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, back cover |
+| `ilri` | International Livestock Research Institute | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, back cover |
+| `irri` | International Rice Research Institute | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, back cover |
+| `iwmi` | International Water Management Institute | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, back cover |
+| `worldfish` | WorldFish | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, back cover |
+| `crop-trust` | Crop Trust. Horizontal positive, in colour | .svg, .pdf, .png | Vector | Light | High-resolution horizontal positive logo supplied by the team, December 2026 |
+| `crop-trust-white` | Crop Trust. Horizontal negative, white | .svg, .pdf, .png | Vector | Dark | High-resolution horizontal negative logo supplied by the team, December 2026 |
+| `icar` | Indian Council of Agricultural Research | .svg, .pdf, .png | Vector | Light | Vector file supplied by the team, 2026 |
+| `pabra` | Pan-Africa Bean Research Alliance | .svg, .pdf, .png | Traced | Light | Traced from a PNG supplied by the team, 2026 |
+| `pabra-30-years` | Pan-Africa Bean Research Alliance. With the badge of its 30 years | .svg, .pdf, .png | Traced | Light | Traced from a PNG supplied by the team, 2026 |
+| `worldveg` | World Vegetable Center. Round mark with "WorldVeg" | .png | PNG only | Light | PNG supplied by the team, December 2026, white margin trimmed |
+| `iica` | Inter-American Institute for Cooperation on Agriculture. Wordmark with the seal | .png | PNG only | Light | PNG supplied by the team, December 2026, transparent margin trimmed |
+| `iniap` | Instituto Nacional de Investigaciones Agropecuarias. With the Gobierno del Ecuador mark, as supplied | .png | PNG only | Light | PNG supplied by the team, December 2026, white margin trimmed |
+| `nmbu` | Norwegian University of Life Sciences. Mark with the full name | .png | PNG only | Light | PNG supplied by the team, December 2026, white margin trimmed |
+| `norway` | Norway. Flag mark with "Norway", the funder mark of the Norwegian government | .png | PNG only | Light | PNG supplied by the team, December 2026, transparent margin trimmed |
 
-## How to use them
+The type says what the file holds, whatever its format.
 
-List the files under `logos` in `report.yml`, with paths relative to the report folder, for example `../../logos/cgiar.svg`. The renderer places them at equal height in one row on the cover. Use the white variants only on a dark background.
+- **Vector.** A vector file supplied by the organisation or the team.
+- **Vector, extracted.** Vector shapes cut from an official publication, here the CGIAR Portfolio Narrative 2025.
+- **Traced.** Shapes rebuilt from the pixels of a PNG. They scale but lose fine detail, so they are provisional until the organisation sends its file.
+- **PNG only.** No vector file yet. Keep these small on the page.
+- **Image in SVG.** An SVG and PDF that wrap a picture and hold no vector shapes. `icrisat` is the only one, a 321-pixel image.
 
-## Rules
+A variant with SVG and PDF also has a PNG, 400 pixels high, for the Word version of a report. The PNGs of `cgiar-white`, `alliance-bioversity-ciat-white` and `worldveg` are smaller, 203, 244 and 180 pixels high. The PNGs of the CGIAR centres, `iniap` and `nmbu` have a white background, and the others are transparent.
 
-- Use the logo of an organisation only on a report that organisation took part in, and only with the rights its people grant. CGIAR and each centre publish brand guidelines, and those govern.
-- Never redraw, recolour, crop or stretch a logo. Add a missing logo only from a file the organisation or the authors supply.
-- The Alliance of Bioversity International and CIAT is changing its name at the end of November 2026. Replace its logo here once the new mark is out, and keep the legal name, Bioversity International or CIAT, in the text of a report.
-- These marks belong to their organisations. They are not covered by the licence of this repository.
+CIFOR and World Agroforestry (ICRAF) have worked as Landscape Alliance since June 2026. Their logos stay here, marked historical, for reports on earlier work. Use the Landscape Alliance logo for new work once it is here.
+
+## Files to request
+
+The library works without these, and each stays listed until the organisation sends its file. Ask the communications team of each organisation for the official file, SVG or PDF with vector shapes, in the variant listed.
+
+| Organisation | What is here | What to ask for |
+|---|---|---|
+| Landscape Alliance | Nothing | Current logo for light backgrounds, and a negative if one exists |
+| ICRISAT | A 321-pixel image inside the SVG and PDF | Current logo as vector |
+| World Vegetable Center | PNG, 180 pixels high | Current logo as vector |
+| CGIAR Digital Transformation | Traced from a PNG | Official lockup as vector |
+| PABRA | Traced from a PNG, also the 30 years badge | Current logo and the anniversary logo as vector |
+| CGIAR | Reversed mark as a 203-pixel PNG cut from a name tag | Official negative logo as vector |
+| Alliance of Bioversity International and CIAT | Reversed mark as a 244-pixel PNG cut from a name tag | Official negative logo as vector |
+| IICA | PNG | Wordmark with the seal as vector |
+| INIAP | PNG with the Gobierno del Ecuador mark, long and low | The co-branded logo as vector, and a shorter or stacked version if INIAP approves one |
+| NMBU | PNG | Logo with the full name as vector |
+| Norway | PNG | The Norway funder mark as vector |
+
+## Use a logo in a report
+
+List the logos under `logos` in `report.yml`, by id or by path. Both work, and existing reports keep their paths.
+
+```yaml
+logos:
+  - cgiar                                # institution id, its current logo for light backgrounds
+  - alliance-bioversity-ciat
+  - {institution: cimmyt, variant: cimmyt-previous}   # a named variant
+  - ../../logos/crop-trust.svg           # a path relative to the report folder, as before
+  - partner-logo.png                     # a file the authors put in the report folder
+```
+
+The renderer takes the SVG for the PDF and the PNG for Word. Each logo sits in a box of fixed height and maximum width, so a long wordmark such as Norway does not outweigh a compact mark such as ILRI, and a long row wraps onto a second line. `optical_scale` in the registry adjusts one mark by hand after looking at a layout. All are 1 for now.
+
+Use a logo only for an organisation that took part in the work, and only with the rights its people grant. A logo in this library is not a sign of funding or endorsement. Order and prominence follow the report and any agreement between the partners.
+
+## How an agent picks a logo
+
+1. Find the organisation in `registry.json` by its name or an alias, such as CIP, CIFOR or Norad.
+2. Check that the organisation took part in the work the report covers. If not, leave it out.
+3. If the organisation is historical, say so and ask whether the report covers work before the change. Use `replaced_by` for new work.
+4. Take the current variant for the background of the cover, or the variant the user asks for.
+5. Write its id in `report.yml`. Never write a path to a file that is not in the registry or in the report folder.
+6. Tell the user when a logo is traced, PNG only or missing, and point to the requests above.
+
+Never download a logo, rebuild one with AI, trace one yourself or recolour a positive logo into a negative.
+
+## Add or update a logo
+
+1. Take the file from the organisation or the authors. Keep the original as supplied when it is the official file.
+2. Name it after the variant id, lowercase with hyphens, such as `crop-trust-white.svg`. Trim empty margins without cropping the mark.
+3. Make the PNG 400 pixels high from the vector file, or keep the PNG as supplied when there is no vector file. Never enlarge a small PNG.
+4. Add or update the variant in `registry.json`, with its type, source and the measured `aspect`, `png_height` and `png_transparent`. Mark an earlier mark `historical` rather than deleting it, so earlier reports still render.
+5. Add the variant to the table above, and remove the organisation from the requests when its file arrives.
+6. Run `python3 tests/check-logos.py --sheet sheet.png` and look at the sheet.

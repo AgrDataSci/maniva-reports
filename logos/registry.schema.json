@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AgrDataSci/maniva-reports/blob/main/logos/registry.schema.json",
+  "title": "maniva logo registry",
+  "description": "Institutions that may appear on a maniva report, their logo variants and the files of each variant. tests/check-logos.py validates logos/registry.json against this schema and against the files.",
+  "type": "object",
+  "required": ["schema_version", "updated", "institutions"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "updated": {"type": "string", "format": "date"},
+    "description": {"type": "string"},
+    "institutions": {"type": "array", "items": {"$ref": "#/$defs/institution"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "institution": {
+      "type": "object",
+      "required": ["id", "name", "aliases", "category", "status", "replaced_by", "variants"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string", "description": "Name the organisation uses for itself"},
+        "aliases": {"type": "array", "items": {"type": "string"}, "description": "Acronyms, former names and names in other languages, for lookup"},
+        "category": {"enum": ["cgiar", "cgiar-centre", "cgiar-programme", "funder", "national-partner", "international-partner", "research-network", "university"]},
+        "status": {"enum": ["current", "historical"], "description": "historical when the organisation now works under another name"},
+        "replaced_by": {"oneOf": [{"$ref": "#/$defs/id"}, {"type": "null"}], "description": "Institution id that took over, for a historical institution"},
+        "note": {"type": "string"},
+        "variants": {"type": "array", "items": {"$ref": "#/$defs/variant"}, "description": "Empty when no logo file is held yet"}
+      }
+    },
+    "variant": {
+      "type": "object",
+      "required": ["id", "label", "status", "background", "vector_type", "canonical", "files", "aspect", "png_height", "png_transparent", "optical_scale", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id", "description": "Also the stem of every file of the variant"},
+        "label": {"type": "string"},
+        "status": {"enum": ["current", "historical"], "description": "historical for an earlier mark kept for reports that ask for it"},
+        "background": {"enum": ["light", "dark"], "description": "Background the mark is made for"},
+        "vector_type": {
+          "enum": ["vector", "extracted", "traced", "raster", "raster-in-svg"],
+          "description": "vector, a vector file supplied by the organisation or the team. extracted, vector shapes cut from an official publication. traced, shapes rebuilt from pixels, provisional. raster, pixels only. raster-in-svg, an SVG or PDF that wraps pixels"
+        },
+        "canonical": {"enum": ["svg", "png"], "description": "File the renderer prefers for the PDF"},
+        "files": {
+          "type": "object",
+          "required": ["png"],
+          "additionalProperties": false,
+          "properties": {
+            "svg": {"type": "string", "pattern": "^[a-z0-9-]+\\.svg$"},
+            "pdf": {"type": "string", "pattern": "^[a-z0-9-]+\\.pdf$"},
+            "png": {"type": "string", "pattern": "^[a-z0-9-]+\\.png$"}
+          }
+        },
+        "aspect": {"type": "number", "exclusiveMinimum": 0, "description": "Width over height of the mark"},
+        "png_height": {"type": "integer", "minimum": 1},
+        "png_transparent": {"type": "boolean"},
+        "optical_scale": {"type": "number", "minimum": 0.5, "maximum": 1.5, "description": "Display size relative to the other logos, set by hand after looking at a layout. 1 by default"},
+        "source": {"type": "string", "description": "Where the file comes from. Never invented"},
+        "use": {"type": "string"},
+        "note": {"type": "string"}
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+# Checks the logo library against logos/registry.json whenever a logo, the registry or the check changes.
+name: check-logos
+
+on:
+  pull_request:
+    paths:
+      - "logos/**"
+      - "tests/check-logos.py"
+      - ".github/workflows/check-logos.yml"
+  push:
+    branches: [main]
+    paths:
+      - "logos/**"
+      - "tests/check-logos.py"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get install -y poppler-utils
+      - run: pip install pillow jsonschema
+      - run: python tests/check-logos.py --sheet logo-contact-sheet.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logo-contact-sheet
+          path: logo-contact-sheet.png
