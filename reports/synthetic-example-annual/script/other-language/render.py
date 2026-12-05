@@ -241,6 +241,9 @@ else:
 front = ''
 back = ''
 shared = yaml.safe_load(open(os.path.join(root, 'template', 'colophon.yml'), encoding='utf-8'))
+# the statement in the language of the report, written by the agent from the model in colophon.yml
+if (cfg.get('colophon') or {}).get('generated_by'):
+    shared['generated_by'] = cfg['colophon']['generated_by']
 if wp:
     co = cfg.get('colophon') or {}
     unit = theme.get('unit') or {}

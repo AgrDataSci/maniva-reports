@@ -276,18 +276,15 @@ render_report = function(report) {
 
 #' Shared colophon text, with the statement in the language of the report
 #'
-#' A report in another language sets colophon.generated_by in report.yml to a translation of the
-#' statement. It must keep the in-text citation of maniva as written, or the renderer stops.
+#' The statement of template/colophon.yml is a model. A report in another language, or one that
+#' needs other wording, sets colophon.generated_by in report.yml, written by the agent in the
+#' language of the report. It still says the report was generated with AI through maniva and
+#' cites it.
 read_colophon = function(cfg) {
 
   shared = yaml::read_yaml(file.path("template", "colophon.yml"))
   own = cfg$colophon$generated_by
-  if (!is.null(own) && nzchar(own)) {
-    if (!grepl(shared$maniva_intext, own, fixed = TRUE)) {
-      stop("colophon.generated_by in report.yml must keep \"", shared$maniva_intext, "\" as written")
-    }
-    shared$generated_by = own
-  }
+  if (!is.null(own) && nzchar(own)) shared$generated_by = own
   shared
 
 }
@@ -299,11 +296,13 @@ read_colophon = function(cfg) {
 #' maniva and cites it. The colophon of an annual report prints the statement, so the other
 #' types get it as a short section before the references. Every type lists the maniva reference,
 #' added here when the authors have not listed it. A reference list is created when the text
-#' has none.
+#' has none. The statement is not added twice when the text already carries it.
 cite_maniva = function(lines, cfg, shared) {
 
   if (!any(grepl("^## +References\\s*$", lines))) lines = c(lines, "", "## References", "")
-  if (!identical(cfg$type, "annual") && !any(grepl(shared$maniva_intext, lines, fixed = TRUE))) {
+  has_stmt = any(grepl(shared$maniva_intext, lines, fixed = TRUE)) ||
+             any(grepl(trimws(shared$generated_by), lines, fixed = TRUE))
+  if (!identical(cfg$type, "annual") && !has_stmt) {
     stmt = gsub("\\s+", " ", trimws(paste(shared$generated_by,
                                          if (isTRUE(cfg$approved)) shared$reviewed else shared$not_reviewed,
                                          if (is.null(cfg$level_text)) "" else cfg$level_text)))
