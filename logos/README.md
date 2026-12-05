@@ -6,7 +6,7 @@ These marks belong to their organisations. They are not covered by the licence o
 
 ## What is here
 
-31 variants of 24 organisations, in 79 files. The record also holds Landscape Alliance, which has no file yet.
+33 variants of 25 organisations, in 81 files.
 
 | Variant | Mark | Files | Type | Background | Source |
 |---|---|---|---|---|---|
@@ -19,6 +19,8 @@ These marks belong to their organisations. They are not covered by the licence o
 | `africarice` | AfricaRice | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, back cover |
 | `cifor` | Center for International Forestry Research (historical, now Landscape Alliance) | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, back cover |
 | `world-agroforestry` | World Agroforestry (historical, now Landscape Alliance) | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, back cover |
+| `landscape-alliance` | Landscape Alliance. Stacked mark with "CIFOR & ICRAF in action" | .png | PNG only | Light | JPEG supplied by the team, December 2026, white margin trimmed and saved as PNG |
+| `landscape-alliance-white` | Landscape Alliance. Horizontal mark for dark backgrounds, light text | .png | PNG only | Dark | PNG supplied by the team, December 2026, reduced to 400 pixels high |
 | `cimmyt` | International Maize and Wheat Improvement Center | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, back cover |
 | `cimmyt-previous` | International Maize and Wheat Improvement Center. Earlier mark with the full name in one line (earlier mark) | .svg, .pdf, .png | Vector | Light | Vector file supplied by the team, 2026 |
 | `cip` | International Potato Center. Current mark with "A CGIAR Research Center" | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, back cover |
@@ -50,9 +52,9 @@ The type says what the file holds, whatever its format.
 - **PNG only.** No vector file yet. Keep these small on the page.
 - **Image in SVG.** An SVG and PDF that wrap a picture and hold no vector shapes. `icrisat` is the only one, a 321-pixel image.
 
-A variant with SVG and PDF also has a PNG, 400 pixels high, for the Word version of a report. The PNGs of `cgiar-white`, `alliance-bioversity-ciat-white` and `worldveg` are smaller, 203, 244 and 180 pixels high. The PNGs of the CGIAR centres, `iniap` and `nmbu` have a white background, and the others are transparent.
+A variant with SVG and PDF also has a PNG, 400 pixels high, for the Word version of a report. The PNGs of `cgiar-white`, `alliance-bioversity-ciat-white` and `worldveg` are smaller, 203, 244 and 180 pixels high. The PNGs of the CGIAR centres, `landscape-alliance`, `iniap` and `nmbu` have a white background, and the others are transparent.
 
-CIFOR and World Agroforestry (ICRAF) have worked as Landscape Alliance since June 2026. Their logos stay here, marked historical, for reports on earlier work. Use the Landscape Alliance logo for new work once it is here.
+CIFOR and World Agroforestry (ICRAF) have worked as Landscape Alliance since June 2026. Their logos stay here, marked historical, for reports on earlier work. Use `landscape-alliance` for new work. Its positive mark comes from a small JPEG, 459 pixels high, so keep it small until a vector file arrives. A version with a "Beta" badge was supplied too and left out, because the badge marks the launch of the website and does not belong on a report.
 
 ## Files to request
 
@@ -60,7 +62,7 @@ The library works without these, and each stays listed until the organisation se
 
 | Organisation | What is here | What to ask for |
 |---|---|---|
-| Landscape Alliance | Nothing | Current logo for light backgrounds, and a negative if one exists |
+| Landscape Alliance | Positive stacked mark as a 459-pixel PNG from a JPEG, negative horizontal mark as PNG | Both marks as vector, and a horizontal positive mark for light backgrounds |
 | ICRISAT | A 321-pixel image inside the SVG and PDF | Current logo as vector |
 | World Vegetable Center | PNG, 180 pixels high | Current logo as vector |
 | CGIAR Digital Transformation | Traced from a PNG | Official lockup as vector |
@@ -85,7 +87,7 @@ logos:
   - partner-logo.png                     # a file the authors put in the report folder
 ```
 
-The renderer takes the SVG for the PDF and the PNG for Word. Each logo sits in a box of fixed height and maximum width, so a long wordmark such as Norway does not outweigh a compact mark such as ILRI, and a long row wraps onto a second line. `optical_scale` in the registry adjusts one mark by hand after looking at a layout. All are 1 for now.
+The renderer takes the SVG for the PDF and the PNG for Word. Each logo sits in a box of fixed height and maximum width, so a long wordmark such as Norway does not outweigh a compact mark such as ILRI, and a long row wraps onto a second line. `optical_scale` in the registry adjusts one mark by hand after looking at a layout. All are 1 except `landscape-alliance`, 1.35, a tall stacked mark that looked small beside wide wordmarks.
 
 Use a logo only for an organisation that took part in the work, and only with the rights its people grant. A logo in this library is not a sign of funding or endorsement. Order and prominence follow the report and any agreement between the partners.
 

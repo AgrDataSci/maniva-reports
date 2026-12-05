@@ -249,13 +249,48 @@
       "id": "landscape-alliance",
       "name": "Landscape Alliance",
       "aliases": [
-        "CIFOR-ICRAF"
+        "CIFOR-ICRAF",
+        "CIFOR & ICRAF in action"
       ],
       "category": "cgiar-centre",
       "status": "current",
       "replaced_by": null,
-      "note": "Operating name of CIFOR and ICRAF since June 2026. No logo file yet, see the requests in logos/README.md",
-      "variants": []
+      "note": "Operating name of CIFOR and ICRAF since June 2026. Only raster files so far, see the requests in logos/README.md",
+      "variants": [
+        {
+          "id": "landscape-alliance",
+          "label": "Stacked mark with \"CIFOR & ICRAF in action\"",
+          "status": "current",
+          "background": "light",
+          "vector_type": "raster",
+          "canonical": "png",
+          "files": {
+            "png": "landscape-alliance.png"
+          },
+          "aspect": 0.85,
+          "png_height": 459,
+          "png_transparent": false,
+          "optical_scale": 1.35,
+          "source": "JPEG supplied by the team, December 2026, white margin trimmed and saved as PNG",
+          "note": "459 pixels high, from a small JPEG with a white background. Keep it small until Landscape Alliance sends a vector file"
+        },
+        {
+          "id": "landscape-alliance-white",
+          "label": "Horizontal mark for dark backgrounds, light text",
+          "status": "current",
+          "background": "dark",
+          "vector_type": "raster",
+          "canonical": "png",
+          "files": {
+            "png": "landscape-alliance-white.png"
+          },
+          "aspect": 3.94,
+          "png_height": 400,
+          "png_transparent": true,
+          "optical_scale": 1.0,
+          "source": "PNG supplied by the team, December 2026, 3413 by 866 pixels, reduced to 400 pixels high"
+        }
+      ]
     },
     {
       "id": "cimmyt",
