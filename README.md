@@ -85,10 +85,11 @@ Under construction.
 
 - The report standard, the style guide, the theme and the layout are in use.
 - The R scripts are written and **not executed yet**. They mirror the Python drafts that produced the example reports where R was not available, kept in each report folder under `script/other-language/`.
-- The Python draft passes every check on the synthetic example.
+- The Python draft passes every check on the synthetic example. It was written before the Python ports of maniva existed. New drafts use pyPlackettLuce, pygosset and pyclimatrends.
 
 Planned next.
 
+- Rewrite the Python drafts with the ports and check them against the R outputs, as the use cases of tricot-analysis-workflows do with `tests/test_python_parity.py`.
 - Run the R scripts on the synthetic example until `tests/test-synthetic.R` passes, then switch the GitHub check on for every pull request.
 - A GitHub Action that renders a report for a trial id, so partners get a report without installing R.
 - Themes for partner organisations.
