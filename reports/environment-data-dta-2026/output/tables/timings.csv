@@ -1,0 +1,7 @@
+case,layer,source,points,period,seconds
+brazil,rainfall,CHIRPS v3,27,2000-2025,30.0
+brazil,temperature,CHIRTS-ERA5,27,2000-2025,141.8
+groundnut,rainfall,CHIRPS v3,141,90 days from planting,5.9
+groundnut,temperature,CHIRTS-ERA5,141,90 days from planting,7.1
+groundnut,elevation,Copernicus DEM 90 m,141,static,4.8
+groundnut,soil,SoilGrids 2.0 1 km mean,141,static,5.2

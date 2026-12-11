@@ -1,0 +1,57 @@
+# Report configuration. Every field the renderer reads is here.
+# A working paper of the Digital Transformation Accelerator on the environment layer of maniva,
+# from open data (CHIRPS v3, CHIRTS-ERA5, Copernicus DEM, SoilGrids 2.0, tricot-data CC0 1.0).
+type: working_paper
+cover_style: working_paper
+theme: cgiar-dta
+title: "An environmental data layer for maniva"
+subtitle: "Weather, soil and elevation for any point in seconds, on its own and with tricot trial data"
+kicker: "Working Paper"
+date: "December 2026"
+status: "Draft for author review"
+language: en
+content: content/report.md
+
+authors:
+  - {name: "Brayden Youngberg", institution: "Bioversity International"}
+  - {name: "Kauê de Sousa", institution: "Bioversity International"}
+institutions:
+  - Bioversity International
+contacts:         # the back cover. Brayden asked for both (11 December 2026); Kaue's address is the one maniva already publishes
+  - {name: "Brayden Youngberg", institution: "Bioversity International", email: "b.youngberg@cgiar.org"}
+  - {name: "Kauê de Sousa", institution: "Bioversity International", email: "k.desousa@cgiar.org"}
+
+logos:            # ids of logos/registry.json. TARI, which produced the trial data, has no logo in the registry
+  - cgiar
+  - alliance-bioversity-ciat
+
+highlights: []
+
+colophon:
+  title: "An environmental data layer for maniva. Weather, soil and elevation for any point in seconds, on its own and with tricot trial data"
+  citation: "Youngberg B, de Sousa K. 2026. An environmental data layer for maniva. Weather, soil and elevation for any point in seconds, on its own and with tricot trial data. Working Paper. CGIAR Accelerator for Digital Transformation."
+  handle: ""                # CGSpace handle, empty until issued
+  licence: "CC BY 4.0"
+  acknowledgements: "We thank the Tanzania Agricultural Research Institute (TARI) and the farmers of the groundnut trial for publishing their data openly in tricot-data. Part of the climate data work was supported by the CGIAR Climate Action Science Program."   # programme name to be confirmed
+  ai_statement: ""
+  generated_by: ""
+
+approved: false
+
+cover_photo:   # drawn by script/other-language/07-maps-cover.py, not a photograph
+  file: output/figures/cover.png
+  width_mm: 180          # a world map is wide, so it gets more width than a photograph
+  credit: "Rainfall in 2025 from CHIRPS v3 (Funk et al. 2026), the yearly world file from the Climate Hazards Center, between 60 degrees south and 60 degrees north. Darker green is wetter. Drawn by the authors."
+
+figure_widths:
+  fig01-brazil-nights.png: 61
+  fig02-groundnut-exposure.png: 80
+  fig03-speed.png: 88
+page_break_before: []
+exclude_sections: []
+output_name: environment-data-working-paper-2026
+analysis_level: draft   # computed in Python, see script/other-language/
+
+data:
+  source: "https://github.com/AgrDataSci/environment-data (CHIRPS v3, CHIRTS-ERA5, Copernicus DEM, SoilGrids 2.0) and https://raw.githubusercontent.com/AgrDataSci/tricot-data/main/data/groundnut/groundnut-TZA-b22faa486952.json"
+  trial_ids: [b22faa486952]

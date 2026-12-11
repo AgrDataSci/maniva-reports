@@ -1,0 +1,4 @@
+product,years,files,gigabytes
+CHIRPS v3 rainfall,2000-2025,26,104.8
+CHIRTS-ERA5 Tmax,2000-2025,26,186.5
+CHIRTS-ERA5 Tmin,2000-2025,26,187.4

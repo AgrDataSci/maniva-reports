@@ -1,0 +1,31 @@
+{
+ "report": "reports/environment-data-dta-2026",
+ "checks": [],
+ "warnings": [
+  "R packages missing: PlackettLuce, gosset, qvcalc, ggplot2, patchwork, sf, pagedown, pdftools, rmarkdown",
+  "No headless Chrome. The PDF cannot be printed here, only the Word file.",
+  "No pandoc. The Word file cannot be built here."
+ ],
+ "errors": [],
+ "r": {
+  "rscript": "/usr/local/bin/Rscript",
+  "missing_packages": [
+   "PlackettLuce",
+   "gosset",
+   "qvcalc",
+   "ggplot2",
+   "patchwork",
+   "sf",
+   "pagedown",
+   "pdftools",
+   "rmarkdown"
+  ]
+ },
+ "tools": {
+  "pandoc": null,
+  "google-chrome": null,
+  "chromium": null,
+  "qpdf": null
+ },
+ "analysis_level": "descriptive"
+}
