@@ -8,7 +8,6 @@ title: "Environmental data access for research"
 subtitle: "AI-ready tools for weather, soil and elevation"
 kicker: "Working Paper"
 date: "December 2026"
-status: "Draft for author review"
 language: en
 content: content/report.md
 
@@ -29,14 +28,14 @@ highlights: []
 
 colophon:
   title: "Environmental data access for research. AI-ready tools for weather, soil and elevation"
-  citation: "Youngberg B, de Sousa K. 2026. Environmental data access for research. AI-ready tools for weather, soil and elevation. Working Paper. CGIAR Accelerator for Digital Transformation."
+  citation: "Youngberg B, de Sousa K. 2026. Environmental data access for research. AI-ready tools for weather, soil and elevation. Working Paper. CGIAR Accelerator for Digital Transformation. https://doi.org/10.5281/zenodo.25092615"
   handle: ""                # CGSpace handle, empty until issued
   licence: "CC BY 4.0"
   acknowledgements: "This work was funded by the CGIAR Digital Transformation Accelerator through the package AI Phenotyping Recommender for Late-Stage Breeding (Alliance_DTA_02PhenoRecommender), Deliverable 3. We thank the Tanzania Agricultural Research Institute (TARI) and the farmers of the groundnut trial for publishing their data openly in tricot-data. Part of the climate data work was supported by the CGIAR Climate Action Science Program."   # package name and ID from the 2026 package of deliverables Kauê shared (11 December 2026); Climate Action programme name to be confirmed
   ai_statement: ""
   generated_by: ""
 
-approved: false
+approved: true   # Kauê de Sousa, 11 December 2026, after two rounds of review
 
 cover_photo:   # drawn by script/other-language/07-maps-cover.py, not a photograph
   file: output/figures/cover.png
@@ -50,7 +49,8 @@ figure_widths:
 page_break_before: []
 exclude_sections: ["Limitations and next steps"]   # kept in content/report.md, left out at Kauê's request (11 December 2026)
 output_name: environment-data-working-paper-2026
-analysis_level: draft   # computed in Python, see script/other-language/
+analysis_level: python-checked   # computed in Python with pyclimatrends 1.3.0.0, see script/other-language/
+parity_check: output/tables/reference-check.csv   # the climate-hazards reference values computed in R
 
 data:
   source: "https://github.com/AgrDataSci/environment-data (CHIRPS v3, CHIRTS-ERA5, Copernicus DEM, SoilGrids 2.0) and https://raw.githubusercontent.com/AgrDataSci/tricot-data/main/data/groundnut/groundnut-TZA-b22faa486952.json"

@@ -56,6 +56,11 @@ analysis_levels:
     analysis ran in another language, with the code kept in script/other-language/ of the report
     folder, and methods with no faithful equivalent were left out. The report stays a draft until
     the R scripts have run.
+  python-checked: >-
+    The analysis ran in Python with the maniva ports of the R packages and the Python translations
+    of tricot-analysis-workflows, after they matched reference values computed in R. The code is in
+    script/other-language/ of the report folder, with the reference check beside the result tables.
+    The R scripts of maniva-reports stay the source of truth.
   descriptive: >-
     The data hold no rankings or trial records, so the analysis counts what the sources report and
     applies no statistical model.

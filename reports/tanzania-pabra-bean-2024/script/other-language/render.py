@@ -41,8 +41,9 @@ _pf = os.path.join(report, 'output', 'preflight.json')
 level = cfg.get('analysis_level') or (json.load(open(_pf)).get('analysis_level') if os.path.exists(_pf) else 'draft')
 _co = yaml.safe_load(open(os.path.join(root, 'template', 'colophon.yml'), encoding='utf-8'))
 level_text = (_co.get('analysis_levels') or {}).get(level, '')
-if level != 'r-workflow' and not cfg.get('status') and not cfg.get('synthetic'):
-    cfg['status'] = _co['draft_status']  # a report the R workflow did not compute is never presented as final
+final_levels = ('r-workflow', 'python-checked')  # computed in R, or in Python ports checked against R values
+if level not in final_levels and not cfg.get('status') and not cfg.get('synthetic'):
+    cfg['status'] = _co['draft_status']  # any other report is never presented as final
 # authors are names, or entries with name, role and institution
 people = [a if isinstance(a, dict) else {'name': a} for a in (cfg.get('authors') or [])]
 

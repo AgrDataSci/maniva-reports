@@ -12,11 +12,11 @@ This repository holds the report standard, the page layout and the R workflow th
 
 ## Rules
 
-- Run `tests/preflight.py` before any analysis and `tests/check-report.py` before delivery. Offer only the files the check lists. Say the analysis level when you deliver, and call a report computed outside the R workflow a draft.
+- Run `tests/preflight.py` before any analysis and `tests/check-report.py` before delivery. Offer only the files the check lists. Say the analysis level when you deliver. A report computed outside the R workflow is a draft, unless every Python step used the maniva ports or translations and matched reference values computed in R (level `python-checked`, with `parity_check` in `report.yml`).
 - Deliver every report as a PDF and a Word file, with the report folder as a zip that `tests/check-report.py` writes to `output/`. The PDF shows the layout, and the Word file takes comments and edits.
 - This repository writes reports. When the user asks for an analysis and not a report, follow tricot-analysis-workflows, which delivers the analysis as a zipped project in the template-repo-data-analysis layout.
 - Every number in a report comes from a file in the report's `output/` folder, written by a script in the report folder or in `script/`. No number is typed from memory.
-- Report a computed result only when the code ran. If you cannot run R, follow step 5 of `SKILL.md`, and mark the report as draft until the R scripts have run.
+- Report a computed result only when the code ran. If you cannot run R, follow step 5 of `SKILL.md`, and mark the report as draft until the R scripts have run or the level is `python-checked`.
 - Never show illustrative or hypothetical numbers as if they described the user's data.
 - Never invent an author, affiliation, funder, grant number, DOI or ORCID. Leave it empty and tell the user.
 - State the n behind each estimate and its uncertainty, in the text or in the table beside it.
@@ -26,7 +26,7 @@ This repository holds the report standard, the page layout and the R workflow th
 - Files derived per participant or per farm are participant-level data too. Per-farm weather series, pseudonymous submitter codes and per-farm statistics stay outside the report folder. A script takes their path as an argument and writes only summaries to `output/`.
 - A zero plot weight is never a yield, and the harvest rank of a lost plot comes from the form. Follow `decisions/data-quality.md` in tricot-analysis-workflows before reporting measured yield or its agreement with rankings.
 - In a data quality review, state each issue with its reach and its explanation, and write no verdict table. `docs/report-standard.md` has the rules.
-- In a draft computed outside R, use the Python ports of maniva (pyPlackettLuce, pygosset, pyclimatrends) and the Python translations of tricot-analysis-workflows, and name their versions. Name every index or threshold that is not the documented one, such as a weather index that is not from climatrends or pyclimatrends.
+- In a report computed outside R, use the Python ports of maniva (pyPlackettLuce, pygosset, pyclimatrends) and the Python translations of tricot-analysis-workflows, and name their versions. Name every index or threshold that is not the documented one, such as a weather index that is not from climatrends or pyclimatrends.
 - Use logos only from `logos/` of this repository, or from files the user supplies. Pick them through `logos/registry.json`, by id. Do not download logos, and never redraw, trace or recolour one. After any change to `logos/`, update the registry and run `tests/check-logos.py`.
 - Do not present a theme as the official brand of an organisation. A theme is a set of colours and fonts the team chose.
 - Print every reporting field, filled or empty. Suggest Impact Areas, SDGs (always with SDG 17) and the innovation readiness level only with the rules of `docs/annual-report-standard.md`, labelled as suggestions, never as a principal score. Never fill an outcome status, budget, trainee count, innovation use or policy change yourself.
