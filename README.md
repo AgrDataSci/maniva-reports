@@ -55,6 +55,8 @@ Rscript script/02-figures.R  reports/<folder>
 Rscript script/03-render.R   reports/<folder>
 ```
 
+Without R, the analysis runs in Python with the maniva ports and the checked translations of tricot-analysis-workflows, and `python3 script/render.py reports/<folder>` renders the PDF and the Word file. AI assistants work this way by default, since most cannot run R.
+
 With an AI assistant, start from [maniva](https://github.com/AgrDataSci/maniva) and ask for a report of your trials. The maniva router sends every report request here, and the assistant follows [SKILL.md](SKILL.md).
 
 ## What is in the repository
@@ -71,7 +73,7 @@ With an AI assistant, start from [maniva](https://github.com/AgrDataSci/maniva) 
 | [logos/](logos/) | Logos of CGIAR, its centres and partners, with their sources and rules |
 | [template/report.css](template/report.css) | The page layout of the PDF |
 | [template/reference.docx](template/reference.docx) | The styles of the Word version |
-| [script/](script/) | R workflow, three numbered scripts and their helpers |
+| [script/](script/) | R workflow, three numbered scripts and their helpers, and `render.py`, the Python mirror of the renderer |
 | [reports/_template/](reports/_template/) | Start a new report from here |
 | [reports/](reports/) | One folder per report, the worked examples and the synthetic example |
 | [tests/](tests/) | Synthetic trials with known answers, and the checks that use them |
@@ -86,6 +88,7 @@ Under construction.
 - The report standard, the style guide, the theme and the layout are in use.
 - The R scripts are written and **not executed yet**. They mirror the Python drafts that produced the example reports where R was not available, kept in each report folder under `script/other-language/`.
 - The Python draft passes every check on the synthetic example. It was written before the Python ports of maniva existed. New drafts use pyPlackettLuce, pygosset and pyclimatrends.
+- `script/render.py` renders any report folder without R. It is the newest of the per-report renderers, from the environment-data working paper, and renders the synthetic example so that `tests/check-report.py` passes.
 
 Planned next.
 
@@ -98,7 +101,7 @@ Planned next.
 ## Standards
 
 - Write maniva and tricot in lowercase, always. tricot stands for triadic comparison of technology options.
-- R is the language of the suite, with `=` for assignment.
+- R is the source of truth for methods, with `=` for assignment. AI assistants run Python by default.
 - Every map uses the Equal Earth projection (EPSG:8857).
 - Colours come from CGIAR reports, in `themes/cgiar.yml`. Logos of CGIAR and its centres are in `logos/`.
 - Trial data are read from their source and never copied into a report folder. Reports on unpublished data stay out of this public repository.
