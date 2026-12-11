@@ -1,0 +1,48 @@
+key,value
+brazil_capitals,27
+brazil_capital_days,256419
+brazil_rain_seconds,30.0
+brazil_temperature_seconds,141.8
+capitals_more_warm_nights,26
+capitals_higher_mean_tmin,23
+natal_warm_nights_2000_2009,9.3
+natal_warm_nights_2016_2025,29.0
+natal_tmin_change,0.83
+groundnut_sites_total,154
+groundnut_sites_linked,141
+groundnut_daily_rows,12690
+groundnut_missing_values,0
+groundnut_all_layers_seconds,23.0
+speedup_rainfall,26
+speedup_temperature,25
+full_download_gigabytes,479
+reference_values_matched,66 of 66
+rtotal_median,564
+rtotal_p10,484
+rtotal_p90,738
+mlds_median,5
+mlds_p10,3
+mlds_p90,13
+su_median,29
+su_p10,0
+su_p90,82
+elevation_p10,350
+elevation_p90,1573
+belem_tr_early,265.9
+belem_tr_late,314.7
+boavista_tr_early,124.1
+boavista_tr_late,200.9
+first_planting,17 November 2020
+last_planting,18 February 2021
+groundnut_sites_left_out,13
+all_fetch_minutes,3
+store_rain_s,0.8
+store_temp_s,2.4
+server_rain_s,21.9
+server_temp_s,59.7
+temp_max_diff,0.05
+rain_max_diff,5.4
+rain_max_diff_early,0.082
+rain_agree_until,September 2025
+rain_months_off,3
+rain_months,24

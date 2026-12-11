@@ -1,0 +1,242 @@
+{
+  "schema": "maniva-reports/report-data/0.1",
+  "title": "An environmental data layer for maniva",
+  "subtitle": "Weather, soil and elevation for any point in seconds, on its own and with tricot trial data",
+  "type": "working_paper",
+  "reporting_year": null,
+  "period": null,
+  "corporate_author": null,
+  "authors": [
+    {
+      "name": "Brayden Youngberg",
+      "institution": "Bioversity International"
+    },
+    {
+      "name": "Kauê de Sousa",
+      "institution": "Bioversity International"
+    }
+  ],
+  "institutions": [
+    "Bioversity International"
+  ],
+  "status": "Draft for author review",
+  "licence": "CC BY 4.0",
+  "handle": null,
+  "data_source": "https://github.com/AgrDataSci/environment-data (CHIRPS v3, CHIRTS-ERA5, Copernicus DEM, SoilGrids 2.0) and https://raw.githubusercontent.com/AgrDataSci/tricot-data/main/data/groundnut/groundnut-TZA-b22faa486952.json",
+  "generated_with": "maniva-reports",
+  "maniva_citation": "de Sousa K, Laporte M-A, Youngberg B, Cremaschi A, Chase R, Rouard M, Guignon V, van Etten J. 2026. maniva. An open commons for agricultural research. Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.24011051",
+  "overview": [
+    {
+      "key": "brazil_capitals",
+      "value": "27"
+    },
+    {
+      "key": "brazil_capital_days",
+      "value": "256419"
+    },
+    {
+      "key": "brazil_rain_seconds",
+      "value": "30.0"
+    },
+    {
+      "key": "brazil_temperature_seconds",
+      "value": "141.8"
+    },
+    {
+      "key": "capitals_more_warm_nights",
+      "value": "26"
+    },
+    {
+      "key": "capitals_higher_mean_tmin",
+      "value": "23"
+    },
+    {
+      "key": "natal_warm_nights_2000_2009",
+      "value": "9.3"
+    },
+    {
+      "key": "natal_warm_nights_2016_2025",
+      "value": "29.0"
+    },
+    {
+      "key": "natal_tmin_change",
+      "value": "0.83"
+    },
+    {
+      "key": "groundnut_sites_total",
+      "value": "154"
+    },
+    {
+      "key": "groundnut_sites_linked",
+      "value": "141"
+    },
+    {
+      "key": "groundnut_daily_rows",
+      "value": "12690"
+    },
+    {
+      "key": "groundnut_missing_values",
+      "value": "0"
+    },
+    {
+      "key": "groundnut_all_layers_seconds",
+      "value": "23.0"
+    },
+    {
+      "key": "speedup_rainfall",
+      "value": "26"
+    },
+    {
+      "key": "speedup_temperature",
+      "value": "25"
+    },
+    {
+      "key": "full_download_gigabytes",
+      "value": "479"
+    },
+    {
+      "key": "reference_values_matched",
+      "value": "66 of 66"
+    },
+    {
+      "key": "rtotal_median",
+      "value": "564"
+    },
+    {
+      "key": "rtotal_p10",
+      "value": "484"
+    },
+    {
+      "key": "rtotal_p90",
+      "value": "738"
+    },
+    {
+      "key": "mlds_median",
+      "value": "5"
+    },
+    {
+      "key": "mlds_p10",
+      "value": "3"
+    },
+    {
+      "key": "mlds_p90",
+      "value": "13"
+    },
+    {
+      "key": "su_median",
+      "value": "29"
+    },
+    {
+      "key": "su_p10",
+      "value": "0"
+    },
+    {
+      "key": "su_p90",
+      "value": "82"
+    },
+    {
+      "key": "elevation_p10",
+      "value": "350"
+    },
+    {
+      "key": "elevation_p90",
+      "value": "1573"
+    },
+    {
+      "key": "belem_tr_early",
+      "value": "265.9"
+    },
+    {
+      "key": "belem_tr_late",
+      "value": "314.7"
+    },
+    {
+      "key": "boavista_tr_early",
+      "value": "124.1"
+    },
+    {
+      "key": "boavista_tr_late",
+      "value": "200.9"
+    },
+    {
+      "key": "first_planting",
+      "value": "17 November 2020"
+    },
+    {
+      "key": "last_planting",
+      "value": "18 February 2021"
+    },
+    {
+      "key": "groundnut_sites_left_out",
+      "value": "13"
+    },
+    {
+      "key": "all_fetch_minutes",
+      "value": "3"
+    },
+    {
+      "key": "store_rain_s",
+      "value": "0.8"
+    },
+    {
+      "key": "store_temp_s",
+      "value": "2.4"
+    },
+    {
+      "key": "server_rain_s",
+      "value": "21.9"
+    },
+    {
+      "key": "server_temp_s",
+      "value": "59.7"
+    },
+    {
+      "key": "temp_max_diff",
+      "value": "0.05"
+    },
+    {
+      "key": "rain_max_diff",
+      "value": "5.4"
+    },
+    {
+      "key": "rain_max_diff_early",
+      "value": "0.082"
+    },
+    {
+      "key": "rain_agree_until",
+      "value": "September 2025"
+    },
+    {
+      "key": "rain_months_off",
+      "value": "3"
+    },
+    {
+      "key": "rain_months",
+      "value": "24"
+    }
+  ],
+  "reporting_fields": [],
+  "prms_candidates": [],
+  "figures": [
+    {
+      "file": "figures/cover-rainfall-2025.png",
+      "data": "figure-data/cover-rainfall-2025.csv"
+    },
+    {
+      "file": "figures/fig01-brazil-nights.png",
+      "data": "figure-data/fig01-brazil-nights.csv"
+    },
+    {
+      "file": "figures/fig02-groundnut-exposure.png",
+      "data": "figure-data/fig02-groundnut-exposure.csv"
+    },
+    {
+      "file": "figures/fig02-groundnut-map-cells.png",
+      "data": "figure-data/fig02-groundnut-map-cells.csv"
+    },
+    {
+      "file": "figures/fig03-speed.png",
+      "data": "figure-data/fig03-speed.csv"
+    }
+  ]
+}

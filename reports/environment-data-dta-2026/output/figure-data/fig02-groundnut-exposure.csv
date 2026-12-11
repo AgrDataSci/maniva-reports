@@ -1,0 +1,13 @@
+window_days,index,label,sites,median,p10,p90
+30,Rtotal,Wet-day rainfall (mm),141,210.0,138.1,270.4
+30,MLDS,Longest dry spell (days),141,2.0,1.0,6.0
+30,R20mm,Days with 20 mm or more,141,2.0,0.0,4.0
+30,SU,Days with Tmax above 30 °C,141,4.0,0.0,29.0
+30,maxDT,Highest Tmax (°C),141,30.6,27.0,33.1
+30,DTR,Mean diurnal range (°C),141,8.1,6.4,8.9
+90,Rtotal,Wet-day rainfall (mm),141,564.0,484.1,737.9
+90,MLDS,Longest dry spell (days),141,5.0,3.0,13.0
+90,R20mm,Days with 20 mm or more,141,6.0,2.0,9.0
+90,SU,Days with Tmax above 30 °C,141,29.0,0.0,82.0
+90,maxDT,Highest Tmax (°C),141,31.9,29.0,33.2
+90,DTR,Mean diurnal range (°C),141,8.6,7.6,9.6

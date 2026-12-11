@@ -1,0 +1,7 @@
+Case,Layer,Source,Points,Period,Rows returned,Seconds
+Brazil capitals,rainfall,CHIRPS v3,27,2000-2025,"256,419",30.0
+Brazil capitals,temperature,CHIRTS-ERA5,27,2000-2025,"256,419",141.8
+Tanzania groundnut,rainfall,CHIRPS v3,141,90 days from planting,"12,690",5.9
+Tanzania groundnut,temperature,CHIRTS-ERA5,141,90 days from planting,"12,690",7.1
+Tanzania groundnut,elevation,Copernicus DEM 90 m,141,static,141,4.8
+Tanzania groundnut,soil,SoilGrids 2.0 1 km mean,141,static,141,5.2

@@ -1,0 +1,8 @@
+case,units,n
+brazil,state capitals and Brasília,27
+groundnut,sites in the trial,154
+groundnut,sites with usable coordinates and a planting date,141
+groundnut,"geo_flag georeferenced_approximate, planting date recorded",6
+groundnut,"geo_flag missing, planting date missing",4
+groundnut,"geo_flag missing, planting date recorded",3
+groundnut,"geo_flag ok, planting date recorded",141

@@ -227,6 +227,7 @@ section.back .band { background: var(--primary-dark); color: #fff; padding: 22mm
 section.back .band p { margin: 0 0 2mm 0; text-align: left; }
 section.back .band a, section.back .band .link { color: var(--highlight); }
 section.back .band h4 { font: 700 8.8pt var(--font-body), sans-serif; margin: 4mm 0 1mm 0; color: #fff; }
+section.back .band strong { color: #fff; }   /* names of contacts, otherwise dark green on the dark band */
 section.back .foot { flex: 1 1 auto; position: relative; display: flex; align-items: flex-end; padding: 0 20mm 22mm 20mm; }
 section.back .foot::after { content: ""; position: absolute; right: 0; top: 18mm; bottom: 0; width: 9mm; background: var(--strip); }
 section.back .foot img { height: 15mm; width: auto; }

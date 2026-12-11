@@ -1,0 +1,8 @@
+variable,sites,median,p10,p90
+Elevation (m),140,1132.6,350.2,1573.1
+"Clay, 0 to 5 cm (%)",140,23.7,16.5,30.4
+"Sand, 0 to 5 cm (%)",140,63.9,50.7,76.1
+"Soil organic carbon, 0 to 5 cm (g/kg)",140,15.5,11.7,19.1
+"pH in water, 0 to 5 cm",140,5.7,5.5,6.8
+"Total nitrogen, 0 to 5 cm (g/kg)",140,1.0,0.8,1.5
+"CEC, 0 to 5 cm (cmol(c)/kg)",140,9.9,8.3,20.9
