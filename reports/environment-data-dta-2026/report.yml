@@ -32,7 +32,7 @@ colophon:
   citation: "Youngberg B, de Sousa K. 2026. Environmental data access for research. AI-ready tools for weather, soil and elevation. Working Paper. CGIAR Accelerator for Digital Transformation."
   handle: ""                # CGSpace handle, empty until issued
   licence: "CC BY 4.0"
-  acknowledgements: "This work was supported by CGIAR Data, a package of the CGIAR Digital Transformation Accelerator. We thank the Tanzania Agricultural Research Institute (TARI) and the farmers of the groundnut trial for publishing their data openly in tricot-data. Part of the climate data work was supported by the CGIAR Climate Action Science Program."   # CGIAR Data asked by Kauê (11 December 2026); Climate Action programme name to be confirmed
+  acknowledgements: "This work was funded by the CGIAR Digital Transformation Accelerator through the package AI Phenotyping Recommender for Late-Stage Breeding (Alliance_DTA_02PhenoRecommender), Deliverable 3. We thank the Tanzania Agricultural Research Institute (TARI) and the farmers of the groundnut trial for publishing their data openly in tricot-data. Part of the climate data work was supported by the CGIAR Climate Action Science Program."   # package name and ID from the 2026 package of deliverables Kauê shared (11 December 2026); Climate Action programme name to be confirmed
   ai_statement: ""
   generated_by: ""
 

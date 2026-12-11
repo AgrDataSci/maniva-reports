@@ -20,7 +20,7 @@ This paper shows what environment-data, the environmental layer of maniva, does 
 
 ## How the layer works
 
-environment-data is part of the breeder assistant tool of the CGIAR Data package of the CGIAR Digital Transformation Accelerator, where it adds environmental data to on-farm trial data. It also works as a standalone tool for any data with a place and a date, which is why the second example has no trial behind it.
+environment-data is part of the prototype AI-powered breeding tool of AI Phenotyping Recommender for Late-Stage Breeding, a package of the CGIAR Digital Transformation Accelerator. The tool brings on-farm trial data, socio-economic data, market demand and agroclimatic data together so that breeders can match late-stage varieties with farmer and market needs. This paper reports the package's third deliverable, the integration of the tool with agroclimatic data. The layer also works as a standalone tool for any data with a place and a date, which is why the second example has no trial behind it.
 
 Every skill takes a table of points, each with an identifier, latitude and longitude. Weather skills also take a period, either shared or per point, such as from a planting date. Results join back to the user's data by identifier.
 
