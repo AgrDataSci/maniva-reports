@@ -1,6 +1,6 @@
 # maniva-reports
 
-> A report standard, a page layout and an R workflow with a Python mirror that turn on-farm trial data in the tricot-data format into a technical report, an annual report for CGIAR and PRMS, or a key result story.
+> A report standard, a page layout and an R workflow with a Python mirror, which agents run by default, that turn on-farm trial data in the tricot-data format into a technical report, an annual report for CGIAR and PRMS, or a key result story.
 
 Write maniva and tricot in lowercase, always, including at the start of a sentence. tricot stands for triadic comparison of technology options.
 
@@ -16,8 +16,11 @@ Read SKILL.md before writing a report. It gives the procedure, and docs/report-s
 - [docs/style-guide.md](https://raw.githubusercontent.com/AgrDataSci/maniva-reports/main/docs/style-guide.md): layout, themes, charts and maps
 - [README.md](https://raw.githubusercontent.com/AgrDataSci/maniva-reports/main/README.md): overview and status
 
-## Related
+## Related layers
 
-- [maniva](https://github.com/AgrDataSci/maniva): the entry point of the suite
-- [tricot-analysis-workflows](https://github.com/AgrDataSci/tricot-analysis-workflows): the methods a report uses
-- [tricot-data](https://github.com/AgrDataSci/tricot-data): the trial data and their format
+- [maniva](https://raw.githubusercontent.com/AgrDataSci/maniva/main/SKILL.md): the entry point to every layer, with a [glossary](https://raw.githubusercontent.com/AgrDataSci/maniva/main/GLOSSARY.md) of the terms used across them
+- [tricot-data](https://raw.githubusercontent.com/AgrDataSci/tricot-data/main/SKILL.md): the open trial data, one file per trial and three Parquet tables for questions across trials
+- [tricot-analysis-workflows](https://raw.githubusercontent.com/AgrDataSci/tricot-analysis-workflows/main/SKILL.md): the team's analytical methods, in R with Python translations checked against R, which agents run by default
+- [environment-data](https://raw.githubusercontent.com/AgrDataSci/environment-data/main/SKILL.md): daily weather, elevation and soil for trial sites, with climatrends indices
+- [template-repo-data-analysis](https://raw.githubusercontent.com/AgrDataSci/template-repo-data-analysis/main/SKILL.md): the template for reproducible, citable analysis projects
+- Python ports [pyPlackettLuce](https://raw.githubusercontent.com/AgrDataSci/pyPlackettLuce/main/README.md), [pygosset](https://raw.githubusercontent.com/AgrDataSci/pygosset/main/README.md) and [pyclimatrends](https://raw.githubusercontent.com/AgrDataSci/pyclimatrends/main/README.md): PlackettLuce, gosset and climatrends in Python, installed at the commits pinned in [requirements-python.txt](https://raw.githubusercontent.com/AgrDataSci/tricot-analysis-workflows/main/requirements-python.txt) and [requirements-pygosset.txt](https://raw.githubusercontent.com/AgrDataSci/tricot-analysis-workflows/main/requirements-pygosset.txt)
