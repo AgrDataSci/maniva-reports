@@ -100,7 +100,7 @@ if __name__ == '__main__':
 
     # farm counts per cell, the only form of the farm locations kept in the report
     cells = tanzania_cells(pd.read_csv(os.path.join(work, 'groundnut-points.csv')))
-    cells.to_csv(os.path.join(data, 'fig02-groundnut-map-cells.csv'), index=False)
+    cells.to_csv(os.path.join(data, 'fig01-groundnut-map-cells.csv'), index=False)
 
     # Cover: rainfall over 2025 for the whole world. A world map for one period is the case the point stores are
     # not built for, so it comes from the single yearly file the Climate Hazards Center publishes.

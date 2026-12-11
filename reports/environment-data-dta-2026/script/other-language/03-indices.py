@@ -88,7 +88,7 @@ out['days_per_period'] = summary[('days', '2000-2009')]
 out['missing_days'] = summary['missing'].sum(axis=1)
 out.reset_index().to_csv(os.path.join(tables, 'brazil-capitals.csv'), index=False)
 out.reset_index()[['id', 'capital', 'mean_tmin_c_change', 'warm_night_pct_2000-2009', 'warm_night_pct_2016-2025']].to_csv(
-    os.path.join('output', 'figure-data', 'fig01-brazil-nights.csv'), index=False)
+    os.path.join('output', 'figure-data', 'fig02-brazil-nights.csv'), index=False)
 
 # 3. Tanzania groundnut, exposure after planting -------------------------------------------
 points = pd.read_csv(os.path.join(work, 'groundnut-points.csv'), dtype={'id': str})
@@ -116,7 +116,7 @@ for span in (30, 90):
 pd.concat(per_site).to_csv(os.path.join(work, 'groundnut-indices.csv'), index=False)  # per farm, stays outside
 exposure = pd.DataFrame(rows)
 exposure.to_csv(os.path.join(tables, 'groundnut-exposure.csv'), index=False)
-exposure.to_csv(os.path.join('output', 'figure-data', 'fig02-groundnut-exposure.csv'), index=False)
+exposure.to_csv(os.path.join('output', 'figure-data', 'fig01-groundnut-exposure.csv'), index=False)
 
 complete = {'rain_rows': len(g_rain), 'rain_missing': int(g_rain.precip_mm.isna().sum()),
             'temp_rows': len(g_temp), 'temp_missing': int(g_temp[['tmax_c', 'tmin_c']].isna().any(axis=1).sum()),

@@ -1,7 +1,7 @@
 {
   "schema": "maniva-reports/report-data/0.1",
-  "title": "An environmental data layer for maniva",
-  "subtitle": "Weather, soil and elevation for any point in seconds, on its own and with tricot trial data",
+  "title": "Environmental data access for research",
+  "subtitle": "AI-ready tools for weather, soil and elevation",
   "type": "working_paper",
   "reporting_year": null,
   "period": null,
@@ -223,16 +223,16 @@
       "data": "figure-data/cover-rainfall-2025.csv"
     },
     {
-      "file": "figures/fig01-brazil-nights.png",
-      "data": "figure-data/fig01-brazil-nights.csv"
+      "file": "figures/fig01-groundnut-exposure.png",
+      "data": "figure-data/fig01-groundnut-exposure.csv"
     },
     {
-      "file": "figures/fig02-groundnut-exposure.png",
-      "data": "figure-data/fig02-groundnut-exposure.csv"
+      "file": "figures/fig01-groundnut-map-cells.png",
+      "data": "figure-data/fig01-groundnut-map-cells.csv"
     },
     {
-      "file": "figures/fig02-groundnut-map-cells.png",
-      "data": "figure-data/fig02-groundnut-map-cells.csv"
+      "file": "figures/fig02-brazil-nights.png",
+      "data": "figure-data/fig02-brazil-nights.csv"
     },
     {
       "file": "figures/fig03-speed.png",
