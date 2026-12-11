@@ -28,7 +28,7 @@ highlights: []
 
 colophon:
   title: "Environmental data access for research. AI-ready tools for weather, soil and elevation"
-  citation: "Youngberg B, de Sousa K. 2026. Environmental data access for research. AI-ready tools for weather, soil and elevation. Working Paper. CGIAR Accelerator for Digital Transformation."
+  citation: "Youngberg B, de Sousa K. 2026. Environmental data access for research. AI-ready tools for weather, soil and elevation. Working Paper. CGIAR Accelerator for Digital Transformation. https://doi.org/10.5281/zenodo.25092615"
   handle: ""                # CGSpace handle, empty until issued
   licence: "CC BY 4.0"
   acknowledgements: "This work was funded by the CGIAR Digital Transformation Accelerator through the package AI Phenotyping Recommender for Late-Stage Breeding (Alliance_DTA_02PhenoRecommender), Deliverable 3. We thank the Tanzania Agricultural Research Institute (TARI) and the farmers of the groundnut trial for publishing their data openly in tricot-data. Part of the climate data work was supported by the CGIAR Climate Action Science Program."   # package name and ID from the 2026 package of deliverables Kauê shared (11 December 2026); Climate Action programme name to be confirmed
