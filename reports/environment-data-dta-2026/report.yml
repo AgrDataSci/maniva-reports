@@ -48,7 +48,7 @@ figure_widths:
   fig01-groundnut-exposure.png: 80
   fig03-speed.png: 88
 page_break_before: []
-exclude_sections: []
+exclude_sections: ["Limitations and next steps"]   # kept in content/report.md, left out at Kauê's request (11 December 2026)
 output_name: environment-data-working-paper-2026
 analysis_level: draft   # computed in Python, see script/other-language/
 

@@ -31,7 +31,7 @@ Every skill takes a table of points, each with an identifier, latitude and longi
 | agera5-climate | Sunshine, humidity, wind and evaporation | AgERA5, about 10 km, free key |
 | elevation | Height above sea level | Copernicus DEM, 90 m |
 | soilgrids-soil | Soil texture, carbon, nitrogen, pH and more, by depth | SoilGrids 2.0, 250 m or 1 km |
-| climate-hazards | Dry spells, heavy rain, hot days, warm nights, heat stress | climatrends indices, from any daily weather |
+| climate-hazards | Dry spells, heavy rain, hot days, warm nights, heat stress | climatrends indices (de Sousa et al. 2023), from any daily weather |
 
 ### Install the plugin first
 
@@ -61,9 +61,9 @@ The on-farm trial came from tricot-data, the data layer of maniva, read as one o
 
 ## On-farm testing, groundnut in Tanzania
 
-On-farm testing is the late stage of a breeding pipeline, where candidate varieties meet farmers' fields before a release decision. In a tricot trial each farmer grows three varieties and ranks them, and the analysis needs the weather each farm saw from its own planting date. We used a groundnut trial the Tanzania Agricultural Research Institute (TARI), led by Happy Daudi, ran with {groundnut_sites_total} farmers in 2020 and 2021. It was part of the AVISA and 1000FARMS projects, funded by the Gates Foundation (INV-009649 and INV-031561). Daudi et al. (2026) report the results.
+On-farm testing is the late stage of a breeding pipeline, where candidate varieties meet farmers' fields before a release decision. In a tricot trial each farmer grows three varieties and ranks them, and the analysis needs the weather each farm saw from its own planting date. We used a groundnut trial of the Tanzania Agricultural Research Institute (TARI). Daudi et al. (2026) report the results.
 
-Of these, {groundnut_sites_linked} farms had usable coordinates and a planting date, between {first_planting} and {last_planting}. Each got 90 days of rainfall and temperature from planting, summarised for the first 30 and 90 days.
+Of the trial's {groundnut_sites_total} farms, {groundnut_sites_linked} had usable coordinates and a planting date, between {first_planting} and {last_planting}. Each got 90 days of rainfall and temperature from planting, summarised for the first 30 and 90 days.
 
 ![Weather after planting at the groundnut sites](output/figures/fig01-groundnut-exposure.png)
 
@@ -99,7 +99,7 @@ We call a night unusually warm if it beats 90% of nights in the same month of 20
 
 *Figure 2. Left, share of unusually warm nights in each decade, with the capitals on the map shaded by the rise (darker is a larger rise, yellow is Campo Grande). Right, change in average night temperature. A night is unusually warm when it beats the city's 90th percentile for that month in 2000 to 2009. CHIRTS-ERA5 (Climate Hazards Center 2024).*
 
-Tropical nights, above 25 °C in climatrends, also rose in the north. Belém went from {belem_tr_early} to {belem_tr_late} a year, and Boa Vista from {boavista_tr_early} to {boavista_tr_late}.
+Tropical nights, above 25 °C in climatrends (de Sousa et al. 2023), also rose in the north. Belém went from {belem_tr_early} to {belem_tr_late} a year, and Boa Vista from {boavista_tr_early} to {boavista_tr_late}.
 
 ## Speed
 
@@ -113,7 +113,7 @@ Every fetch for both examples took about {all_fetch_minutes} minutes in total, m
 
 Environmental data explain results, but few teams have had the time or skills to attach them. The layer removes that step. Breeding teams can add the weather each farm saw to every on-farm trial, which makes it possible to study how varieties respond to drought, heat and rain across hundreds of farms before deciding what to release. The Climate Action team and others can do the same with any data that has a place and a date, such as agronomy trials, ecological records or household surveys, where privacy allows.
 
-It also makes the work repeatable. Every request runs the same code on the same sources and returns the source, grid and dates with the values, so results can be found, checked and reused, as the FAIR principles ask (Wilkinson et al. 2016). Nothing large is downloaded or stored.
+It also makes the work repeatable. Every request runs the same code on the same sources and returns the source, grid and dates with the values, so results can be found, checked and reused, as the FAIR principles ask (Wilkinson et al. 2016). Nothing large is downloaded or stored. Used with the FAIR analysis template of maniva (de Sousa and Laporte 2026), the fetched data, the code and the results sit in one documented project that people and AI assistants can rerun and cite.
 
 This matters more as AI assistants take on data work. An assistant can write code to read a cloud store, but language models also produce fluent, confident errors (Ji et al. 2023), and in climate data an error can look like a plausible number. CHIRPS stores rainfall per second, not per day. Its latitudes run north to south, and sea cells are empty. Several climate indices share a name with a literature index but not its definition. The skills tell the assistant each of these, ask it to report gaps rather than fill them, and require the source and caveats with every value, so a user who does not code gets data they can check and cite.
 
@@ -146,6 +146,7 @@ Climate indices came from pyclimatrends 1.3.0.0 (de Sousa 2026a), the Python por
 - de Sousa K. 2026a. pyclimatrends. Climate variability indices for ecological and crop models in Python. Version 1.3.0.0. https://github.com/AgrDataSci/pyclimatrends
 - de Sousa K. 2026b. maniva-reports. Technical reports from on-farm trial data in the maniva commons. Version 0.2.0. https://github.com/AgrDataSci/maniva-reports
 - de Sousa K. 2026c. Climate and environmental data. Decision record, tricot-analysis-workflows. https://github.com/AgrDataSci/tricot-analysis-workflows/blob/main/decisions/climate-environment.md
+- de Sousa K, Laporte M-A. 2026. A FAIR and project-oriented template for open science data workflows. Version 1.3. Zenodo. https://doi.org/10.5281/zenodo.15224388
 - de Sousa K, Laporte M-A, Abate L, Abdulmalik RO, Abidin E, et al. 2025. Global multi-crop agricultural trial data supported by citizen science. tricot-data. Zenodo. https://doi.org/10.5281/zenodo.17112491, accessed 10 December 2026.
 - de Sousa K, Laporte M-A, Youngberg B, Cremaschi A, Chase R, Rouard M, Guignon V, van Etten J. 2026. maniva. An open commons for agricultural research. Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.24011051
 - de Sousa K, van Etten J, Neby M, Solberg SØ. 2023. Climate variability indices for ecological and crop models in R: the climatrends package. Journal of Open Source Software 8(85), 4405. https://doi.org/10.21105/joss.04405
