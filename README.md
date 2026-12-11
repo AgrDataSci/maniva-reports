@@ -16,9 +16,24 @@ A report standard, a page layout and an R workflow that turn trial data into a t
 
 This repository belongs to the analysis layer of [maniva](https://github.com/AgrDataSci/maniva). The methods come from [tricot-analysis-workflows](https://github.com/AgrDataSci/tricot-analysis-workflows) and the data from [tricot-data](https://github.com/AgrDataSci/tricot-data). This repository adds how to tell the story and how to lay it out. [ClimMob-analysis](https://github.com/AgrDataSci/ClimMob-analysis) keeps producing the standard report of a ClimMob project. maniva-reports serves data that are already in the commons, across trials, seasons and programmes.
 
+## Use it
+
+You need no installation and no code.
+
+1. Copy the maniva link.
+   ```text
+   https://github.com/AgrDataSci/maniva
+   ```
+2. Paste it into Claude or ChatGPT, on the website or the phone app.
+3. Ask your question in your own words, for example "Make a technical report of the 2024 bean trials in Tanzania."
+
+The assistant runs the analysis and writes the report as a PDF to read and a Word file to edit, with every number traced to the data. Where it cannot build the files, it says so and gives you the text and tables. To keep the answer to reports, paste this repository's link instead, `https://github.com/AgrDataSci/maniva-reports`. The [glossary](https://github.com/AgrDataSci/maniva/blob/main/GLOSSARY.md) explains words such as PRMS and CGSpace.
+
+**AI assistants.** Read [`AGENTS.md`](AGENTS.md), then [`SKILL.md`](SKILL.md).
+
 ## Who it is for
 
-| User | Decision it improves | Sign of use |
+| User | Decision it improves | Where you see it |
 |---|---|---|
 | National partners and programme teams who ran the trials, and the scientists and data managers who support them | Which entries to test again, multiply or release, and what to report to funders | Reports published on CGSpace and in PRMS that cite the data |
 | Partners deciding whether to publish their trial data | Whether sharing data in maniva is worth the effort | New trial sets contributed to tricot-data |
@@ -41,6 +56,10 @@ Two worked examples show the standard on real, open data from tricot-data. They 
 - **Annual report.** The PABRA bean trials in Tanzania, 2024 with the record since 2021, 25 trials and 2,866 farmers. [PDF](reports/tanzania-pabra-bean-2024/output/tanzania-pabra-bean-annual-report-2024.pdf), [Word](reports/tanzania-pabra-bean-2024/output/tanzania-pabra-bean-annual-report-2024.docx), [folder](reports/tanzania-pabra-bean-2024/).
 
 One synthetic example tests the code. It runs on an invented programme in `tests/fixtures/`, drawn from a model with known answers, and `tests/check-synthetic.py` and `tests/test-synthetic.R` compare its result tables with those answers. [PDF](reports/synthetic-example-annual/output/synthetic-example-annual-report-2024.pdf), [folder](reports/synthetic-example-annual/).
+
+---
+
+*The rest of this page is for people who work with the files and code directly.*
 
 ## How it works
 
