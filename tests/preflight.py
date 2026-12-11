@@ -10,7 +10,7 @@ Why
     2. Whether the trial files carry the fields the workflow reads, and which fallbacks apply.
     3. Which quality flags the data carry, so the analysis excludes them on purpose.
     It writes output/preflight.json. The renderer prints the analysis level in the colophon and keeps
-    the report a draft unless the level is r-workflow.
+    the report a draft unless the level is r-workflow or python-checked.
 
 Usage, from the repository root
     python3 tests/preflight.py reports/<folder> [path/to/tricot-data/]
@@ -19,6 +19,10 @@ Analysis levels
     r-workflow   R and every package of the suite are installed. The R scripts in script/ can run.
     draft        No R, or packages missing. Analysis in another language in script/other-language/,
                  the report stays a draft, and methods with no faithful equivalent are left out.
+    python-checked  Set in report.yml by the analyst, never by this script. The analysis ran in Python
+                 with the maniva ports and Python translations, every one matched reference values
+                 computed in R, and parity_check in report.yml names that check. It leaves draft once
+                 the authors approve, as r-workflow does.
     descriptive  The data hold no rankings (results, forms, indicators). Counts only, at any level.
 """
 import json, os, shutil, subprocess, sys, tempfile

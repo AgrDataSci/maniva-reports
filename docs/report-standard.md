@@ -126,6 +126,6 @@ A report can assess the quality of the data instead of the performance of the en
 8. No file in the report folder holds a row per participant, per farm or per submitting account. Scripts read such files from a path outside the folder.
 9. In a data quality review, every issue states its reach and its explanation.
 8. Every page of the PDF was looked at. No table row is cut, no label overlaps, no figure is unreadable in greyscale.
-9. The cover says draft until the authors approve and the R scripts have run.
+9. The cover says draft until the authors approve and either the R scripts have run or the Python steps passed a reference check against R (`python-checked`).
 10. The data statement gives the DOI, the licence and the path to the files.
 11. The report cites maniva. The PDF and the Word file say, in the language of the report, that it was generated with AI through maniva with an in-text citation, and list the maniva citation with its DOI. `tests/check-report.py` checks the DOI.

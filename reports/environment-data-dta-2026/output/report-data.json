@@ -19,7 +19,7 @@
   "institutions": [
     "Bioversity International"
   ],
-  "status": "Draft for author review",
+  "status": null,
   "licence": "CC BY 4.0",
   "handle": null,
   "data_source": "https://github.com/AgrDataSci/environment-data (CHIRPS v3, CHIRTS-ERA5, Copernicus DEM, SoilGrids 2.0) and https://raw.githubusercontent.com/AgrDataSci/tricot-data/main/data/groundnut/groundnut-TZA-b22faa486952.json",

@@ -2,7 +2,7 @@
 
 Working paper of the CGIAR Accelerator for Digital Transformation, for CGSpace. It shows the environment-data layer of maniva in on-farm testing, linking weather, elevation and soil to an open tricot trial from tricot-data (TARI groundnut trial b22faa486952, Tanzania, 2020 to 2021) and placing that step in a breeding pipeline. It then shows the layer as a standalone tool (warmer nights in the 27 Brazilian state capitals, 2000 to 2025), and times it against the producer's own server.
 
-**Status.** Draft for author review. Analysis level `draft`, computed in Python because R here lacked climatrends. The indices come from pyclimatrends 1.3.0.0 after it matched 66 of 66 reference values of the climate-hazards skill.
+**Status.** Approved by the authors on 11 December 2026. Analysis level `python-checked`, computed in Python because R here lacked climatrends. The indices come from pyclimatrends 1.3.0.0 after it matched 66 of 66 reference values of the climate-hazards skill.
 
 **Data.** All open. CHIRPS v3, CHIRTS-ERA5, Copernicus DEM and SoilGrids 2.0 read through environment-data 0.1.0 on 10 December 2026. The trial from tricot-data, CC0 1.0. Capital points from CaiqueDourado/municipios-e-estados-do-brasil at commit 004b7cd, CC BY 4.0.
 

@@ -401,7 +401,8 @@ cite_maniva = function(lines, cfg, shared) {
 #' Analysis level of a report and its colophon text
 #'
 #' From analysis_level in report.yml, else output/preflight.json written by tests/preflight.py,
-#' else draft. A report the R workflow did not compute keeps a draft status on its cover.
+#' else draft. A report computed neither with the R workflow nor with Python ports checked against R
+#' values (python-checked) keeps a draft status on its cover.
 with_analysis_level = function(cfg, report) {
 
   pf = file.path(report, "output", "preflight.json")
@@ -410,7 +411,7 @@ with_analysis_level = function(cfg, report) {
   co = yaml::read_yaml(file.path("template", "colophon.yml"))
   cfg$analysis_level = level
   cfg$level_text = if (is.null(co$analysis_levels[[level]])) "" else co$analysis_levels[[level]]
-  if (level != "r-workflow" && is.null(cfg$status) && !isTRUE(cfg$synthetic)) cfg$status = co$draft_status
+  if (!level %in% c("r-workflow", "python-checked") && is.null(cfg$status) && !isTRUE(cfg$synthetic)) cfg$status = co$draft_status
   cfg
 
 }

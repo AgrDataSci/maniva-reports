@@ -15,7 +15,7 @@ Usage, from the repository root
 
 Exit status 1 when a check fails. Print the "Deliver" list to the user, nothing else.
 """
-import glob, json, os, re, subprocess, sys, zipfile
+import csv, glob, json, os, re, subprocess, sys, zipfile
 import yaml
 
 report = os.path.abspath(sys.argv[1])
@@ -39,8 +39,25 @@ pf = os.path.join(out, 'preflight.json')
 level = cfg.get('analysis_level') or (json.load(open(pf)).get('analysis_level') if os.path.exists(pf) else None)
 if level is None:
     fail('No analysis level. Run tests/preflight.py first, or set analysis_level in report.yml.')
-elif level != 'r-workflow' and cfg.get('approved'):
-    fail(f'approved is true but the analysis level is {level}. Only a report computed with the R workflow leaves draft.')
+elif level not in ('r-workflow', 'python-checked') and cfg.get('approved'):
+    fail(f'approved is true but the analysis level is {level}. Only a report computed with the R workflow, '
+         'or python-checked, leaves draft.')
+if level == 'python-checked':
+    # python-checked needs its proof. report.yml names a CSV of reference values computed in R, with an
+    # ok column, and every row must pass.
+    pc = cfg.get('parity_check')
+    pc_path = os.path.join(report, pc) if pc else None
+    if not pc_path or not os.path.exists(pc_path):
+        fail('Analysis level python-checked needs parity_check in report.yml, the path of a reference check CSV.')
+    else:
+        rows = list(csv.DictReader(open(pc_path, encoding='utf-8')))
+        bad = [r for r in rows if str(r.get('ok', '')).strip().lower() not in ('true', '1', 'yes')]
+        if not rows or 'ok' not in rows[0]:
+            fail(f'{pc} has no rows or no ok column.')
+        elif bad:
+            fail(f'{len(bad)} of {len(rows)} reference values in {pc} do not match. The level stays draft.')
+        else:
+            notes.append(f'Reference check {pc}, {len(rows)} of {len(rows)} values match R.')
 notes.append(f'Analysis level {level}. Say it in one line when you deliver.')
 
 # 3. every figure has its data, and every figure the text names exists

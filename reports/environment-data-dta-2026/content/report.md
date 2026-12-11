@@ -121,7 +121,7 @@ This matters more as AI assistants take on data work. An assistant can write cod
 
 Values are estimates for a grid cell of about 5 km, not station readings. The groundnut results cover one trial in one season and say nothing about varieties. The Brazil comparison is descriptive, uses one point per city and does not test causes. The speed test used three points on one network. The layer's own tests run offline on every change, and a weekly check confirms each data store still answers.
 
-AgERA5 was not tested, as no access key was available. Climate indices came from pyclimatrends, the Python version of climatrends, after it matched 66 of 66 reference values. A run in R would make this paper final. District boundaries and future climate are the next skills planned.
+AgERA5 was not tested, as no access key was available. Climate indices came from pyclimatrends, the Python version of climatrends, after it matched 66 of 66 reference values computed in R. District boundaries and future climate are the next skills planned.
 
 ## Data and code availability
 
@@ -159,4 +159,4 @@ Climate indices came from pyclimatrends 1.3.0.0 (de Sousa 2026a), the Python por
 - Poggio L, de Sousa LM, Batjes NH, Heuvelink GBM, Kempen B, Ribeiro E, Rossiter D. 2021. SoilGrids 2.0. Producing soil information for the globe with quantified spatial uncertainty. SOIL 7, 217–240. https://doi.org/10.5194/soil-7-217-2021. Copy used: CGIAR Climate Data Hub, https://huggingface.co/datasets/CGIAR-CDH/soilgrids-v2-1km
 - Verdin A, Funk C, Peterson P, Landsfeld M, Tuholske C, Grace K. 2020. Development and validation of the CHIRTS-daily quasi-global high-resolution daily temperature data set. Scientific Data 7, 303. https://doi.org/10.1038/s41597-020-00643-7
 - Wilkinson MD, Dumontier M, Aalbersberg IJ, Appleton G, Axton M, Baak A, et al. 2016. The FAIR Guiding Principles for scientific data management and stewardship. Scientific Data 3, 160018. https://doi.org/10.1038/sdata.2016.18
-- Youngberg B, de Sousa K. 2026. Environmental data access for research. AI-ready tools for weather, soil and elevation. Version 0.1.0. Zenodo. https://doi.org/[DOI to be added at release]. Code https://github.com/AgrDataSci/environment-data
+- Youngberg B, de Sousa K. 2026. Environmental data access for research. AI-ready tools for weather, soil and elevation. Version 0.1.0. Zenodo. https://doi.org/10.5281/zenodo.25092615
