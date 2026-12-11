@@ -16,7 +16,7 @@ This repository holds the report standard, the page layout and the R workflow th
 - Deliver every report as a PDF and a Word file, with the report folder as a zip that `tests/check-report.py` writes to `output/`. The PDF shows the layout, and the Word file takes comments and edits.
 - This repository writes reports. When the user asks for an analysis and not a report, follow tricot-analysis-workflows, which delivers the analysis as a zipped project in the template-repo-data-analysis layout.
 - Every number in a report comes from a file in the report's `output/` folder, written by a script in the report folder or in `script/`. No number is typed from memory.
-- Report a computed result only when the code ran. If you cannot run R, follow step 5 of `SKILL.md`, and mark the report as draft until the R scripts have run or the level is `python-checked`.
+- Report a computed result only when the code ran. Run the analysis in Python by default and render with `script/render.py`, as steps 5 and 7 of `SKILL.md` say. Never install R. Mark the report as draft until the R scripts have run or the level is `python-checked`.
 - Never show illustrative or hypothetical numbers as if they described the user's data.
 - Never invent an author, affiliation, funder, grant number, DOI or ORCID. Leave it empty and tell the user.
 - State the n behind each estimate and its uncertainty, in the text or in the table beside it.
@@ -38,7 +38,7 @@ This repository holds the report standard, the page layout and the R workflow th
 
 ## Conventions for new code
 
-- R is the language of the suite. Use `=` for assignment.
+- R is the source of truth for the methods of the suite, and Python is what agents run. Use `=` for assignment in R.
 - Use sf and ggplot2 for maps and figures.
 - Draw every map in the Equal Earth projection (EPSG:8857, `+proj=eqearth`). Keep coordinates in WGS84 (EPSG:4326) for storage and calculations, and project only to draw, with `coord_sf(crs = sf::st_crs("EPSG:8857"), default_crs = sf::st_crs(4326))`.
 - Charts take their colours from the theme, which follows the CGIAR reports the team supplied. Never a green and red pair for two opposed series.

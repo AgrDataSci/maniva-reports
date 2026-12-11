@@ -1,6 +1,6 @@
 # maniva-reports
 
-> A report standard, a page layout and an R workflow that turn on-farm trial data in the tricot-data format into a technical report, an annual report for CGIAR and PRMS, or a key result story.
+> A report standard, a page layout and an R workflow with a Python mirror that turn on-farm trial data in the tricot-data format into a technical report, an annual report for CGIAR and PRMS, or a key result story.
 
 Write maniva and tricot in lowercase, always, including at the start of a sentence. tricot stands for triadic comparison of technology options.
 
