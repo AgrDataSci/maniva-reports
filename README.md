@@ -24,7 +24,7 @@ You need no installation and no code.
    ```text
    https://github.com/AgrDataSci/maniva
    ```
-2. Paste it into Claude or ChatGPT, on the website or the phone app.
+2. Paste it into Claude or ChatGPT, on the website or the phone app. These are the assistants we test maniva with. Gemini and Copilot give weaker answers for now, and others such as DeepSeek are untested. If you try one, [tell us how it went](https://forms.gle/iJqjqCWhWVify6mH6).
 3. Ask your question in your own words, for example "Make a technical report of the 2024 bean trials in Tanzania."
 
 The assistant runs the analysis and writes the report as a PDF to read and a Word file to edit, with every number traced to the data. Where it cannot build the files, it says so and gives you the text and tables. To keep the answer to reports, paste this repository's link instead, `https://github.com/AgrDataSci/maniva-reports`. The [glossary](https://github.com/AgrDataSci/maniva/blob/main/GLOSSARY.md) explains words such as PRMS and CGSpace.
