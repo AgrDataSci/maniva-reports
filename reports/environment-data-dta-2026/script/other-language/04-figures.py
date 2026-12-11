@@ -24,7 +24,8 @@ import matplotlib.pyplot as plt
 root = os.path.join('..', '..')
 theme = yaml.safe_load(open(os.path.join(root, 'themes', yaml.safe_load(open('report.yml'))['theme'] + '.yml')))
 charts, colours = theme['charts'], theme['colours']
-plt.rcParams.update({'font.family': 'Arial', 'font.size': 8.5, 'axes.spines.top': False, 'axes.spines.right': False,
+plt.rcParams.update({'font.family': ['Arial', 'Liberation Sans'],  # Liberation Sans has the metrics of Arial
+                     'font.size': 8.5, 'axes.spines.top': False, 'axes.spines.right': False,
                      'axes.edgecolor': colours['muted'], 'axes.labelcolor': colours['ink'], 'xtick.color': colours['ink'],
                      'ytick.color': colours['ink'], 'axes.titlesize': 9, 'axes.titleweight': 'bold'})
 figures, data = os.path.join('output', 'figures'), os.path.join('output', 'figure-data')
@@ -46,8 +47,8 @@ left.hlines(y, cap['warm_night_pct_2000-2009'], cap['warm_night_pct_2016-2025'],
 left.scatter(cap['warm_night_pct_2000-2009'], y, color=early, s=22, zorder=2, label='2000 to 2009')
 left.scatter(cap['warm_night_pct_2016-2025'], y, color=late, s=22, zorder=3, label='2016 to 2025')
 left.set_yticks(list(y), cap.capital)
-left.set_xlabel('Unusually warm nights (% of nights)')
-left.set_title('Share of unusually warm nights', loc='left')
+left.set_xlabel('Nights above the 2000 to 2009 90th percentile (%)')
+left.set_title('Unusually warm nights', loc='left')
 left.legend(frameon=False, loc='upper left', ncol=2, bbox_to_anchor=(0.12, 1.0))
 left.set_ylim(-0.7, len(cap) + 0.8)
 change = cap.mean_tmin_c_change
@@ -59,6 +60,9 @@ right.tick_params(axis='y', length=0)
 inset = left.inset_axes([0.56, 0.02, 0.46, 0.36])
 located = cap.merge(pd.read_csv(os.path.join(work, 'brazil-points.csv'))[['id', 'lat', 'lon']], on='id')
 maps.draw_brazil(inset, natural_earth, located)
+# the definition sits on the figure itself, so it travels with the image when the figure is shared alone
+fig.text(0.125, -0.02, 'An unusually warm night has a minimum temperature above the city\'s 90th percentile for the same month in\n2000 to 2009, so about 1 night in 10 at first. Tropical nights, above 25 °C, are a different index. CHIRTS-ERA5.',
+         ha='left', va='top', fontsize=7.5, color=colours['muted'])
 fig.savefig(os.path.join(figures, 'fig02-brazil-nights.png'), dpi=300, bbox_inches='tight')
 plt.close(fig)
 
