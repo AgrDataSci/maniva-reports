@@ -258,7 +258,8 @@ if wp:
     # cover_photo.width_mm widens a wide image, such as a world map, past the 120 mm the stylesheet allows a photograph
     width = f' style="max-width: {float(photo["width_mm"])}mm"' if photo and photo.get('width_mm') else ''
     pic = f'<img src="{esc(photo["file"])}" alt=""{width}>' if photo else ''
-    cover = f'''<section class="cover wp"><div class="head">{logo_img(logo_list[0]) if logo_list else '<span></span>'}
+    # every logo of report.yml sits on the cover, side by side, such as CGIAR with the centre that led the work
+    cover = f'''<section class="cover wp"><div class="head">{f'<div class="logos">{logos}</div>' if logo_list else '<span></span>'}
 <div class="label">{esc(cfg.get("kicker", "Working Paper"))}</div></div>
 <div class="band"><h1>{esc(cfg["title"])}</h1>{f'<div class="sub">{esc(cfg["subtitle"])}</div>' if cfg.get("subtitle") else ""}
 <div class="by">{esc(author_line or cfg.get("corporate_author", ""))}</div><div class="date">{esc(str(cfg.get("date", "")))}</div>{status}</div>

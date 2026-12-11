@@ -6,7 +6,7 @@ Usage, from the report folder
     uv run --with matplotlib --with pandas --with pyarrow --with geopandas --with pyyaml \
         python script/other-language/04-figures.py <work folder> <natural earth folder>
 
-Run 07-maps-cover.py first; it writes the farm counts per cell that Figure 2 maps.
+Run 07-maps-cover.py first; it writes the farm counts per cell that Figure 1 maps.
 
 Colours come from the theme the report names. Each figure writes the numbers it draws to
 output/figure-data/.
@@ -36,10 +36,10 @@ work, natural_earth = sys.argv[1], sys.argv[2]
 sys.path.insert(0, os.path.join('script', 'other-language'))
 maps = __import__('07-maps-cover')
 
-# Figure 1, warmer nights in the Brazilian capitals --------------------------------------
+# Figure 2, warmer nights in the Brazilian capitals --------------------------------------
 cap = pd.read_csv(os.path.join('output', 'tables', 'brazil-capitals.csv')).sort_values('warm_night_pct_2016-2025')
 cap[['id', 'capital', 'warm_night_pct_2000-2009', 'warm_night_pct_2016-2025', 'mean_tmin_c_change']].to_csv(
-    os.path.join(data, 'fig01-brazil-nights.csv'), index=False)
+    os.path.join(data, 'fig02-brazil-nights.csv'), index=False)
 fig, (left, right) = plt.subplots(1, 2, figsize=(6.5, 5.2), sharey=True, gridspec_kw={'width_ratios': [3, 2], 'wspace': 0.08})
 y = range(len(cap))
 left.hlines(y, cap['warm_night_pct_2000-2009'], cap['warm_night_pct_2016-2025'], color=colours['rule'], lw=2.2, zorder=1)
@@ -59,17 +59,17 @@ right.tick_params(axis='y', length=0)
 inset = left.inset_axes([0.56, 0.02, 0.46, 0.36])
 located = cap.merge(pd.read_csv(os.path.join(work, 'brazil-points.csv'))[['id', 'lat', 'lon']], on='id')
 maps.draw_brazil(inset, natural_earth, located)
-fig.savefig(os.path.join(figures, 'fig01-brazil-nights.png'), dpi=300, bbox_inches='tight')
+fig.savefig(os.path.join(figures, 'fig02-brazil-nights.png'), dpi=300, bbox_inches='tight')
 plt.close(fig)
 
-# Figure 2, exposure after planting at the groundnut sites --------------------------------
+# Figure 1, exposure after planting at the groundnut sites --------------------------------
 exp = pd.read_csv(os.path.join('output', 'tables', 'groundnut-exposure.csv'))
-exp.to_csv(os.path.join(data, 'fig02-groundnut-exposure.csv'), index=False)
+exp.to_csv(os.path.join(data, 'fig01-groundnut-exposure.csv'), index=False)
 order = ['Rtotal', 'MLDS', 'R20mm', 'SU', 'maxDT', 'DTR']
 fig = plt.figure(figsize=(7.6, 3.6))
 grid = fig.add_gridspec(2, 4, width_ratios=[1.25, 1, 1, 1])
 tanzania = fig.add_subplot(grid[:, 0])
-maps.draw_tanzania(tanzania, natural_earth, pd.read_csv(os.path.join(data, 'fig02-groundnut-map-cells.csv')))
+maps.draw_tanzania(tanzania, natural_earth, pd.read_csv(os.path.join(data, 'fig01-groundnut-map-cells.csv')))
 tanzania.set_title('Farms per half-degree cell', loc='left', fontsize=8.2)
 tanzania.set_anchor('N')
 for farms in (5, 20):
@@ -86,7 +86,7 @@ for ax, index in zip(axes, order):
     ax.set_ylim(-0.6, 1.6)
     ax.set_title(part.label.iloc[0], loc='left', fontsize=8.2)
 fig.tight_layout(h_pad=1.4)
-fig.savefig(os.path.join(figures, 'fig02-groundnut-exposure.png'), dpi=300, bbox_inches='tight')
+fig.savefig(os.path.join(figures, 'fig01-groundnut-exposure.png'), dpi=300, bbox_inches='tight')
 plt.close(fig)
 
 # Figure 3, the same request from the cloud stores and from the producer's server ---------

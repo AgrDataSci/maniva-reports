@@ -1,6 +1,6 @@
-# An environmental data layer for maniva
+# Environmental data access for research. AI-ready tools for weather, soil and elevation
 
-Working paper of the CGIAR Accelerator for Digital Transformation, for CGSpace. It shows the environment-data layer of maniva answering a standalone question (warmer nights in the 27 Brazilian state capitals, 2000 to 2025) and linking weather, elevation and soil to an open tricot trial (TARI groundnut trial b22faa486952, Tanzania, 2020 to 2021), and it times the layer against the producer's own server.
+Working paper of the CGIAR Accelerator for Digital Transformation, for CGSpace. It shows the environment-data layer of maniva in on-farm testing, linking weather, elevation and soil to an open tricot trial from tricot-data (TARI groundnut trial b22faa486952, Tanzania, 2020 to 2021) and placing that step in a breeding pipeline. It then shows the layer as a standalone tool (warmer nights in the 27 Brazilian state capitals, 2000 to 2025), and times it against the producer's own server.
 
 **Status.** Draft for author review. Analysis level `draft`, computed in Python because R here lacked climatrends. The indices come from pyclimatrends 1.3.0.0 after it matched 66 of 66 reference values of the climate-hazards skill.
 
