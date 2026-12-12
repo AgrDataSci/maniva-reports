@@ -923,16 +923,18 @@
           "label": "Horizontal, green. The main logo of the university",
           "status": "current",
           "background": "light",
-          "vector_type": "raster",
-          "canonical": "png",
+          "vector_type": "traced",
+          "canonical": "svg",
           "files": {
+            "svg": "inn.svg",
+            "pdf": "inn.pdf",
             "png": "inn.png"
           },
-          "aspect": 6.03,
-          "png_height": 147,
+          "aspect": 6.02,
+          "png_height": 400,
           "png_transparent": true,
           "optical_scale": 1.0,
-          "source": "PNG from the logo page for the press of the University of Inland Norway, supplied by the team, December 2026, transparent margin trimmed",
+          "source": "SVG supplied by the team, December 2026, margin trimmed. Its outlines follow the pixel grid of the PNG on the press logo page of the university, so it is recorded as traced until INN sends its own vector file. PDF and PNG made from the SVG",
           "note": "Norwegian logo, as the team asked. INN names the green horizontal logo its main logo"
         },
         {
@@ -940,16 +942,18 @@
           "label": "Horizontal, black",
           "status": "current",
           "background": "light",
-          "vector_type": "raster",
-          "canonical": "png",
+          "vector_type": "traced",
+          "canonical": "svg",
           "files": {
+            "svg": "inn-black.svg",
+            "pdf": "inn-black.pdf",
             "png": "inn-black.png"
           },
-          "aspect": 6.03,
-          "png_height": 147,
+          "aspect": 6.02,
+          "png_height": 400,
           "png_transparent": true,
           "optical_scale": 1.0,
-          "source": "PNG from the logo page for the press of the University of Inland Norway, supplied by the team, December 2026, transparent margin trimmed",
+          "source": "SVG supplied by the team, December 2026, margin trimmed. Its outlines follow the pixel grid of the PNG on the press logo page of the university, so it is recorded as traced until INN sends its own vector file. PDF and PNG made from the SVG",
           "note": "Norwegian logo, as the team asked. INN names the green horizontal logo its main logo"
         },
         {
@@ -957,16 +961,18 @@
           "label": "Stacked, green, with the name below the mark",
           "status": "current",
           "background": "light",
-          "vector_type": "raster",
-          "canonical": "png",
+          "vector_type": "traced",
+          "canonical": "svg",
           "files": {
+            "svg": "inn-vertical.svg",
+            "pdf": "inn-vertical.pdf",
             "png": "inn-vertical.png"
           },
           "aspect": 1.4,
-          "png_height": 352,
+          "png_height": 400,
           "png_transparent": true,
           "optical_scale": 1.0,
-          "source": "PNG from the logo page for the press of the University of Inland Norway, supplied by the team, December 2026, transparent margin trimmed",
+          "source": "SVG supplied by the team, December 2026, margin trimmed. Its outlines follow the pixel grid of the PNG on the press logo page of the university, so it is recorded as traced until INN sends its own vector file. PDF and PNG made from the SVG",
           "note": "Norwegian logo, as the team asked. INN names the green horizontal logo its main logo"
         },
         {
@@ -974,16 +980,18 @@
           "label": "Stacked, black, with the name below the mark",
           "status": "current",
           "background": "light",
-          "vector_type": "raster",
-          "canonical": "png",
+          "vector_type": "traced",
+          "canonical": "svg",
           "files": {
+            "svg": "inn-vertical-black.svg",
+            "pdf": "inn-vertical-black.pdf",
             "png": "inn-vertical-black.png"
           },
           "aspect": 1.4,
-          "png_height": 352,
+          "png_height": 400,
           "png_transparent": true,
           "optical_scale": 1.0,
-          "source": "PNG from the logo page for the press of the University of Inland Norway, supplied by the team, December 2026, transparent margin trimmed",
+          "source": "SVG supplied by the team, December 2026, margin trimmed. Its outlines follow the pixel grid of the PNG on the press logo page of the university, so it is recorded as traced until INN sends its own vector file. PDF and PNG made from the SVG",
           "note": "Norwegian logo, as the team asked. INN names the green horizontal logo its main logo"
         }
       ]
