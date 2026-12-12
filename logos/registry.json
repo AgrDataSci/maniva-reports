@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated": "2026-12-05",
+  "updated": "2026-12-12",
   "description": "Logos of the organisations that may appear on a maniva report. Institutions hold variants, variants hold files. The marks belong to their organisations and are not covered by the licence of this repository.",
   "institutions": [
     {
@@ -902,6 +902,89 @@
           "optical_scale": 1.0,
           "source": "PNG supplied by the team, December 2026, transparent margin trimmed",
           "use": "Reports on work Norway funds, directly or through Norad or the Crop Trust"
+        }
+      ]
+    },
+    {
+      "id": "inn",
+      "name": "Universitetet i Innlandet",
+      "aliases": [
+        "INN",
+        "University of Inland Norway",
+        "Høgskolen i Innlandet"
+      ],
+      "category": "university",
+      "status": "current",
+      "replaced_by": null,
+      "note": "Name it University of Inland Norway in English text. The logos are the Norwegian ones. Høgskolen i Innlandet is the name before university status, and its logo is not kept here",
+      "variants": [
+        {
+          "id": "inn",
+          "label": "Horizontal, green. The main logo of the university",
+          "status": "current",
+          "background": "light",
+          "vector_type": "raster",
+          "canonical": "png",
+          "files": {
+            "png": "inn.png"
+          },
+          "aspect": 6.03,
+          "png_height": 147,
+          "png_transparent": true,
+          "optical_scale": 1.0,
+          "source": "PNG from the logo page for the press of the University of Inland Norway, supplied by the team, December 2026, transparent margin trimmed",
+          "note": "Norwegian logo, as the team asked. INN names the green horizontal logo its main logo"
+        },
+        {
+          "id": "inn-black",
+          "label": "Horizontal, black",
+          "status": "current",
+          "background": "light",
+          "vector_type": "raster",
+          "canonical": "png",
+          "files": {
+            "png": "inn-black.png"
+          },
+          "aspect": 6.03,
+          "png_height": 147,
+          "png_transparent": true,
+          "optical_scale": 1.0,
+          "source": "PNG from the logo page for the press of the University of Inland Norway, supplied by the team, December 2026, transparent margin trimmed",
+          "note": "Norwegian logo, as the team asked. INN names the green horizontal logo its main logo"
+        },
+        {
+          "id": "inn-vertical",
+          "label": "Stacked, green, with the name below the mark",
+          "status": "current",
+          "background": "light",
+          "vector_type": "raster",
+          "canonical": "png",
+          "files": {
+            "png": "inn-vertical.png"
+          },
+          "aspect": 1.4,
+          "png_height": 352,
+          "png_transparent": true,
+          "optical_scale": 1.0,
+          "source": "PNG from the logo page for the press of the University of Inland Norway, supplied by the team, December 2026, transparent margin trimmed",
+          "note": "Norwegian logo, as the team asked. INN names the green horizontal logo its main logo"
+        },
+        {
+          "id": "inn-vertical-black",
+          "label": "Stacked, black, with the name below the mark",
+          "status": "current",
+          "background": "light",
+          "vector_type": "raster",
+          "canonical": "png",
+          "files": {
+            "png": "inn-vertical-black.png"
+          },
+          "aspect": 1.4,
+          "png_height": 352,
+          "png_transparent": true,
+          "optical_scale": 1.0,
+          "source": "PNG from the logo page for the press of the University of Inland Norway, supplied by the team, December 2026, transparent margin trimmed",
+          "note": "Norwegian logo, as the team asked. INN names the green horizontal logo its main logo"
         }
       ]
     }
