@@ -43,10 +43,10 @@ These marks belong to their organisations. They are not covered by the licence o
 | `iniap` | Instituto Nacional de Investigaciones Agropecuarias. With the Gobierno del Ecuador mark, as supplied | .png | PNG only | Light | PNG supplied by the team, December 2026, white margin trimmed |
 | `nmbu` | Norwegian University of Life Sciences. Mark with the full name | .png | PNG only | Light | PNG supplied by the team, December 2026, white margin trimmed |
 | `norway` | Norway. Flag mark with "Norway", the funder mark of the Norwegian government | .png | PNG only | Light | PNG supplied by the team, December 2026, transparent margin trimmed |
-| `inn` | University of Inland Norway (Universitetet i Innlandet). Horizontal, green, the main logo | .svg, .pdf, .png | Traced | Light | SVG supplied by the team, December 2026, outlines on the pixel grid of the press PNG |
-| `inn-black` | University of Inland Norway. Horizontal, black | .svg, .pdf, .png | Traced | Light | SVG supplied by the team, December 2026, outlines on the pixel grid of the press PNG |
-| `inn-vertical` | University of Inland Norway. Stacked, green, name below the mark | .svg, .pdf, .png | Traced | Light | SVG supplied by the team, December 2026, outlines on the pixel grid of the press PNG |
-| `inn-vertical-black` | University of Inland Norway. Stacked, black, name below the mark | .svg, .pdf, .png | Traced | Light | SVG supplied by the team, December 2026, outlines on the pixel grid of the press PNG |
+| `inn` | University of Inland Norway (Universitetet i Innlandet). Horizontal, green, the main logo | .svg, .pdf, .png | Traced | Light | Traced with ChatGPT from the press PNG, supplied by the team, December 2026 |
+| `inn-black` | University of Inland Norway. Horizontal, black | .svg, .pdf, .png | Traced | Light | Traced with ChatGPT from the press PNG, supplied by the team, December 2026 |
+| `inn-vertical` | University of Inland Norway. Stacked, green, name below the mark | .svg, .pdf, .png | Traced | Light | Traced with ChatGPT from the press PNG, supplied by the team, December 2026 |
+| `inn-vertical-black` | University of Inland Norway. Stacked, black, name below the mark | .svg, .pdf, .png | Traced | Light | Traced with ChatGPT from the press PNG, supplied by the team, December 2026 |
 
 The type says what the file holds, whatever its format.
 
@@ -77,7 +77,7 @@ The library works without these, and each stays listed until the organisation se
 | INIAP | PNG with the Gobierno del Ecuador mark, long and low | The co-branded logo as vector, and a shorter or stacked version if INIAP approves one |
 | NMBU | PNG | Logo with the full name as vector |
 | Norway | PNG | The Norway funder mark as vector |
-| University of Inland Norway | Norwegian logos as SVG traced on the pixel grid of the press PNGs. No logo for dark backgrounds | The official vector logos, and the white logo for dark covers, from kommunikasjon@inn.no |
+| University of Inland Norway | Norwegian logos as SVG traced with ChatGPT from the press PNGs. No logo for dark backgrounds | The official vector logos, and the white logo for dark covers, from kommunikasjon@inn.no |
 
 ## Use a logo in a report
 
