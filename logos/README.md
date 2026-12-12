@@ -6,7 +6,7 @@ These marks belong to their organisations. They are not covered by the licence o
 
 ## What is here
 
-37 variants of 26 organisations, in 93 files.
+37 variants of 26 organisations, in 85 files.
 
 | Variant | Mark | Files | Type | Background | Source |
 |---|---|---|---|---|---|
@@ -43,10 +43,10 @@ These marks belong to their organisations. They are not covered by the licence o
 | `iniap` | Instituto Nacional de Investigaciones Agropecuarias. With the Gobierno del Ecuador mark, as supplied | .png | PNG only | Light | PNG supplied by the team, December 2026, white margin trimmed |
 | `nmbu` | Norwegian University of Life Sciences. Mark with the full name | .png | PNG only | Light | PNG supplied by the team, December 2026, white margin trimmed |
 | `norway` | Norway. Flag mark with "Norway", the funder mark of the Norwegian government | .png | PNG only | Light | PNG supplied by the team, December 2026, transparent margin trimmed |
-| `inn` | University of Inland Norway (Universitetet i Innlandet). Horizontal, green, the main logo | .svg, .pdf, .png | Traced | Light | SVG supplied by the team, December 2026, outlines on the pixel grid of the press PNG |
-| `inn-black` | University of Inland Norway. Horizontal, black | .svg, .pdf, .png | Traced | Light | SVG supplied by the team, December 2026, outlines on the pixel grid of the press PNG |
-| `inn-vertical` | University of Inland Norway. Stacked, green, name below the mark | .svg, .pdf, .png | Traced | Light | SVG supplied by the team, December 2026, outlines on the pixel grid of the press PNG |
-| `inn-vertical-black` | University of Inland Norway. Stacked, black, name below the mark | .svg, .pdf, .png | Traced | Light | SVG supplied by the team, December 2026, outlines on the pixel grid of the press PNG |
+| `inn` | University of Inland Norway (Universitetet i Innlandet). Horizontal, green, the main logo | .png | PNG only | Light | PNG from the press logo page of the University of Inland Norway, supplied by the team, December 2026, transparent margin trimmed |
+| `inn-black` | University of Inland Norway. Horizontal, black | .png | PNG only | Light | PNG from the press logo page of the University of Inland Norway, supplied by the team, December 2026, transparent margin trimmed |
+| `inn-vertical` | University of Inland Norway. Stacked, green, name below the mark | .png | PNG only | Light | PNG from the press logo page of the University of Inland Norway, supplied by the team, December 2026, transparent margin trimmed |
+| `inn-vertical-black` | University of Inland Norway. Stacked, black, name below the mark | .png | PNG only | Light | PNG from the press logo page of the University of Inland Norway, supplied by the team, December 2026, transparent margin trimmed |
 
 The type says what the file holds, whatever its format.
 
@@ -56,7 +56,7 @@ The type says what the file holds, whatever its format.
 - **PNG only.** No vector file yet. Keep these small on the page.
 - **Image in SVG.** An SVG and PDF that wrap a picture and hold no vector shapes. `icrisat` is the only one, a 321-pixel image.
 
-A variant with SVG and PDF also has a PNG, 400 pixels high, for the Word version of a report. The PNGs of `cgiar-white`, `alliance-bioversity-ciat-white` and `worldveg` are smaller, 203, 244 and 180 pixels high. The PNGs of the CGIAR centres, `landscape-alliance`, `iniap` and `nmbu` have a white background, and the others are transparent.
+A variant with SVG and PDF also has a PNG, 400 pixels high, for the Word version of a report. The PNGs of `cgiar-white`, `alliance-bioversity-ciat-white` and `worldveg` are smaller, 203, 244 and 180 pixels high. The University of Inland Norway (INN) logos are the Norwegian ones, as the team asked. They are 147 pixels high for the horizontal ones and 352 for the stacked ones. The PNGs of the CGIAR centres, `landscape-alliance`, `iniap` and `nmbu` have a white background, and the others are transparent.
 
 CIFOR and World Agroforestry (ICRAF) have worked as Landscape Alliance since June 2026. Their logos stay here, marked historical, for reports on earlier work. Use `landscape-alliance` for new work. Its positive mark comes from a small JPEG, 459 pixels high, so keep it small until a vector file arrives. A version with a "Beta" badge was supplied too and left out, because the badge marks the launch of the website and does not belong on a report.
 
@@ -77,7 +77,7 @@ The library works without these, and each stays listed until the organisation se
 | INIAP | PNG with the Gobierno del Ecuador mark, long and low | The co-branded logo as vector, and a shorter or stacked version if INIAP approves one |
 | NMBU | PNG | Logo with the full name as vector |
 | Norway | PNG | The Norway funder mark as vector |
-| University of Inland Norway | Norwegian logos as SVG traced on the pixel grid of the press PNGs. No logo for dark backgrounds | The official vector logos, and the white logo for dark covers, from kommunikasjon@inn.no |
+| University of Inland Norway | Norwegian logos as PNG, horizontal 147 and stacked 352 pixels high. No logo for dark backgrounds | The logos as vector, and the white logo for dark covers, from kommunikasjon@inn.no |
 
 ## Use a logo in a report
 
