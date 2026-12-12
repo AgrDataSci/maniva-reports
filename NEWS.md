@@ -1,6 +1,6 @@
 # maniva-reports (development)
 
-- University of Inland Norway (INN), Universitetet i Innlandet, joins the logo library with its Norwegian logos, the green horizontal main logo (`inn`), a black one (`inn-black`) and their stacked versions (`inn-vertical`, `inn-vertical-black`). PNG from the press logo page of the university, supplied by the team. The vector files and a white logo for dark covers are listed as files to request. English text names it University of Inland Norway.
+- Universitetet i Innlandet (University of Inland Norway, INN) joins the logo library with its Norwegian logos, the green horizontal main logo (`inn`), a black one (`inn-black`) and their stacked versions (`inn-vertical`, `inn-vertical-black`). PNG from the press logo page of the university, supplied by the team. The vector files and a white logo for dark covers are listed as files to request. Universitetet i Innlandet is the official name, and English text uses University of Inland Norway.
 
 - Python by default for agents (11 Dec 2026). Steps 5 and 7 of `SKILL.md` and `AGENTS.md` send assistants to Python for the analysis and the rendering, and to R only when R is already installed or the user asks for it. `script/render.py` is the Python mirror of `script/03-render.R`, promoted from the renderer of the environment-data working paper, the newest of the per-report copies. It renders the synthetic example, and `tests/check-report.py` passes. The per-report copies stay in their folders as the record of how those reports were made.
 

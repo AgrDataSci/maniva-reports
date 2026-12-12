@@ -909,14 +909,13 @@
       "id": "inn",
       "name": "Universitetet i Innlandet",
       "aliases": [
-        "INN",
         "University of Inland Norway",
-        "Høgskolen i Innlandet"
+        "INN"
       ],
       "category": "university",
       "status": "current",
       "replaced_by": null,
-      "note": "Name it University of Inland Norway in English text. The logos are the Norwegian ones. Høgskolen i Innlandet is the name before university status, and its logo is not kept here",
+      "note": "Universitetet i Innlandet is the official name. Use University of Inland Norway in English text. The logos are the Norwegian ones",
       "variants": [
         {
           "id": "inn",

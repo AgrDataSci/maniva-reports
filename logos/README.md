@@ -43,10 +43,10 @@ These marks belong to their organisations. They are not covered by the licence o
 | `iniap` | Instituto Nacional de Investigaciones Agropecuarias. With the Gobierno del Ecuador mark, as supplied | .png | PNG only | Light | PNG supplied by the team, December 2026, white margin trimmed |
 | `nmbu` | Norwegian University of Life Sciences. Mark with the full name | .png | PNG only | Light | PNG supplied by the team, December 2026, white margin trimmed |
 | `norway` | Norway. Flag mark with "Norway", the funder mark of the Norwegian government | .png | PNG only | Light | PNG supplied by the team, December 2026, transparent margin trimmed |
-| `inn` | University of Inland Norway (Universitetet i Innlandet). Horizontal, green, the main logo | .png | PNG only | Light | PNG from the press logo page of the University of Inland Norway, supplied by the team, December 2026, transparent margin trimmed |
-| `inn-black` | University of Inland Norway. Horizontal, black | .png | PNG only | Light | PNG from the press logo page of the University of Inland Norway, supplied by the team, December 2026, transparent margin trimmed |
-| `inn-vertical` | University of Inland Norway. Stacked, green, name below the mark | .png | PNG only | Light | PNG from the press logo page of the University of Inland Norway, supplied by the team, December 2026, transparent margin trimmed |
-| `inn-vertical-black` | University of Inland Norway. Stacked, black, name below the mark | .png | PNG only | Light | PNG from the press logo page of the University of Inland Norway, supplied by the team, December 2026, transparent margin trimmed |
+| `inn` | Universitetet i Innlandet (University of Inland Norway). Horizontal, green, the main logo | .png | PNG only | Light | PNG from the press logo page of the University of Inland Norway, supplied by the team, December 2026, transparent margin trimmed |
+| `inn-black` | Universitetet i Innlandet. Horizontal, black | .png | PNG only | Light | PNG from the press logo page of the University of Inland Norway, supplied by the team, December 2026, transparent margin trimmed |
+| `inn-vertical` | Universitetet i Innlandet. Stacked, green, name below the mark | .png | PNG only | Light | PNG from the press logo page of the University of Inland Norway, supplied by the team, December 2026, transparent margin trimmed |
+| `inn-vertical-black` | Universitetet i Innlandet. Stacked, black, name below the mark | .png | PNG only | Light | PNG from the press logo page of the University of Inland Norway, supplied by the team, December 2026, transparent margin trimmed |
 
 The type says what the file holds, whatever its format.
 
@@ -77,7 +77,7 @@ The library works without these, and each stays listed until the organisation se
 | INIAP | PNG with the Gobierno del Ecuador mark, long and low | The co-branded logo as vector, and a shorter or stacked version if INIAP approves one |
 | NMBU | PNG | Logo with the full name as vector |
 | Norway | PNG | The Norway funder mark as vector |
-| University of Inland Norway | Norwegian logos as PNG, horizontal 147 and stacked 352 pixels high. No logo for dark backgrounds | The logos as vector, and the white logo for dark covers, from kommunikasjon@inn.no |
+| Universitetet i Innlandet (University of Inland Norway) | Norwegian logos as PNG, horizontal 147 and stacked 352 pixels high. No logo for dark backgrounds | The logos as vector, and the white logo for dark covers, from kommunikasjon@inn.no |
 
 ## Use a logo in a report
 
