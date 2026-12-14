@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated": "2026-12-12",
+  "updated": "2026-12-14",
   "description": "Logos of the organisations that may appear on a maniva report. Institutions hold variants, variants hold files. The marks belong to their organisations and are not covered by the licence of this repository.",
   "institutions": [
     {
@@ -659,6 +659,25 @@
           "use": "Reports on work the Crop Trust funds or leads, such as BOLD"
         },
         {
+          "id": "crop-trust-vertical",
+          "label": "Vertical positive, in colour, name below the mark",
+          "status": "current",
+          "background": "light",
+          "vector_type": "vector",
+          "canonical": "svg",
+          "files": {
+            "svg": "crop-trust-vertical.svg",
+            "pdf": "crop-trust-vertical.pdf",
+            "png": "crop-trust-vertical.png"
+          },
+          "aspect": 0.64,
+          "png_height": 400,
+          "png_transparent": true,
+          "optical_scale": 1.0,
+          "source": "EPS file (Crop-Trust-Logo-vertical-positive.eps) shared by the Crop Trust science team with its brand guidelines for the reporting season, December 2026. Converted to PDF and SVG without changing shapes or colours",
+          "use": "Covers and bands with room for a stacked mark. Prefer the horizontal crop-trust in a row of wide logos"
+        },
+        {
           "id": "crop-trust-white",
           "label": "Horizontal negative, white",
           "status": "current",
@@ -676,7 +695,9 @@
           "optical_scale": 1.0,
           "source": "High-resolution horizontal negative logo supplied by the team, December 2026"
         }
-      ]
+      ],
+      "note": "The Crop Trust brand guidelines (July 2023) allow the logo only in its vertical or horizontal form, with or without the name, as supplied. Read brands/crop-trust.md before placing it",
+      "brand_guide": "brands/crop-trust.md"
     },
     {
       "id": "icar",

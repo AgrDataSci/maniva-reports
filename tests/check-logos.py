@@ -48,6 +48,8 @@ for i in reg['institutions']:
         fail(f'{i["id"]} is current but has replaced_by.')
     if i['status'] == 'current' and i['variants'] and not any(v['status'] == 'current' for v in i['variants']):
         fail(f'{i["id"]} is current but has no current variant.')
+    if i.get('brand_guide') and not os.path.isfile(os.path.join(L, i['brand_guide'])):
+        fail(f'{i["id"]} names the brand guide {i["brand_guide"]}, which is not in logos/.')
 
 # 3. every file is listed, and every listed file exists
 listed = {f for i in reg['institutions'] for v in i['variants'] for f in v['files'].values()}
