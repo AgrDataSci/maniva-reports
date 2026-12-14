@@ -39,9 +39,11 @@ pf = os.path.join(out, 'preflight.json')
 level = cfg.get('analysis_level') or (json.load(open(pf)).get('analysis_level') if os.path.exists(pf) else None)
 if level is None:
     fail('No analysis level. Run tests/preflight.py first, or set analysis_level in report.yml.')
-elif level not in ('r-workflow', 'python-checked') and cfg.get('approved'):
+elif level not in ('r-workflow', 'python-checked', 'none') and cfg.get('approved'):
+    # a paper with no analysis (level none) leaves draft once its authors approve it,
+    # as docs/report-standard.md says; any other level needs computed results
     fail(f'approved is true but the analysis level is {level}. Only a report computed with the R workflow, '
-         'or python-checked, leaves draft.')
+         'or python-checked, or a paper with no analysis that its authors approved, leaves draft.')
 if level == 'python-checked':
     # python-checked needs its proof. report.yml names a CSV of reference values computed in R, with an
     # ok column, and every row must pass.
