@@ -26,6 +26,7 @@
         "status": {"enum": ["current", "historical"], "description": "historical when the organisation now works under another name"},
         "replaced_by": {"oneOf": [{"$ref": "#/$defs/id"}, {"type": "null"}], "description": "Institution id that took over, for a historical institution"},
         "note": {"type": "string"},
+        "brand_guide": {"type": "string", "pattern": "^brands/[a-z0-9-]+\\.md$", "description": "Path, relative to logos/, of the rules the organisation set for its name and logo. Read it before placing a logo of this institution"},
         "variants": {"type": "array", "items": {"$ref": "#/$defs/variant"}, "description": "Empty when no logo file is held yet"}
       }
     },

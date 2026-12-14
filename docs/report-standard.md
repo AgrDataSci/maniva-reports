@@ -32,6 +32,8 @@ A working paper argues one thing from evidence, for colleagues and partners, and
 
 The inside cover carries the authors with their roles, the acknowledgements with the CGIAR Trust Fund line, the text about the publishing unit from the theme, the citation, the AI statement with the maniva citation, and the credits of the photographs. The back cover carries the CGIAR statement and the contacts. The Python renderer builds the type. The R renderer does not yet.
 
+A working paper with no analysis, such as the description of a set of open materials, sets `analysis_level: none`. Its cover reads draft for review until `approved: true`, and it makes no claim about figure data when it has no figures. A report kept in another repository renders with `MANIVA_REPORTS=<path to a clone of maniva-reports> python3 <clone>/script/render.py <folder>`, as the working paper of tricot-workshop does.
+
 ## Who the report is for
 
 A report serves the people who ran the trials and the people who fund or use them. Programme leaders, national partners, breeders, seed system actors and donors read it to decide what to test again, multiply or release. Write so that a reader outside statistics follows every section, and a statistician finds the n and the uncertainty behind every claim.

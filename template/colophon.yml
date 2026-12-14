@@ -49,6 +49,8 @@ trust_fund: >-
 
 # how the numbers were computed, from output/preflight.json (tests/preflight.py) or analysis_level in report.yml
 analysis_levels:
+  none: >-
+    No analysis ran for this document. It describes materials and takes its counts from their files.
   r-workflow: >-
     The analysis ran with the R workflow of maniva-reports and the methods of tricot-analysis-workflows.
   draft: >-
@@ -65,3 +67,4 @@ analysis_levels:
     The data hold no rankings or trial records, so the analysis counts what the sources report and
     applies no statistical model.
 draft_status: "Draft. The maniva R workflow has not run on these data"
+review_status: "Draft for review by the authors"   # a paper with no analysis (analysis_level: none) until approved

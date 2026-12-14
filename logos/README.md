@@ -6,7 +6,7 @@ These marks belong to their organisations. They are not covered by the licence o
 
 ## What is here
 
-37 variants of 26 organisations, in 85 files.
+38 variants of 26 organisations, in 88 files. Organisations with their own rules for their name and logo have a file in [`brands/`](brands/), named in the registry under `brand_guide`.
 
 | Variant | Mark | Files | Type | Background | Source |
 |---|---|---|---|---|---|
@@ -34,6 +34,7 @@ These marks belong to their organisations. They are not covered by the licence o
 | `iwmi` | International Water Management Institute | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, back cover |
 | `worldfish` | WorldFish | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, back cover |
 | `crop-trust` | Crop Trust. Horizontal positive, in colour | .svg, .pdf, .png | Vector | Light | High-resolution horizontal positive logo supplied by the team, December 2026 |
+| `crop-trust-vertical` | Crop Trust. Vertical positive, in colour, name below the mark | .svg, .pdf, .png | Vector | Light | EPS shared by the Crop Trust science team with its brand guidelines, December 2026 |
 | `crop-trust-white` | Crop Trust. Horizontal negative, white | .svg, .pdf, .png | Vector | Dark | High-resolution horizontal negative logo supplied by the team, December 2026 |
 | `icar` | Indian Council of Agricultural Research | .svg, .pdf, .png | Vector | Light | Vector file supplied by the team, 2026 |
 | `pabra` | Pan-Africa Bean Research Alliance | .svg, .pdf, .png | Traced | Light | Traced from a PNG supplied by the team, 2026 |
@@ -77,6 +78,7 @@ The library works without these, and each stays listed until the organisation se
 | INIAP | PNG with the Gobierno del Ecuador mark, long and low | The co-branded logo as vector, and a shorter or stacked version if INIAP approves one |
 | NMBU | PNG | Logo with the full name as vector |
 | Norway | PNG | The Norway funder mark as vector |
+| Crop Trust | Horizontal in colour and white, vertical in colour | The vertical negative (white) logo, and the mark without the name, which the guidelines allow |
 | Universitetet i Innlandet (University of Inland Norway) | Norwegian logos as PNG, horizontal 147 and stacked 352 pixels high. No logo for dark backgrounds | The logos as vector, and the white logo for dark covers, from kommunikasjon@inn.no |
 
 ## Use a logo in a report
@@ -101,9 +103,10 @@ Use a logo only for an organisation that took part in the work, and only with th
 1. Find the organisation in `registry.json` by its name or an alias, such as CIP, CIFOR or Norad.
 2. Check that the organisation took part in the work the report covers. If not, leave it out.
 3. If the organisation is historical, say so and ask whether the report covers work before the change. Use `replaced_by` for new work.
-4. Take the current variant for the background of the cover, or the variant the user asks for.
-5. Write its id in `report.yml`. Never write a path to a file that is not in the registry or in the report folder.
-6. Tell the user when a logo is traced, PNG only or missing, and point to the requests above.
+4. If the institution has a `brand_guide`, read that file and follow its rules on when the logo may appear, which variant goes on which background, and the acknowledgement.
+5. Take the current variant for the background of the cover, or the variant the user asks for.
+6. Write its id in `report.yml`. Never write a path to a file that is not in the registry or in the report folder.
+7. Tell the user when a logo is traced, PNG only or missing, and point to the requests above.
 
 Never download a logo, rebuild one with AI, trace one yourself or recolour a positive logo into a negative.
 
@@ -114,4 +117,11 @@ Never download a logo, rebuild one with AI, trace one yourself or recolour a pos
 3. Make the PNG 400 pixels high from the vector file, or keep the PNG as supplied when there is no vector file. Never enlarge a small PNG.
 4. Add or update the variant in `registry.json`, with its type, source and the measured `aspect`, `png_height` and `png_transparent`. Mark an earlier mark `historical` rather than deleting it, so earlier reports still render.
 5. Add the variant to the table above, and remove the organisation from the requests when its file arrives.
-6. Run `python3 tests/check-logos.py --sheet sheet.png` and look at the sheet.
+6. When the organisation sends brand guidelines, summarise their rules in `brands/<institution-id>.md` in your own words, as [`brands/crop-trust.md`](brands/crop-trust.md) does, set `brand_guide` in the registry, and leave the guideline file itself out of the repository.
+7. Run `python3 tests/check-logos.py --sheet sheet.png` and look at the sheet.
+
+## Brand rules
+
+| Organisation | File | Covers |
+|---|---|---|
+| Crop Trust | [`brands/crop-trust.md`](brands/crop-trust.md) | When the name and logo may appear, allowed forms, what not to do, logos on photos and colours, palette, acknowledgement of Norway funding through the Crop Trust |
