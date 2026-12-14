@@ -7,6 +7,8 @@ A change to the layout starts in the R renderer and then comes here.
 
 Usage, from the repository root
     python3 script/render.py reports/<folder> [settings.yml]
+A report folder in another repository
+    MANIVA_REPORTS=<path to maniva-reports> python3 <path to maniva-reports>/script/render.py <folder>
 Needs the Python packages markdown and pyyaml, and Google Chrome or Chromium.
 """
 import csv
@@ -22,8 +24,13 @@ import markdown
 import yaml
 
 report = os.path.abspath(sys.argv[1])
-root = report
+# the maniva-reports repository, which holds the themes, template and logos. A report folder inside it
+# finds it by walking up. A report kept in another repository, such as the working paper of
+# tricot-workshop, names the clone with the environment variable MANIVA_REPORTS.
+root = os.path.abspath(os.environ['MANIVA_REPORTS']) if os.environ.get('MANIVA_REPORTS') else report
 while not os.path.isdir(os.path.join(root, 'themes')):  # repository root, however deep the report folder is
+    if os.path.dirname(root) == root:
+        sys.exit('No maniva-reports repository above the report folder. Set MANIVA_REPORTS to the path of a clone.')
     root = os.path.dirname(root)
 # an optional second argument names another settings file in the report folder, such as a
 # working-paper version of the same content
@@ -43,7 +50,10 @@ level = cfg.get('analysis_level') or (json.load(open(_pf)).get('analysis_level')
 _co = yaml.safe_load(open(os.path.join(root, 'template', 'colophon.yml'), encoding='utf-8'))
 level_text = (_co.get('analysis_levels') or {}).get(level, '')
 final_levels = ('r-workflow', 'python-checked')  # computed in R, or in Python ports checked against R values
-if level not in final_levels and not cfg.get('status') and not cfg.get('synthetic'):
+if level == 'none':  # a paper with no analysis, such as the description of materials, a draft until the authors approve it
+    if not cfg.get('approved') and not cfg.get('status'):
+        cfg['status'] = _co['review_status']
+elif level not in final_levels and not cfg.get('status') and not cfg.get('synthetic'):
     cfg['status'] = _co['draft_status']  # any other report is never presented as final
 # authors are names, or entries with name, role and institution
 people = [a if isinstance(a, dict) else {'name': a} for a in (cfg.get('authors') or [])]
@@ -293,6 +303,8 @@ else:
 front = ''
 back = ''
 shared = yaml.safe_load(open(os.path.join(root, 'template', 'colophon.yml'), encoding='utf-8'))
+_figd = os.path.join(report, 'output', 'figure-data')
+has_figure_data = os.path.isdir(_figd) and any(f.endswith('.csv') for f in os.listdir(_figd))  # a paper with no figures makes no claim about figure data
 # the statement in the language of the report, written by the agent from the model in colophon.yml
 if (cfg.get('colophon') or {}).get('generated_by'):
     shared['generated_by'] = cfg['colophon']['generated_by']
@@ -312,7 +324,7 @@ if wp:
 <h4>Use of artificial intelligence</h4><p>{esc(shared["generated_by"])} {esc(shared["reviewed"] if cfg.get("approved") else shared["not_reviewed"])} {esc(co.get("ai_statement") or "")} {esc(level_text)}</p>
 <p>Cite maniva as {esc(shared["maniva_citation"])}</p>
 {f'<h4>About this document</h4><p>{esc(shared["synthetic"] if cfg.get("synthetic") else shared["example"])}</p>' if (cfg.get("example") or cfg.get("synthetic")) else ""}
-<h4>Machine-readable content</h4><p>{esc(shared["machine_readable"])}</p>
+{f'<h4>Machine-readable content</h4><p>{esc(shared["machine_readable"])}</p>' if has_figure_data else ""}
 <p>This publication is licensed under a Creative Commons Attribution 4.0 International License ({esc(co.get("licence", "CC BY 4.0"))}).</p>
 <div class="photo-credits">{credits}</div></section>'''
     items = ''.join(f'<li class="{l}"><a href="#sec-{i}"><span class="nm">{nm}</span><span class="pg">{{{{PG:sec-{i}}}}}</span></a></li>' for i, (l, nm) in enumerate(heads, 1))
@@ -348,7 +360,7 @@ if annual:
 {f'<h4>About this document</h4><p>{esc(shared["synthetic"] if cfg.get("synthetic") else shared["example"])}</p>' if (cfg.get("example") or cfg.get("synthetic")) else ""}
 <h4>Use of artificial intelligence</h4><p>{esc(shared["generated_by"])} {esc(shared["reviewed"] if cfg.get("approved") else shared["not_reviewed"])} {esc(co.get("ai_statement") or "")} {esc(level_text)}</p>
 <p><strong>Cite maniva as</strong> {esc(shared["maniva_citation"])}</p>
-<h4>Machine-readable content</h4><p>{esc(shared["machine_readable"])}</p>
+{f'<h4>Machine-readable content</h4><p>{esc(shared["machine_readable"])}</p>' if has_figure_data else ""}
 <div class="ack"><h4>Acknowledgements</h4><p>{esc(ack)}</p></div></section>'''
     items = ''.join(f'<li><a href="#sec-{i}"><span class="lab">{esc(l) if l else ""}</span><span class="nm">{nm}</span><span class="pg">{{{{PG:sec-{i}}}}}</span></a></li>' for i, (l, nm) in enumerate(heads, 1))
     front += f'<section class="contents"><h2>Table of contents</h2><ol>{items}</ol></section>'
@@ -580,7 +592,7 @@ if wp:
 
 **Cite maniva as** {shared["maniva_citation"]}
 
-**Machine-readable content.** {shared["machine_readable"]} In this Word file the figure data are in the annex.
+{"**Machine-readable content.** " + shared["machine_readable"] + " In this Word file the figure data are in the annex." if has_figure_data else ""}
 '''
     md = re.sub(r'(?m)^## Section \d+: ', '## ', md)
 if annual:
@@ -598,7 +610,7 @@ This publication is licensed under a Creative Commons Attribution 4.0 Internatio
 
 **Cite maniva as** {shared["maniva_citation"]}
 
-**Machine-readable content.** {shared["machine_readable"]} In this Word file the figure data are in the annex.
+{"**Machine-readable content.** " + shared["machine_readable"] + " In this Word file the figure data are in the annex." if has_figure_data else ""}
 '''
 src_md = os.path.join(report, 'report-docx.md')
 # numbered sections of the annual type open a new page themselves
