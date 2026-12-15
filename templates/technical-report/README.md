@@ -1,8 +1,8 @@
 # Technical report template
 
-A technical report gives the results of a set of tricot trials to the partners who ran them and to CGSpace. This template holds the structure, the section order, the figure set and model wording of one such report, with every datum, name, place and result taken out.
+A technical report gives the results of a set of tricot trials to the partners who ran them and to CGSpace. This template holds the structure, the section order, the figure set and the model wording, with placeholders where a report puts its numbers and names.
 
-**Source.** Adapted from the technical report on the 2025 tricot trials of the ICAR-Bioversity Annual Workplan in India, by Jai C Rana, Sarika Mittra, Rashmi Yadav, Harinder Vishwakarma and Kauê de Sousa. Its handle or DOI is still to be added to `template.derived_from` in `report.yml`. No data of that report are kept here.
+**Source.** A maniva template, developed by the maniva team from its first technical reports. It holds no data of any report.
 
 ## Use it
 

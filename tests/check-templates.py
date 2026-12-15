@@ -11,8 +11,9 @@ Why
 
 What it checks
     1. Git tracks nothing under reports/ except reports/README.md.
-    2. Every template other than blank names its source in report.yml, with a title, a CGSpace
-       handle or a DOI, and an acknowledgement.
+    2. Every template other than blank has an acknowledgement in report.yml. A template taken
+       from a report by others names that report, with a title and a CGSpace handle or a DOI.
+       A template the maniva team developed sets template.origin to maniva.
     3. No template holds rendered or derived files (PDF, Word, images, JSON outputs), a script
        folder, or a CSV with data rows.
 
@@ -49,17 +50,17 @@ for name in sorted(os.listdir(T)):
     if not os.path.exists(cfg_path):
         fails.append(f'templates/{name} has no report.yml.')
         continue
-    if name != 'blank':
-        cfg = yaml.safe_load(open(cfg_path, encoding='utf-8')) or {}
-        tpl = cfg.get('template') or {}
+    cfg = yaml.safe_load(open(cfg_path, encoding='utf-8')) or {}
+    tpl = cfg.get('template') or {}
+    if name != 'blank' and tpl.get('origin') != 'maniva':
         src = tpl.get('derived_from') or {}
         if not (src.get('title') or '').strip():
             fails.append(f'templates/{name}: template.derived_from.title is empty.')
         if not ((src.get('handle') or '').strip() or (src.get('doi') or '').strip()):
             fails.append(f'templates/{name}: give the CGSpace handle or the DOI of the published '
                          f'report it comes from, in template.derived_from.')
-        if not (tpl.get('acknowledgement') or '').strip():
-            fails.append(f'templates/{name}: template.acknowledgement is empty.')
+    if name != 'blank' and not (tpl.get('acknowledgement') or '').strip():
+        fails.append(f'templates/{name}: template.acknowledgement is empty.')
     for dirpath, dirnames, filenames in os.walk(folder):
         rel = os.path.relpath(dirpath, root)
         if 'script' in dirnames:

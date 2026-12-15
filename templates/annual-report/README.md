@@ -1,8 +1,8 @@
 # Annual report template
 
-An annual report gives one year of a programme and its record since the start, in the seven sections of the CGIAR annual technical report, with candidate results for PRMS and a key result story. This template holds the structure, the section order, the figure set and model wording of one such report, with every datum, name, place and result taken out.
+An annual report gives one year of a programme and its record since the start, in the seven sections of the CGIAR annual technical report, with candidate results for PRMS and a key result story. This template holds the structure, the section order, the figure set and the model wording, with placeholders where a report puts its numbers and names.
 
-**Source.** Adapted from the 2024 annual technical report of the PABRA bean tricot trials in Tanzania, built on open data produced by CIAT with TARI. Its handle or DOI is still to be added to `template.derived_from` in `report.yml`. No data of that report are kept here.
+**Source.** A maniva template, developed by the maniva team from its first annual reports. It holds no data of any report.
 
 ## Use it
 

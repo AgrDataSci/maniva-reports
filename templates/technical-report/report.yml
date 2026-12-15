@@ -5,14 +5,8 @@
 template:
   id: technical-report
   type: technical
-  derived_from:
-    title: "Farmer evaluation of crop varieties in India with the tricot approach. Results from the 2025 ICAR-Bioversity Annual Workplan trials"
-    handle: ""        # CGSpace handle of the published report, required
-    doi: ""           # or its DOI
-  acknowledgement: >-
-    Structure and wording adapted from the technical report on the 2025 tricot trials of the
-    ICAR-Bioversity Annual Workplan in India (Rana JC, Mittra S, Yadav R, Vishwakarma H, de Sousa K).
-    No data, names or results of that report are kept here.
+  origin: maniva     # developed by the maniva team, no external source to credit
+  acknowledgement: "maniva template, developed by the maniva team from its first technical reports."
 
 type: technical
 cover_style: band

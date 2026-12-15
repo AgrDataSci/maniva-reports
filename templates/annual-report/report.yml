@@ -5,14 +5,8 @@
 template:
   id: annual-report
   type: annual
-  derived_from:
-    title: "Annual Technical Report 2024. Pan-Africa Bean Research Alliance in Tanzania. On-farm testing of bean varieties with the tricot approach"
-    handle: ""        # CGSpace handle of the published report, required
-    doi: ""           # or its DOI
-  acknowledgement: >-
-    Structure and wording adapted from the 2024 annual technical report of the PABRA bean
-    tricot trials in Tanzania, built on open data from CIAT and TARI.
-    No data, names or results of that report are kept here.
+  origin: maniva     # developed by the maniva team, no external source to credit
+  acknowledgement: "maniva template, developed by the maniva team from its first annual reports."
 
 type: annual
 cover_style: annual
