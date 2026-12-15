@@ -307,6 +307,7 @@ if wp:
 {f'<p>{esc(co["handle"])}</p>' if co.get("handle") else ""}
 <h4>Use of artificial intelligence</h4><p>{esc(shared["generated_by"])} {esc(shared["reviewed"] if cfg.get("approved") else shared["not_reviewed"])} {esc(co.get("ai_statement") or "")} {esc(level_text)}</p>
 <p>Cite maniva as {esc(shared["maniva_citation"])}</p>
+<p>Cite maniva-reports as {esc(shared["maniva_reports_citation"])}</p>
 {f'<h4>About this document</h4><p>{esc(shared["synthetic"] if cfg.get("synthetic") else shared["example"])}</p>' if (cfg.get("example") or cfg.get("synthetic")) else ""}
 <h4>Machine-readable content</h4><p>{esc(shared["machine_readable"])}</p>
 <p>This publication is licensed under a Creative Commons Attribution 4.0 International License ({esc(co.get("licence", "CC BY 4.0"))}).</p>
@@ -344,6 +345,7 @@ if annual:
 {f'<h4>About this document</h4><p>{esc(shared["synthetic"] if cfg.get("synthetic") else shared["example"])}</p>' if (cfg.get("example") or cfg.get("synthetic")) else ""}
 <h4>Use of artificial intelligence</h4><p>{esc(shared["generated_by"])} {esc(shared["reviewed"] if cfg.get("approved") else shared["not_reviewed"])} {esc(co.get("ai_statement") or "")} {esc(level_text)}</p>
 <p><strong>Cite maniva as</strong> {esc(shared["maniva_citation"])}</p>
+<p><strong>Cite maniva-reports as</strong> {esc(shared["maniva_reports_citation"])}</p>
 <h4>Machine-readable content</h4><p>{esc(shared["machine_readable"])}</p>
 <div class="ack"><h4>Acknowledgements</h4><p>{esc(ack)}</p></div></section>'''
     items = ''.join(f'<li><a href="#sec-{i}"><span class="lab">{esc(l) if l else ""}</span><span class="nm">{nm}</span><span class="pg">{{{{PG:sec-{i}}}}}</span></a></li>' for i, (l, nm) in enumerate(heads, 1))
@@ -453,7 +455,7 @@ summary = dict(
     reporting_year=cfg.get('reporting_year'), period=cfg.get('period_label'), corporate_author=cfg.get('corporate_author'),
     authors=cfg.get('authors') or [], institutions=cfg.get('institutions') or [], status=cfg.get('status'),
     licence=(cfg.get('colophon') or {}).get('licence', 'CC BY 4.0'), handle=(cfg.get('colophon') or {}).get('handle') or None,
-    data_source=cfg['data']['source'], generated_with='maniva-reports', maniva_citation=shared['maniva_citation'],
+    data_source=cfg['data']['source'], generated_with='maniva-reports', maniva_citation=shared['maniva_citation'], maniva_reports_citation=shared['maniva_reports_citation'],
     overview=read_csv(os.path.join(tab, 'overview.csv')), reporting_fields=read_csv(os.path.join(tab, 'reporting-fields.csv')),
     prms_candidates=read_csv(os.path.join(tab, 'prms-results.csv')),
     figures=[dict(file='figures/' + f.replace('.csv', '.png'), data='figure-data/' + f) for f in sorted(os.listdir(figd))] if os.path.isdir(figd) else [])
@@ -576,6 +578,8 @@ if wp:
 
 **Cite maniva as** {shared["maniva_citation"]}
 
+**Cite maniva-reports as** {shared["maniva_reports_citation"]}
+
 **Machine-readable content.** {shared["machine_readable"]} In this Word file the figure data are in the annex.
 '''
     md = re.sub(r'(?m)^## Section \d+: ', '## ', md)
@@ -593,6 +597,8 @@ This publication is licensed under a Creative Commons Attribution 4.0 Internatio
 {"**About this document.** " + (shared["synthetic"] if cfg.get("synthetic") else shared["example"]) + chr(10) + chr(10) if (cfg.get("example") or cfg.get("synthetic")) else ""}**Use of artificial intelligence.** {shared["generated_by"]} {shared["reviewed"] if cfg.get("approved") else shared["not_reviewed"]} {co.get("ai_statement") or ""} {level_text}
 
 **Cite maniva as** {shared["maniva_citation"]}
+
+**Cite maniva-reports as** {shared["maniva_reports_citation"]}
 
 **Machine-readable content.** {shared["machine_readable"]} In this Word file the figure data are in the annex.
 '''

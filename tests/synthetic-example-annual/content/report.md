@@ -59,7 +59,7 @@ Two trials started in 2024. SYN24A reached a final ranking of overall preference
 
 ![Participants by year and gender](output/figures/fig02-participants.png)
 
-*Figure 2. Participants registered by the year the trial started, women, men and not stated. Synthetic data.*
+*Figure 2. Participants registered by the year the trial started, women, men and gender unknown. Synthetic data.*
 
 <!-- split -->
 ![Map of trial sites](output/figures/fig01-map.png)

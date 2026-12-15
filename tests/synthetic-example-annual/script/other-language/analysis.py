@@ -268,18 +268,41 @@ pd.DataFrame([dict(funder=a, award=b, number=c, trials=n) for (a, b, c), n in fu
     .to_csv(os.path.join(OUT, 'funders.csv'), index=False)
 
 # ---------------------------------------------------------------- PRMS result candidates
+# Rules of docs/annual-report-standard.md. Plain titles with no acronyms, at most 30 words, and
+# descriptions of at most 300 words. Evidence is public links only (DOI, CGSpace handle), local
+# files go to source_files for the focal point. A knowledge product needs a finished item with a
+# CGSpace record dated in the reporting year, and the report itself is a candidate only once the
+# authors approve it and CGSpace has issued its handle.
 doi = next(iter(meta.values()))['identifier']
 countries = '; '.join(sorted({m['study']['country_name'].replace('United Republic of Tanzania', 'Tanzania') for m in meta.values()}))
-prms = [dict(type='Knowledge product', title='Open trial data, %s, %s' % (cfg['title'], cfg.get('period_label', '')),
-             description='%d tricot trials with %d registered participants, published under CC0 1.0 in tricot-data' % (cum['trials'], cum['participants']),
-             evidence='datasets.csv of tricot-data, programme %s' % flt['program'], countries=countries, doi=doi,
-             readiness_level='', impact_areas='')]
+where = ' and '.join(sorted({m['study']['country_name'].replace('United Republic of Tanzania', 'Tanzania') for m in meta.values()}))
+crop = flt['crop_name']
+cg = (cfg.get('reporting') or {}).get('cgspace') or {}
+doi_url = 'https://doi.org/%s' % doi if doi else ''
+hdl = lambda h: ('https://hdl.handle.net/%s' % h.split('hdl.handle.net/')[-1]) if h else ''
+need_cg = 'Needs a CGSpace record dated %d before it can be reported' % YEAR
+prms = [dict(type='Knowledge product',
+             title='Open data from %d on-farm trials in which farmers in %s compared %s varieties, %s'
+                   % (cum['trials'], where, crop, cfg.get('period_label', '')),
+             description='Data from %d trials in which %d farmers (%d women, %d men, %d with gender unknown) tested and ranked %s varieties on their own farms. '
+                         'The data are open under a CC0 1.0 licence, with the protocol and the metadata of each trial.'
+                         % (cum['trials'], cum['participants'], cum['women'], cum['men'], cum['not_stated'], crop),
+             evidence='; '.join(x for x in [doi_url, hdl(cg.get('dataset'))] if x),
+             source_files='datasets.csv of tricot-data, programme %s' % flt['program'], countries=countries, doi=doi,
+             cgspace_handle=cg.get('dataset') or '', readiness_level='', impact_areas='',
+             note='' if cg.get('dataset') else need_cg)]
+if cfg.get('approved') and cg.get('report'):
+    prms.append(dict(type='Knowledge product', title='%s, %s' % (cfg['title'], cfg.get('kicker', '')).strip(', '),
+                     description=cfg.get('subtitle', ''), evidence=hdl(cg['report']), source_files='content/report.md',
+                     countries=countries, doi='', cgspace_handle=cg['report'], readiness_level='', impact_areas='', note=''))
 for _, e in REC[(REC.trials_ranked >= 3) & (REC.share_top3 >= 0.5)].iterrows():
-    prms.append(dict(type='Innovation development', title='Bean entry %s, evaluated on-farm' % e.genotype,
-                     description='Ranked in the top three for overall preference in %d of %d trials (seasons %s)'
-                                 % (e.top3, e.trials_ranked, e.years_tested.replace(';', ', ')),
-                     evidence='output/tables/entries-record.csv, output/tables/pl-estimates.csv', countries=countries, doi=doi,
-                     readiness_level='', impact_areas=''))
+    prms.append(dict(type='Innovation development',
+                     title='%s variety %s preferred by farmers in on-farm trials in %s' % (crop.capitalize(), e.genotype, where),
+                     description='Farmers ranked %s among the three best entries for overall preference in %d of the %d trials that tested it, in the seasons %s.'
+                                 % (e.genotype, e.top3, e.trials_ranked, e.years_tested.replace(';', ', ')),
+                     evidence='; '.join(x for x in [doi_url, hdl(cg.get('report')) if cfg.get('approved') else ''] if x),
+                     source_files='output/tables/entries-record.csv; output/tables/pl-estimates.csv', countries=countries, doi=doi,
+                     cgspace_handle='', readiness_level='', impact_areas='', note=''))
 PRMS = pd.DataFrame(prms)
 PRMS.to_csv(os.path.join(OUT, 'prms-results.csv'), index=False)
 
@@ -331,11 +354,15 @@ rows.append(dict(group='Innovation', field='Innovation use', given=rep.get('inno
                  rule='Set by the programme, for example a release or seed multiplication that used the trial evidence', evidence=None))
 rows.append(dict(group='Policy', field='Policy change', given=rep.get('policy_change'), suggested=None, rule='Set by the programme', evidence=None))
 cs = rep.get('capacity_sharing') or {}
-for k, lab in [('short_term_women', 'Short-term trainees, women'), ('short_term_men', 'Short-term trainees, men'),
-               ('long_term_women', 'Long-term trainees, women'), ('long_term_men', 'Long-term trainees, men'),
-               ('degree_students', 'Students supervised for a degree')]:
-    rows.append(dict(group='Capacity sharing for development', field=lab, given=cs.get(k), suggested=None,
-                     rule='Recorded by the programme. Trial participants are not trainees', evidence=None))
+# PRMS counts trainees as women, men, non-binary and unknown, for completed trainings only
+for term, tl in [('short_term', 'Short-term'), ('long_term', 'Long-term')]:
+    for g, gl in [('women', 'women'), ('men', 'men'), ('non_binary', 'non-binary'), ('unknown', 'gender unknown')]:
+        rows.append(dict(group='Capacity sharing for development', field='%s trainees, %s' % (tl, gl), given=cs.get('%s_%s' % (term, g)),
+                         suggested=None, rule='Completed trainings recorded by the programme. Trial participants are not trainees', evidence=None))
+rows.append(dict(group='Capacity sharing for development', field='Students supervised for a degree', given=cs.get('degree_students'),
+                 suggested=None, rule='Recorded by the programme. Trial participants are not trainees', evidence=None))
+rows.append(dict(group='Capacity sharing for development', field='What the trainees learned', given=cs.get('learned'),
+                 suggested=None, rule='The knowledge or skills participants gained, written by the programme, not only that an event took place', evidence=None))
 bud = rep.get('budget') or {}
 for k, lab in [('previous_year', 'Approved budget, previous year'), ('reporting_year', 'Approved budget, reporting year')]:
     rows.append(dict(group='Budget', field=lab, given=bud.get(k), suggested=None, rule='Set by the programme', evidence=None))

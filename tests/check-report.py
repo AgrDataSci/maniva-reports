@@ -110,6 +110,36 @@ if cfg.get('style') == 'stories' or re.search(r'\]\(photo:', content):
             if re.sub(r'\s+', '', credit) not in re.sub(r'\s+', '', pdf_txt):
                 fail(f'The credit "{credit}" is not printed in the PDF. Every photo carries its credit.')
 
+# 3c. PRMS result candidates, after the DTA reporting guidance of December 2026 (docs/annual-report-standard.md).
+# Plain titles of at most 30 words with no acronyms, descriptions of at most 300 words, public
+# evidence only, and no draft among the knowledge products.
+prms_csv = os.path.join(out, 'tables', 'prms-results.csv')
+if os.path.exists(prms_csv):
+    # an acronym is a run of two or more capitals that is not part of a code such as SYN-01 or CC0
+    acronym = re.compile(r'(?<![\w-])[A-Z]{2,}s?(?![\w-])')
+    private = re.compile(r'sharepoint\.com|onedrive|1drv\.ms|teams\.microsoft|^file:|^[./~]|^[A-Za-z]:\\', re.I)
+    cg = ((cfg.get('reporting') or {}).get('cgspace') or {})
+    for i, r in enumerate(csv.DictReader(open(prms_csv, encoding='utf-8')), 1):
+        t, d = r.get('title') or '', r.get('description') or ''
+        if len(t.split()) > 30:
+            fail(f'PRMS candidate {i} has a title of {len(t.split())} words. PRMS takes 30 at most.')
+        if acronym.findall(t):
+            fail(f'PRMS candidate {i} has acronyms in its title ({", ".join(sorted(set(acronym.findall(t))))}). Spell them out.')
+        if len(d.split()) > 300:
+            fail(f'PRMS candidate {i} has a description of {len(d.split())} words. PRMS takes 300 at most.')
+        ev = [e.strip() for e in (r.get('evidence') or '').split(';') if e.strip()]
+        if not ev:
+            fail(f'PRMS candidate {i} has no public evidence. Give a DOI or a CGSpace handle.')
+        for e in ev:
+            if private.search(e) or not re.match(r'https?://', e):
+                fail(f'PRMS candidate {i} gives "{e}" as evidence. PRMS takes public links only. Local files go to source_files.')
+        if r.get('type') == 'Knowledge product':
+            h = (r.get('cgspace_handle') or '').strip()
+            if cg.get('report') and h == cg['report'] and not cfg.get('approved'):
+                fail(f'PRMS candidate {i} is this report, which is not approved. A draft is never reported.')
+            if not h and not (r.get('note') or '').strip():
+                fail(f'PRMS candidate {i} is a knowledge product with no CGSpace handle and no note saying it needs one.')
+
 # 4. prose rules on the text
 if '—' in content:
     fail(f'{content.count(chr(0x2014))} em-dashes in the text.')

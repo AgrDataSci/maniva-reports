@@ -1,3 +1,7 @@
+# maniva-reports, development version
+
+- PRMS rules from the DTA reporting guidance (15 Dec 2026). PRMS result candidates are written for a reader who does not know the work, with plain titles of at most 30 words and no acronyms, descriptions of at most 300 words, and public links only as evidence (DOI, CGSpace handle). Local files move to a new `source_files` column. A knowledge product needs a CGSpace record dated in the reporting year, so a draft report is never a candidate, and a dataset without a record carries a note. New columns `cgspace_handle` and `note`, and `reporting.cgspace` in `report.yml` for the handles. Trainees are counted in the four PRMS gender categories, women, men, non-binary and unknown, for completed trainings, with `learned` for what they learned. Participants recorded as not stated print as gender unknown. `tests/check-report.py` fails a candidate that breaks these rules. The synthetic renderer now cites maniva-reports too. The R side (`script/helper/annual.R`) follows the Python one and has not been run in this session.
+
 # maniva-reports 0.1.0 (2026-12-15)
 
 First release archived on Zenodo. The repository holds the rules, templates, code and logos to produce reports, and no report. Brayden Youngberg joins the authors, for the environment-data working paper that the working paper template and layout come from.

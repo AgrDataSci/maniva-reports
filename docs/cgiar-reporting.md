@@ -66,9 +66,9 @@ The `cgiar` theme follows the CGIAR Brand Guidelines and the CGIAR report templa
 
 ## What maniva-reports does not do
 
-- It does not claim CGIAR branding. The `cgiar` theme takes its colours from the two CGIAR reports above, read from their vector fills, and it remains the team's choice. The CGIAR and centre logos in `logos/` were cut from the same reports and appear only on reports by programmes that use them.
+- It does not claim CGIAR branding. The `cgiar` theme follows the CGIAR Brand Guidelines and report templates, and it remains the team's choice. The CGIAR and programme logos in `logos/` are the official files from CGIAR communications, and appear only on reports by programmes that took part in the work.
 - It suggests Impact Areas, SDG contributions and innovation readiness levels from the data, with fixed rules and labelled as suggestions, and prints every other field of the results framework empty until the programme fills it. Outcome status and work package ratings are judgements the programme makes and signs. The report shows every field, filled or empty, as `docs/annual-report-standard.md` sets out.
-- It does not count farmers who ranked varieties as people trained. Participation in a trial is not capacity sharing in the PRMS sense unless the programme ran a training and recorded it. The report counts participants and leaves the trainee count to the authors.
+- It does not count farmers who ranked varieties as people trained. Participation in a trial is not capacity sharing in the PRMS sense unless the programme ran a training, completed it and recorded what participants learned. The report counts participants and leaves the trainee count, in the four PRMS gender categories, to the authors.
 - It does not submit results to PRMS. It writes `output/prms-results.csv`, a list of candidate results with their evidence, for the programme's PRMS focal point to review.
 
 ## PRMS result candidates
@@ -82,6 +82,8 @@ PRMS records each result under one type. The candidates maniva can document from
 | Capacity sharing for development | Training given to farmers, extension staff or students, only when the programme recorded it | Left to the authors |
 | Innovation use, policy change, other outcome | A variety release or a seed system decision that used the trial evidence | The trials and figures the decision drew on. The decision itself comes from the authors |
 
+Each candidate has a plain title of at most 30 words with no acronyms, a description of at most 300 words, and public evidence only, never a SharePoint or local link. A knowledge product is a finished item with a CGSpace record dated in the reporting year, so a draft report is never a candidate. `docs/annual-report-standard.md` has the rules and `tests/check-report.py` enforces them.
+
 The innovation readiness scale runs from 0 (idea) to 9 (proven innovation). A variety evaluated by farmers on their own farms is tested under uncontrolled conditions, but the level of an innovation is set by the programme for the whole innovation, not by one trial. maniva suggests level 8, uncontrolled testing, for entries under on-farm evaluation, and leaves level 9 to the programme.
 
 ## Sources read
@@ -89,6 +91,7 @@ The innovation readiness scale runs from 0 (idea) to 9 (proven innovation). A va
 - CGIAR. 2025. Brand Guidelines. Version 1.0, July 2025. CGIAR communications.
 - CGIAR. CGIAR report template, and its Digital Transformation version. CGIAR communications.
 - CGIAR Accelerator on Digital Transformation. Draft template for technical reports. Version 1.
+- CGIAR Accelerator on Digital Transformation, Alliance team. 2026. 2026 outputs reporting. Slides of the Q4 team meeting, 15 December 2026. Internal. Read for the PRMS rules on output types, titles, descriptions, evidence and trainees.
 - CGIAR Research Project on Roots, Tubers and Banana Breeding. 2025. Annual Technical Report 2024. CGIAR System Organization. https://hdl.handle.net/10568/175137
 - CGIAR System Organization. 2026. Portfolio Narrative 2025. CGIAR Technical Reporting 2025.
 - Power of Diversity Funding Facility. 2026. Name tag of the Opportunity Crops India Workshop, Pusa Campus, New Delhi, 16 to 19 November 2026.

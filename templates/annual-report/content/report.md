@@ -74,7 +74,7 @@ Give participation by year since the start, and the share of women in each year.
 
 ![Participants by year and gender](output/figures/fig02-participants.png)
 
-*Figure 2. Participants registered in tricot trials by the year the trial started, women, men and not stated. Source tricot-data, read on {date}.*
+*Figure 2. Participants registered in tricot trials by the year the trial started, women, men and gender unknown. Source tricot-data, read on {date}.*
 
 <!-- split -->
 ![Map of trial sites](output/figures/fig01-map.png)
