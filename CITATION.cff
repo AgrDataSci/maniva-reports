@@ -16,6 +16,10 @@ authors:
     given-names: "Kauê"
     affiliation: "Bioversity International"
     orcid: "https://orcid.org/0000-0002-7571-7845"
+  - family-names: "Youngberg"
+    given-names: "Brayden"
+    affiliation: "Bioversity International"
+    orcid: "https://orcid.org/0009-0008-0103-0208"
 license: MIT
 repository-code: "https://github.com/AgrDataSci/maniva-reports"
 version: "0.1.0"

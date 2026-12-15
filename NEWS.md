@@ -1,6 +1,6 @@
 # maniva-reports 0.1.0 (2026-12-15)
 
-First release archived on Zenodo. The repository holds the rules, templates, code and logos to produce reports, and no report.
+First release archived on Zenodo. The repository holds the rules, templates, code and logos to produce reports, and no report. Brayden Youngberg joins the authors, for the environment-data working paper that the working paper template and layout come from.
 
 - Policy brief (15 Dec 2026). `type: policy_brief`, two pages, a maniva layout after the CGIAR Brand Guidelines and report template, since CGIAR has none for briefs. Key messages beside one headline number, the challenge, the evidence with one figure, limitations, numbered recommendations that the authors write, and a closing band with the citation and the maniva statement. Template in `templates/policy-brief/`, standard in `docs/report-standard.md`. `tests/check-report.py` fails a brief over two pages. `script/render.py` builds it, the R renderer not yet.
 
