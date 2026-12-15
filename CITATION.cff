@@ -1,15 +1,17 @@
 cff-version: 1.2.0
 message: "If you use this report standard, layout or workflow, please cite it as below."
-title: "maniva-reports. Technical reports from on-farm trial data in the maniva commons"
+title: "maniva-reports. AI-assisted reproducible reports from research data"
 abstract: >-
-  A report standard, page layouts and an R workflow with a Python mirror that turn on-farm trial
-  data in the tricot-data format, and a programme's own results, into technical reports, annual
-  reports in the structure of CGIAR annual technical reports, key result stories, working papers
-  and two-page policy briefs. Each report comes as a PDF and an editable Word file, machine-
-  readable for CGIAR reporting tools, and cites maniva. The methods come from tricot-analysis-
-  workflows. The layouts follow the CGIAR Brand Guidelines and report templates. The repository
-  holds the rules, templates, code and logos to produce reports, and no report. It works as a
-  skill for AI assistants and is readable by people.
+  Standards, templates, page layouts and code that let an AI assistant, or a person, turn research
+  data into reproducible reports. Any data with results go in, such as on-farm trials in the
+  tricot-data format, climate and environmental data, or a programme's own result lists and
+  indicators. Technical reports, annual reports in the structure of CGIAR annual technical
+  reports, key result stories, working papers, technical reports of the CGIAR Accelerator on
+  Digital Transformation and two-page policy briefs come out, each as a PDF and an editable Word
+  file, machine-readable for CGIAR reporting tools. Every number traces to a file written by code,
+  and every report cites maniva. The layouts follow the CGIAR Brand Guidelines and report
+  templates. The repository holds the rules, templates, code and logos to produce reports, and no
+  report.
 type: software
 authors:
   - family-names: "de Sousa"
@@ -33,6 +35,8 @@ keywords:
   - maniva
   - tricot
   - on-farm testing
+  - research reporting
+  - AI agents
   - citizen science
   - technical report
   - annual report

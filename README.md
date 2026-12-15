@@ -9,11 +9,11 @@
 
 # maniva-reports
 
-*Technical and annual reports from on-farm trial data in the maniva commons*
+*AI-assisted reproducible reports from research data*
 
 > Kauê de Sousa, Brayden Youngberg
 
-A report standard, a page layout and an R workflow that turn trial data into a technical report people want to read. Trial files in the [tricot-data](https://github.com/AgrDataSci/tricot-data) format go in. A PDF with a cover, key findings, variety rankings, figures and a data statement comes out, ready for CGSpace, PRMS or a donor report, with a Word version of the same report for comments and edits.
+Standards, templates, layouts and code that let an AI assistant, or you, turn research data into a report people want to read. Any data with results go in, such as on-farm trials in the [tricot-data](https://github.com/AgrDataSci/tricot-data) format, climate data or a programme's own result lists. A PDF with a cover, key findings, figures and a data statement comes out, in CGIAR formats and ready for CGSpace, PRMS or a donor, with a Word version of the same report for comments and edits. It serves CGIAR Centers, Science Programs and Accelerators and their partners, and every number traces to a file written by code.
 
 This repository belongs to the analysis layer of [maniva](https://github.com/AgrDataSci/maniva). The methods come from [tricot-analysis-workflows](https://github.com/AgrDataSci/tricot-analysis-workflows) and the data from [tricot-data](https://github.com/AgrDataSci/tricot-data). This repository adds how to tell the story and how to lay it out. [ClimMob-analysis](https://github.com/AgrDataSci/ClimMob-analysis) keeps producing the standard report of a ClimMob project. maniva-reports serves data that are already in the commons, across trials, seasons and programmes.
 
