@@ -1,0 +1,79 @@
+# Template for a technical report. Not a report.
+# Copy this folder to reports/<country>-<programme>-<year>/, all lowercase, delete the template block,
+# and replace every {placeholder} and every generic name. Leave a field empty when you do not know it.
+# Never invent an author, funder or DOI.
+template:
+  id: technical-report
+  type: technical
+  origin: maniva     # developed by the maniva team, no external source to credit
+  acknowledgement: "maniva template, developed by the maniva team from its first technical reports."
+
+type: technical
+cover_style: band
+theme: cgiar
+title: "Farmer evaluation of crop varieties in {country} with the tricot approach"
+subtitle: "Results from the {year} {programme} trials"
+kicker: "Technical report"
+date: ""
+status: "Draft for review"   # remove when the authors approve and the R scripts have run
+language: en
+
+authors: []        # in the order the programme confirms
+institutions: []
+
+logos: []          # ids of logos/registry.json, only for organisations that took part
+boundaries: null   # path to an official boundary file for the map, when one is required
+
+# Three to five headline numbers for the cover, from output/overview.csv
+highlights:
+  - {value: "", label: "farmers"}
+  - {value: "", label: "trials"}
+  - {value: "", label: "crops"}
+  - {value: "", label: "varieties and landraces"}
+  - {value: "", label: "states"}
+
+colophon:
+  title: ""
+  citation: ""
+  handle: ""         # CGSpace handle, empty until issued
+  licence: "CC BY 4.0"
+  ai_statement: ""
+  generated_by: ""
+approved: false
+
+# Which trials the report covers. Use trial_ids, or a filter on datasets.csv of tricot-data
+data:
+  source: "https://raw.githubusercontent.com/AgrDataSci/tricot-data/main/"
+  trial_ids: []
+  filter:
+    country_iso3: null
+    start_year: null
+    program: null
+
+analysis:
+  overall_trait: overall_performance   # the most recent overall-type question, see decisions/ranking.md
+  vs_local_trait: overall_performance_vs_local
+  yield_trait: null                    # for example yield_sampled_plants, read the units first
+  group: farmer_gender
+  min_group_n: 20
+  alpha: 0.05
+  reasons:
+    most: reason_most_preferred
+    least: reason_least_preferred
+    themes: content/reason-themes.yml
+
+# Trials drawn side by side in the log-worth figures, one figure per crop group.
+# Names are "Crop, Site" as the analysis writes them.
+figure_groups:
+  crop-a: ["Crop A, Site 1", "Crop A, Site 2", "Crop A, Site 3"]
+  crop-b: ["Crop B, Site 1", "Crop B, Site 2"]
+
+figure_widths:
+  fig01-map.png: 62
+  fig02-participation.png: 92
+  fig08-local.png: 82
+  fig09-trait-agreement.png: 80
+  fig10-reasons.png: 84
+page_break_before: ["Variety performance", "Data availability"]
+exclude_sections: []   # sections kept in content/report.md and left out of this rendered version
+output_name: null

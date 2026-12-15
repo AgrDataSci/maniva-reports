@@ -18,9 +18,9 @@ jobs:
         run: git clone --depth 1 https://github.com/datasets/geo-countries ../geo-countries
       - name: Analysis and figures, Python draft
         run: |
-          TRICOT_DATA=tests/fixtures/tricot-data python reports/synthetic-example-annual/script/other-language/analysis.py reports/synthetic-example-annual
-          GEO_COUNTRIES=../geo-countries/data/countries.geojson python reports/synthetic-example-annual/script/other-language/figs.py reports/synthetic-example-annual
-      - run: python tests/check-synthetic.py reports/synthetic-example-annual
+          TRICOT_DATA=tests/fixtures/tricot-data python tests/synthetic-example-annual/script/other-language/analysis.py tests/synthetic-example-annual
+          GEO_COUNTRIES=../geo-countries/data/countries.geojson python tests/synthetic-example-annual/script/other-language/figs.py tests/synthetic-example-annual
+      - run: python tests/check-synthetic.py tests/synthetic-example-annual
 
   r-workflow:
     runs-on: ubuntu-latest
@@ -44,7 +44,7 @@ jobs:
             any::testthat
       - name: Analysis, figures and report, R
         run: |
-          Rscript script/01-analysis.R reports/synthetic-example-annual
-          Rscript script/02-figures.R reports/synthetic-example-annual
-          Rscript script/03-render.R reports/synthetic-example-annual
+          Rscript script/01-analysis.R tests/synthetic-example-annual
+          Rscript script/02-figures.R tests/synthetic-example-annual
+          Rscript script/03-render.R tests/synthetic-example-annual
       - run: Rscript tests/test-synthetic.R

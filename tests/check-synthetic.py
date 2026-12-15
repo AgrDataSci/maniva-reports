@@ -1,17 +1,17 @@
 """Check the result tables of the synthetic example against the true values of the fixture.
 
-Run after the analysis of reports/synthetic-example-annual, in Python or R. It reads only the
+Run after the analysis of tests/synthetic-example-annual, in Python or R. It reads only the
 result tables and tests/fixtures/expected.json, so it checks either implementation.
 
 Usage, from the repository root
-    python3 tests/check-synthetic.py reports/synthetic-example-annual
+    python3 tests/check-synthetic.py tests/synthetic-example-annual
 Exits with status 1 when a check fails.
 """
 import json, os, sys
 import pandas as pd
 from scipy.stats import spearmanr
 
-report = sys.argv[1] if len(sys.argv) > 1 else 'reports/synthetic-example-annual'
+report = sys.argv[1] if len(sys.argv) > 1 else 'tests/synthetic-example-annual'
 tab = os.path.join(report, 'output', 'tables')
 exp = json.load(open(os.path.join('tests', 'fixtures', 'expected.json')))
 T = exp['trials']

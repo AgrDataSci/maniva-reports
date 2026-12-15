@@ -7,7 +7,7 @@ This repository holds the report standard, the page layout and the R workflow th
 1. Read `SKILL.md`, then `docs/report-standard.md`. For an annual report, a key result story or anything meant for CGIAR, PRMS or CGSpace, also read `docs/annual-report-standard.md` and `docs/cgiar-reporting.md`. Read `docs/style-guide.md` before you lay out a page or draw a figure.
 2. Take methods from [tricot-analysis-workflows](https://github.com/AgrDataSci/tricot-analysis-workflows). Read the decision record a section names before you analyse anything for it. This repository never defines a method of its own.
 3. Take data from [tricot-data](https://github.com/AgrDataSci/tricot-data), or from files the user supplies in the same format. For any other data, such as result lists, forms or indicators, use a module of `docs/inputs.md`. The data are read-only.
-4. Work in one folder per report under `reports/`, copied from `reports/_template/`. The India and Tanzania folders are worked examples on real open data, not reports of those programmes. `reports/synthetic-example-annual/` runs on synthetic data from `tests/fixtures/` with known answers. After any change to the analysis code, run it and `tests/check-synthetic.py` or `tests/test-synthetic.R`.
+4. Work in one folder per report under `reports/`, copied from the template of its type in `templates/`. Git ignores `reports/`. This repository holds the rules and the inputs to produce reports, and no report. `tests/synthetic-example-annual/` runs on synthetic data from `tests/fixtures/` with known answers. After any change to the analysis code, run it and `tests/check-synthetic.py` or `tests/test-synthetic.R`.
 5. Write maniva and tricot in lowercase, always, including headings, table cells and the start of a sentence. Never write "Maniva" or "Tricot". tricot stands for triadic comparison of technology options. Quote published titles exactly as printed.
 
 ## Rules
@@ -22,7 +22,8 @@ This repository holds the report standard, the page layout and the R workflow th
 - State the n behind each estimate and its uncertainty, in the text or in the table beside it.
 - Separate what the data show from what the authors conclude and from what you infer.
 - Keep the section on limitations in `content/report.md`. An author can leave it out of one rendered version through `exclude_sections` in `report.yml`.
-- Put a report on internal or unpublished data in `reports/private/`, which git ignores, and never push it to a public repository. Do not copy participant-level data into a report folder. Read the trial files from their source.
+- Never commit or push a report to this repository, on public data or not. Reports live in `reports/`, which git ignores, or in the repository of the work they describe. Do not copy participant-level data into a report folder. Read the trial files from their source.
+- A published report joins this repository only as a template in `templates/`, with all its data, results, names, figures, tables, outputs and analysis scripts taken out, and with its CGSpace handle or DOI and an acknowledgement of its authors in `template` of `report.yml`. `tests/check-templates.py` fails otherwise. Follow "Add a template" in `templates/README.md`.
 - Files derived per participant or per farm are participant-level data too. Per-farm weather series, pseudonymous submitter codes and per-farm statistics stay outside the report folder. A script takes their path as an argument and writes only summaries to `output/`.
 - A zero plot weight is never a yield, and the harvest rank of a lost plot comes from the form. Follow `decisions/data-quality.md` in tricot-analysis-workflows before reporting measured yield or its agreement with rankings.
 - In a data quality review, state each issue with its reach and its explanation, and write no verdict table. `docs/report-standard.md` has the rules.
@@ -41,7 +42,7 @@ This repository holds the report standard, the page layout and the R workflow th
 - R is the source of truth for the methods of the suite, and Python is what agents run. Use `=` for assignment in R.
 - Use sf and ggplot2 for maps and figures.
 - Draw every map in the Equal Earth projection (EPSG:8857, `+proj=eqearth`). Keep coordinates in WGS84 (EPSG:4326) for storage and calculations, and project only to draw, with `coord_sf(crs = sf::st_crs("EPSG:8857"), default_crs = sf::st_crs(4326))`.
-- Charts take their colours from the theme, which follows the CGIAR reports the team supplied. Never a green and red pair for two opposed series.
+- Pages take their colours and type from the theme, which follows the CGIAR Brand Guidelines and report templates (`logos/brands/cgiar.md`). Data figures follow the colour-blind safe rule of the suite. Never a green and red pair for two opposed series.
 - Paths are relative to the repository root. A script takes the report folder as its first argument.
 - Comments explain intent, choices and limits, not only the mechanics.
 - Mark each script with a status label from tricot-analysis-workflows (historical, reviewed-not-executed, tested-on-synthetic-data, validated-against-original-results).

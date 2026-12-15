@@ -1,44 +1,54 @@
 # cgiar theme, the default of maniva-reports.
-# Every colour is taken from two CGIAR reports the team supplied, read from their vector fills.
-#   PN  CGIAR Portfolio Narrative 2025 (greens, mint and greys)
-#   RTB Roots, Tubers and Banana Breeding, Annual Technical Report 2024 (yellow, status chips,
-#       the muted qualitative palette of its charts)
-# This is the team's choice of colours, not an official brand template.
+# Colours and type follow the CGIAR Brand Guidelines (version 1.0, July 2025) and the CGIAR report
+# template, both from CGIAR communications. The status chips and the chart colours below are
+# the team's choices, kept until CGIAR publishes chart colours.
 name: cgiar
 
+source:
+  documents:
+    - {title: "CGIAR Brand Guidelines", version: "1.0", date: "July 2025", publisher: "CGIAR communications", handle: "", doi: "", url: ""}
+    - {title: "CGIAR report template", publisher: "CGIAR communications", handle: "", doi: "", url: ""}
+    
+  received: "From CGIAR communications, through the team, December 2026"
+  rules: logos/brands/cgiar.md
+  note: "Colours and type follow these documents. The theme is the team's application of them, not an official CGIAR template."
+
 colours:
-  primary: "#065F4A"         # PN, headings, table headers, bars
-  primary_dark: "#033529"    # PN, tiles, bold text
-  deep: "#02211A"            # PN, cover band and back cover
-  highlight: "#17F1BD"       # PN, title on the dark cover band
-  accent: "#FCC72E"          # RTB, bars above headings, numbers on tiles, caption rules
-  accent_dark: "#494D5A"     # RTB, subheadings, standfirst, status tag
-  tint: "#F0F0F0"            # RTB, even table rows, panels
-  year_tint: "#FEF1CB"       # RTB, the reporting year in the year box
-  ink: "#010D09"             # PN, body text
-  muted: "#545454"           # RTB, captions and footer
-  rule: "#E2E0DF"            # PN, table lines and dividers
+  primary: "#033529"         # Primary Green, headings, table headers, bars
+  primary_dark: "#02211A"    # Dark Green, tiles, bold text
+  deep: "#033529"            # Primary Green, cover band and back cover, as in the report template
+  highlight: "#17F1BD"       # Primary Accent Green, title on the cover band, as in the report template
+  accent: "#17F1BD"          # Primary Accent Green, bars above headings, numbers on tiles, caption rules
+  accent_dark: "#393939"     # Gray 7, subheadings, standfirst, status tag
+  tint: "#E2E0DF"            # Primary Light, even table rows, panels, the grey highlight row of the template
+  year_tint: "#57FAD3"       # Highlight Green, the reporting year in the year box
+  ink: "#010D09"             # Primary Dark, body text
+  muted: "#555554"           # Gray 6, captions and footer
+  rule: "#C6C4C3"            # Gray 2, table lines and dividers
   cover_text: "#FFFFFF"
-  cover_subtext: "#A9FAE7"   # PN, light mint
-  link_underline: "#67C4AA"  # PN, mint
+  cover_subtext: "#E2E0DF"   # Primary Light, date and description on the cover band
+  link_underline: "#17F1BD"  # Primary Accent Green
 
 fonts:
-  body: "Inter"
-  display: "Inter Display"
+  body: "Noto Sans"          # guidelines, body text and headings of publications
+  display: "Noto Serif"      # guidelines, large headers and statements, the serif title of the template cover
   mono: "DejaVu Sans Mono"
-  docx: "Arial"              # Word version, a font every reader has
+  docx: "Arial"              # guidelines and templates, Word and PowerPoint
+
 
 # Stories layout, one colour per story, in this order. All are colours of this theme, from the
 # colours above and the charts below.
 story_colours: ["#065F4A", "#332288", "#44AA99", "#882255", "#FCC72E", "#494D5A"]
 
-# Status chips, RTB. Always printed with the word.
+# Status chips, the team's choice from the RTB Annual Technical Report 2024 (https://hdl.handle.net/10568/175137),
+# since the guidelines set none. Always printed with the word.
 status:
   on_track: "#88C445"
   delayed: "#F1D71B"
   off_track: "#EA4636"
 
-# Chart colours, from the charts and maps of both reports
+# Chart colours, the team's choice from the Portfolio Narrative 2025 and the RTB report, until CGIAR publishes
+# chart colours. Data figures follow the colour-blind safe rule of the suite (docs/style-guide.md)
 charts:
   single: "#065F4A"          # PN, one series and the reporting year
   single_light: "#67C4AA"    # PN, intervals, secondary bars, earlier years, "significant" in PN

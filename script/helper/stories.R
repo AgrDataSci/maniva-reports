@@ -1,6 +1,6 @@
 # The stories layout of maniva-reports, for the R renderer
 # Status: reviewed-not-executed (written 2026-12-05). It mirrors script/helper/stories.py, which is
-#   tested-on-synthetic-data with reports/synthetic-example-annual/stories.yml.
+#   tested-on-synthetic-data with tests/synthetic-example-annual/stories.yml.
 #
 # Intent
 #   A magazine-style layout for annual reports and key result stories, led by photographs. It adds a

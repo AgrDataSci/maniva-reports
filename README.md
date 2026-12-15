@@ -40,22 +40,22 @@ The assistant runs the analysis and writes the report as a PDF to read and a Wor
 
 ## Report types
 
-| Type | For | Example |
+| Type | For | Template |
 |---|---|---|
-| Technical report | Results of a set of trials, for partners and CGSpace | India 2025 |
-| Annual report | One year of a programme and its record since the start, in the seven sections of the CGIAR annual technical report, with candidate results for PRMS and a key result story | PABRA bean Tanzania 2024, a test |
+| Technical report | Results of a set of trials, for partners and CGSpace | [templates/technical-report/](templates/technical-report/) |
+| Annual report | One year of a programme and its record since the start, in the seven sections of the CGIAR annual technical report, with candidate results for PRMS and a key result story | [templates/annual-report/](templates/annual-report/) |
+| Working paper | One point argued from evidence, for colleagues and partners | [templates/working-paper/](templates/working-paper/) |
+| Technical report of the CGIAR Accelerator on Digital Transformation | One piece of work of the Accelerator, in the layout of its technical report template | [templates/dta-technical-report/](templates/dta-technical-report/) |
+| Policy brief | One message from the evidence for decision makers, in two pages | [templates/policy-brief/](templates/policy-brief/) |
 | Key result story | One result on one or two pages | Section 7 of the annual report |
 
 How CGIAR reports are built, and which parts maniva fills from the data, is in [docs/cgiar-reporting.md](docs/cgiar-reporting.md).
 
-## See it
+## Templates
 
-Two worked examples show the standard on real, open data from tricot-data. They are examples of the standard, not reports of the programmes, and the teams that produced the data agreed that they stay public.
+This repository holds the rules and the inputs to produce reports, and no report. Each template keeps the structure, section order, figure set and model wording of a published report, with all its data taken out, and credits the report it comes from by its handle or DOI. Your own report is built in your copy and stays with you and your team until you publish it. See [templates/README.md](templates/README.md).
 
-- **Technical report.** The 2025 tricot trials of the ICAR-Bioversity Annual Workplan in India, 646 farmers, 13 trials and eight crops. [PDF](reports/india-icar-bioversity-annual-workplan-2025/output/india-tricot-2025-technical-report.pdf), [folder](reports/india-icar-bioversity-annual-workplan-2025/).
-- **Annual report.** The PABRA bean trials in Tanzania, 2024 with the record since 2021, 25 trials and 2,866 farmers. [PDF](reports/tanzania-pabra-bean-2024/output/tanzania-pabra-bean-annual-report-2024.pdf), [Word](reports/tanzania-pabra-bean-2024/output/tanzania-pabra-bean-annual-report-2024.docx), [folder](reports/tanzania-pabra-bean-2024/).
-
-One synthetic example tests the code. It runs on an invented programme in `tests/fixtures/`, drawn from a model with known answers, and `tests/check-synthetic.py` and `tests/test-synthetic.R` compare its result tables with those answers. [PDF](reports/synthetic-example-annual/output/synthetic-example-annual-report-2024.pdf), [folder](reports/synthetic-example-annual/).
+One synthetic test case checks the code. It runs on an invented programme in `tests/fixtures/`, drawn from a model with known answers, and `tests/check-synthetic.py` and `tests/test-synthetic.R` compare its result tables with those answers. Run it to see every output of an annual report, see [tests/synthetic-example-annual/](tests/synthetic-example-annual/).
 
 ---
 
@@ -93,10 +93,11 @@ With an AI assistant, start from [maniva](https://github.com/AgrDataSci/maniva) 
 | [template/report.css](template/report.css) | The page layout of the PDF |
 | [template/reference.docx](template/reference.docx) | The styles of the Word version |
 | [script/](script/) | R workflow, three numbered scripts and their helpers, and `render.py`, the Python mirror of the renderer |
-| [reports/_template/](reports/_template/) | Start a new report from here |
-| [reports/](reports/) | One folder per report, the worked examples and the synthetic example |
-| [tests/](tests/) | Synthetic trials with known answers, and the checks that use them |
+| [templates/](templates/) | Start a new report from here. A blank skeleton and one template per report type, with no data |
+| [reports/](reports/) | Your working folder. Git ignores everything in it, so no report enters this repository |
+| [tests/](tests/) | The synthetic test case with known answers, and the checks, including `check-templates.py`, which keeps reports out of this repository |
 | [.github/workflows/check-synthetic.yml](.github/workflows/check-synthetic.yml) | Runs the checks on GitHub, on demand for now |
+| [.github/workflows/check-templates.yml](.github/workflows/check-templates.yml) | Checks on every pull request that the repository holds templates and no report |
 
 Each report folder follows the layout of [template-repo-data-analysis](https://github.com/AgrDataSci/template-repo-data-analysis), with `content/`, `output/`, `decisions/` and `metadata/`.
 
@@ -104,8 +105,9 @@ Each report folder follows the layout of [template-repo-data-analysis](https://g
 
 Under construction.
 
-- The report standard, the style guide, the theme and the layout are in use.
-- The R scripts are written and **not executed yet**. They mirror the Python drafts that produced the example reports where R was not available, kept in each report folder under `script/other-language/`.
+- The report standard, the style guide, the themes and the layouts are in use. The themes follow the CGIAR Brand Guidelines and report templates, summarised in `logos/brands/cgiar.md`.
+- The working paper, the technical report of the Accelerator on Digital Transformation and the policy brief are built by `script/render.py` only, not by the R renderer yet.
+- The R scripts are written and **not executed yet**. They mirror the Python drafts that produced the first reports where R was not available. The annual draft is kept in the synthetic test case under `tests/synthetic-example-annual/script/other-language/`.
 - The Python draft passes every check on the synthetic example. It was written before the Python ports of maniva existed. New drafts use pyPlackettLuce, pygosset and pyclimatrends.
 - `script/render.py` renders any report folder without R. It is the newest of the per-report renderers, from the environment-data working paper, and renders the synthetic example so that `tests/check-report.py` passes.
 
@@ -123,7 +125,7 @@ Planned next.
 - R is the source of truth for methods, with `=` for assignment. AI assistants run Python by default.
 - Every map uses the Equal Earth projection (EPSG:8857).
 - Colours come from CGIAR reports, in `themes/cgiar.yml`. Logos of CGIAR and its centres are in `logos/`.
-- Trial data are read from their source and never copied into a report folder. Reports on unpublished data stay out of this public repository.
+- Trial data are read from their source and never copied into a report folder. No report enters this repository. A published report comes back only as a template, without its data and with its handle or DOI.
 
 ## Guidance, not prescription
 
@@ -135,4 +137,4 @@ The report standard records how the team writes reports. Authors adapt it to the
 
 ## Citation and license
 
-Cite this repository using [CITATION.cff](CITATION.cff). Code and documentation are released under the [MIT License](LICENSE), copyright International Plant Genetic Resources Institute (Bioversity International). Each report belongs to its authors and states its own citation. The trial data keep their licence, CC0 1.0 for tricot-data.
+Cite this repository using [CITATION.cff](CITATION.cff). Code and documentation are released under the [MIT License](LICENSE), copyright International Plant Genetic Resources Institute (Bioversity International). Each report belongs to its authors and states its own citation. The trial data keep their licence, CC0 1.0 for tricot-data. The logos in [logos/](logos/) belong to their organisations and are not covered by this licence. The Barlow fonts in `template/fonts/` are under the SIL Open Font License.

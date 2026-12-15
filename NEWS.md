@@ -1,4 +1,14 @@
-# maniva-reports (development)
+# maniva-reports 0.1.0 (2026-12-15)
+
+First release archived on Zenodo. The repository holds the rules, templates, code and logos to produce reports, and no report.
+
+- Policy brief (15 Dec 2026). `type: policy_brief`, two pages, a maniva layout after the CGIAR Brand Guidelines and report template, since CGIAR has none for briefs. Key messages beside one headline number, the challenge, the evidence with one figure, limitations, numbered recommendations that the authors write, and a closing band with the citation and the maniva statement. Template in `templates/policy-brief/`, standard in `docs/report-standard.md`. `tests/check-report.py` fails a brief over two pages. `script/render.py` builds it, the R renderer not yet.
+
+- Technical report of the CGIAR Accelerator on Digital Transformation (15 Dec 2026). `cover_style: dta_technical` follows the Accelerator's draft template for technical reports (version 1), with the running header and footer, the first page with the short logo, lettered affiliations, the info column and the executive summary, numbered sections in two columns and the closing statement of the Accelerator, which now sits in `themes/cgiar-dta.yml` with its web address. Template in `templates/dta-technical-report/`. `script/render.py` builds it, the R renderer not yet.
+
+- CGIAR brand sources (15 Dec 2026). The `cgiar` and `cgiar-dta` themes now follow the CGIAR Brand Guidelines (version 1.0, July 2025) and the CGIAR report templates that CGIAR communications shared with the team, in place of colours read from the Portfolio Narrative 2025 and the RTB annual report. Primary Green `#033529`, Primary Accent Green `#17F1BD`, the greys of the guidelines, Noto Sans and Noto Serif in the PDF and Arial in Word. The status chips keep the RTB colours, since the guidelines set none. The rules are summarised in `logos/brands/cgiar.md`, and the guideline and template files themselves are not stored here. The logo library takes the official CGIAR logo (vector) and the official short logos of 13 Science Programs and Accelerators (PNG, 972 pixels high), which replace the traced Digital Transformation lockup. Every theme names its source documents, which `tests/check-templates.py` checks.
+
+- No report in the repository (15 Dec 2026). maniva-reports holds the rules and the inputs to produce reports. The India 2025 technical report, the Tanzania PABRA bean 2024 annual report and the environment-data working paper are removed and turned into data-free templates, `templates/technical-report/`, `templates/annual-report/` and `templates/working-paper/`. The first two are maniva templates (`template.origin: maniva`), and the working paper template credits the published paper it comes from by its DOI. The report template moves to `templates/blank/`. Git now ignores everything in `reports/` except its README, so reports are built locally or in the repository of their work. A published report comes back only as a template, without its data and with its handle or DOI, as `templates/README.md` says. The synthetic example moves to `tests/synthetic-example-annual/`, and its outputs are rebuilt rather than committed. `tests/check-templates.py` and the workflow `check-templates` fail when a report is tracked, a template lacks its source or a template holds outputs. `.zenodo.json` added, and the citation affiliation is Bioversity International, as in maniva. The Python draft of the technical report, written before the maniva ports, is not kept.
 
 - Crop Trust brand rules in `logos/brands/crop-trust.md`, from the guidelines for the use of its name and logo (July 2023) and its design guidelines, which the Crop Trust science team shared with partners for the reporting season in December 2026. They say when the logo may appear (work under a contract such as BOLD, or a written authorisation), which form goes on which background, what not to do, the palette, and the wording that acknowledges Norway funding through the Crop Trust. The guideline file is not stored here. A new vertical logo in colour, `crop-trust-vertical`, as SVG, PDF and PNG from the EPS that came with them. The registry gains an optional `brand_guide` field per institution, which `tests/check-logos.py` checks, and `AGENTS.md`, `SKILL.md` and `logos/README.md` send agents to it.
 
@@ -35,7 +45,7 @@
 - A request for an analysis, not a report, goes to tricot-analysis-workflows, which delivers a zipped project in the template-repo-data-analysis layout. `SKILL.md` and `AGENTS.md` say so in one line each, so an agent that loads this skill directly still hands over.
 - `tests/check-report.py` packs the report folder into `output/<folder>.zip` and lists it with the PDF and the Word file, so the folder reaches the user as one file. Step 9 of `SKILL.md` delivered the folder before, but the check did not list it. Point to the folder instead when the user works in a clone of this repository. Zips are ignored by git.
 
-# maniva-reports 0.2.0 (2026-11-23)
+# Development milestone, 23 November 2026
 
 - Page numbers in the contents of every report type. Chrome has no `target-counter()`, so the renderers print twice. The Python renderer reads the named destinations of the first print, the R renderer finds each heading in the page text with pdftools. Contents entries link to their sections. Headings with a page break before them are now listed too.
 - Annual report type after the CGIAR annual technical report, in `docs/annual-report-standard.md`, with the CGIAR formats described in `docs/cgiar-reporting.md`. Seven numbered sections, colophon with a statement on the use of AI, fact sheet, year against cumulative, status chips, PRMS result candidates and a key result story page.
@@ -60,7 +70,7 @@
 - The maniva router sends every report request to this repository (maniva PR #45). The colophon cites maniva with its current authors, including Mathieu Rouard and Valentin Guignon.
 - Test annual report on the PABRA bean trials in Tanzania, 2024 with the record since 2021, from a Python run.
 
-# maniva-reports 0.1.0 (2026-11-19)
+# Development milestone, 19 November 2026
 
 First content, on branch `claude-kauedesousa`.
 

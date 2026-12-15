@@ -3,13 +3,13 @@
 #   tests/check-synthetic.py, which passed on the Python draft of the analysis.
 #
 # Run from the repository root, after the R analysis of the synthetic example, with
-#   Rscript script/01-analysis.R reports/synthetic-example-annual
+#   Rscript script/01-analysis.R tests/synthetic-example-annual
 #   Rscript tests/test-synthetic.R
 
 library("testthat")
 library("jsonlite")
 
-report = "reports/synthetic-example-annual"
+report = "tests/synthetic-example-annual"
 out = file.path(report, "output")
 exp = fromJSON("tests/fixtures/expected.json", simplifyVector = FALSE)
 trials = exp$trials

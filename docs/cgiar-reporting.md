@@ -51,7 +51,7 @@ Event material of Bioversity International, CIAT and their partners, such as the
 
 ## Colours
 
-The `cgiar` theme takes every colour from these reports. The Portfolio Narrative gives the deep green cover band (`#02211A`), the main green (`#065F4A`), the dark green of bars (`#033529`), the mint of its title and maps (`#17F1BD`, `#A9FAE7`, `#67C4AA`) and its greys. The RTB report gives the yellow (`#FCC72E`) and its pale tint (`#FEF1CB`), the status colours (on track `#88C445`, delayed `#F1D71B`, off track `#EA4636`), and the muted categorical palette of its charts, which holds for colour-blind readers.
+The `cgiar` theme follows the CGIAR Brand Guidelines and the CGIAR report template, not these reports (see `docs/style-guide.md` and `logos/brands/cgiar.md`). Only the status colours (on track `#88C445`, delayed `#F1D71B`, off track `#EA4636`) still come from the RTB report, since the guidelines set none.
 
 ## Layout features to keep
 
@@ -86,6 +86,9 @@ The innovation readiness scale runs from 0 (idea) to 9 (proven innovation). A va
 
 ## Sources read
 
+- CGIAR. 2025. Brand Guidelines. Version 1.0, July 2025. CGIAR communications.
+- CGIAR. CGIAR report template, and its Digital Transformation version. CGIAR communications.
+- CGIAR Accelerator on Digital Transformation. Draft template for technical reports. Version 1.
 - CGIAR Research Project on Roots, Tubers and Banana Breeding. 2025. Annual Technical Report 2024. CGIAR System Organization. https://hdl.handle.net/10568/175137
 - CGIAR System Organization. 2026. Portfolio Narrative 2025. CGIAR Technical Reporting 2025.
 - Power of Diversity Funding Facility. 2026. Name tag of the Opportunity Crops India Workshop, Pusa Campus, New Delhi, 16 to 19 November 2026.

@@ -1,6 +1,6 @@
 # Report standard
 
-What a maniva technical report contains, what each section must show, and how it is worded. The standard comes from the first report built this way, on the 2025 tricot trials of the ICAR-Bioversity Annual Workplan in India (`reports/india-icar-bioversity-annual-workplan-2025/`).
+What a maniva technical report contains, what each section must show, and how it is worded. The standard comes from the first report built this way, on the 2025 tricot trials of the ICAR-Bioversity Annual Workplan in India. Its structure and wording, without its data, are the template `templates/technical-report/`.
 
 Status: first version by Kauê de Sousa (Bioversity International), 2026-11-19. It records how the team writes reports. It is guidance, and authors adapt it to their reader.
 
@@ -12,14 +12,28 @@ Set the type in `report.yml`. This standard covers the technical report. The oth
 |---|---|---|
 | `technical` | Results of a set of trials, for partners and CGSpace. The default | This file |
 | `annual` | One year of a programme and its cumulative record, in the structure of the CGIAR annual technical report, with PRMS result candidates | [annual-report-standard.md](annual-report-standard.md) |
-| `working_paper` | A paper of a unit or accelerator, such as guidelines, lessons or a portfolio review, after the DTA working paper of October 2026 | Working paper below |
+| `working_paper` | A paper of a unit or accelerator, such as guidelines, lessons or a portfolio review, in the layout of the Digital Transformation report template | Working paper below |
+| `policy_brief` | One message from the evidence for decision makers, in two pages | Policy brief below |
 | `story` | One key result on one or two pages, for a Type 1 report, a newsletter or a donor | Key result story in [annual-report-standard.md](annual-report-standard.md) |
 
 How CGIAR reports are built, and which parts maniva fills from data, is in [cgiar-reporting.md](cgiar-reporting.md).
 
+### Policy brief
+
+A policy brief puts one message from the evidence in front of decision makers, in two pages at most. CGIAR has no template for it, so maniva follows the CGIAR Brand Guidelines and report template. Start from `templates/policy-brief/`.
+
+1. **Key messages.** Three or four bullets, each a finding with its number, in the panel beside one headline number (`statement` in `report.yml`).
+2. **The challenge.** The problem in the reader's words and the decision waiting on evidence.
+3. **What the evidence shows.** The finding with its n and uncertainty, and one figure.
+4. **Limitations.** What the evidence does not show, in one or two sentences.
+5. **Recommendations.** Numbered proposals, each naming who can act and the evidence it rests on. The authors write them. An agent drafts them only as suggestions, worded as proposals to partners and never as judgements of their work.
+6. **Read more.** The report or dataset behind every number, with its handle or DOI.
+
+Every number comes from a file in `output/` or from a published report under "Read more". `tests/check-report.py` fails a brief over two pages. Cut text, never the type size.
+
 ### Working paper
 
-A working paper argues one thing from evidence, for colleagues and partners, and is shorter and freer than an annual report. Its sections are unnumbered. Start from `reports/_template/content/working-paper.md`.
+A working paper argues one thing from evidence, for colleagues and partners, and is shorter and freer than an annual report. Its sections are unnumbered. Start from `templates/working-paper/`, or the bare skeleton in `templates/blank/content/working-paper.md`.
 
 1. **Key highlights.** Four to six bullets, each a finding with its number.
 2. **Background.** Why the topic matters and what the paper reads.

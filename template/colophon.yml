@@ -26,9 +26,8 @@ maniva_citation: >-
   An open commons for agricultural research.
   Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.24011051
 example: >-
-  This document is a worked example of the maniva-reports standard, built on open data
-  published in tricot-data. It is not a report of the programme and does not speak for it.
-  The team that produced the data agreed that it can stay public as an example.
+  This document is an example of the maniva-reports standard. It is not a report of the
+  programme and does not speak for it.
 synthetic: >-
   This document is built on synthetic data. The programme, crop, districts, entries and
   people are invented, and no number in it describes a real trial.
@@ -38,11 +37,12 @@ machine_readable: >-
 
 # back cover of a working paper, the CGIAR partnership statement
 cgiar_about: >-
-  CGIAR is a global research partnership for a food-secure future. CGIAR science is dedicated to
-  transforming food, land, and water systems in a climate crisis. Its research is carried out by 13
-  CGIAR Centers and Alliances in close collaboration with hundreds of partners, including national and
-  regional research institutes, civil society organizations, academia, development organizations and
-  the private sector. www.cgiar.org
+  CGIAR is the world's largest publicly funded agrifood research partnership. Its ambition is a
+  food and nutrition-secure future that leaves no one behind. CGIAR works through 15 Research
+  Centers, with 10,000 staff in more than 100 countries, in collaboration with over 4,000 partners.
+  www.cgiar.org
+# The description and figures follow the CGIAR Brand Guidelines, version 1.0 (July 2025).
+# Update them when CGIAR communications publishes new figures (logos/brands/cgiar.md).
 trust_fund: >-
   We thank all funders who supported this research through their contributions to the CGIAR Trust
   Fund (www.cgiar.org/funders).
