@@ -204,7 +204,7 @@ body.wp h2.newpage { break-before: page; margin-top: 0; }
 .cover.wp .head .logos:has(img:nth-child(4)) img { height: calc(13mm * var(--logo-scale, 1)); max-width: 44mm; }
 .cover.wp .head .label { font: 700 9pt var(--font-body), "Liberation Sans", sans-serif; color: var(--ink); }
 .cover.wp .band { background: var(--primary-dark); color: #fff; padding: 22mm 20mm 10mm 30mm; flex: 0 0 auto; }
-.cover.wp h1 { font: 400 19pt/1.3 var(--font-display), "Liberation Serif", serif; color: var(--highlight); margin: 0 0 3mm 0; max-width: 150mm; }
+.cover.wp h1 { font: 400 30pt/1.15 var(--font-display), "Liberation Serif", serif; color: var(--highlight); margin: 0 0 4mm 0; max-width: 160mm; text-wrap: balance; }  /* the largest type on the cover, as the DTA communications team asked (15 Dec 2026) */
 .cover.wp .sub { font: 400 12pt/1.35 var(--font-body), "Liberation Sans", sans-serif; color: var(--cover-subtext); margin-bottom: 3mm; }
 .cover.wp .by { font: 400 14pt/1.35 var(--font-body), "Liberation Sans", sans-serif; margin-bottom: 3mm; }
 .cover.wp .date { font: 400 12pt var(--font-body), "Liberation Sans", sans-serif; }
