@@ -18,7 +18,7 @@ authors:
     orcid: "https://orcid.org/0000-0002-7571-7845"
 license: MIT
 repository-code: "https://github.com/AgrDataSci/maniva-reports"
-version: "0.3.0"
+version: "0.1.0"
 date-released: "2026-12-15"
 keywords:
   - maniva

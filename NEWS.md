@@ -1,4 +1,4 @@
-# maniva-reports 0.3.0 (2026-12-15)
+# maniva-reports 0.1.0 (2026-12-15)
 
 First release archived on Zenodo. The repository holds the rules, templates, code and logos to produce reports, and no report.
 
@@ -45,7 +45,7 @@ First release archived on Zenodo. The repository holds the rules, templates, cod
 - A request for an analysis, not a report, goes to tricot-analysis-workflows, which delivers a zipped project in the template-repo-data-analysis layout. `SKILL.md` and `AGENTS.md` say so in one line each, so an agent that loads this skill directly still hands over.
 - `tests/check-report.py` packs the report folder into `output/<folder>.zip` and lists it with the PDF and the Word file, so the folder reaches the user as one file. Step 9 of `SKILL.md` delivered the folder before, but the check did not list it. Point to the folder instead when the user works in a clone of this repository. Zips are ignored by git.
 
-# maniva-reports 0.2.0 (2026-11-23)
+# Development milestone, 23 November 2026
 
 - Page numbers in the contents of every report type. Chrome has no `target-counter()`, so the renderers print twice. The Python renderer reads the named destinations of the first print, the R renderer finds each heading in the page text with pdftools. Contents entries link to their sections. Headings with a page break before them are now listed too.
 - Annual report type after the CGIAR annual technical report, in `docs/annual-report-standard.md`, with the CGIAR formats described in `docs/cgiar-reporting.md`. Seven numbered sections, colophon with a statement on the use of AI, fact sheet, year against cumulative, status chips, PRMS result candidates and a key result story page.
@@ -70,7 +70,7 @@ First release archived on Zenodo. The repository holds the rules, templates, cod
 - The maniva router sends every report request to this repository (maniva PR #45). The colophon cites maniva with its current authors, including Mathieu Rouard and Valentin Guignon.
 - Test annual report on the PABRA bean trials in Tanzania, 2024 with the record since 2021, from a Python run.
 
-# maniva-reports 0.1.0 (2026-11-19)
+# Development milestone, 19 November 2026
 
 First content, on branch `claude-kauedesousa`.
 

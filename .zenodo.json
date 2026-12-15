@@ -36,5 +36,5 @@
     }
   ],
   "notes": "Code and documentation under the MIT License, copyright International Plant Genetic Resources Institute (Bioversity International). The logos in logos/ belong to their organisations and are not covered by this licence. The Barlow fonts in template/fonts/ are under the SIL Open Font License.",
-  "version": "0.3.0"
+  "version": "0.1.0"
 }
