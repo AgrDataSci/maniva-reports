@@ -1,4 +1,5 @@
 <!-- badges: start -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25237044.svg)](https://doi.org/10.5281/zenodo.25237044)
 [![ProjStatus](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
 [![Lifecycle](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/AgrDataSci/maniva-reports/blob/main/LICENSE)
@@ -138,4 +139,4 @@ The report standard records how the team writes reports. Authors adapt it to the
 
 ## Citation and license
 
-Cite this repository using [CITATION.cff](CITATION.cff). Code and documentation are released under the [MIT License](LICENSE), copyright International Plant Genetic Resources Institute (Bioversity International). Each report belongs to its authors and states its own citation. The trial data keep their licence, CC0 1.0 for tricot-data. The logos in [logos/](logos/) belong to their organisations and are not covered by this licence. The Barlow fonts in `template/fonts/` are under the SIL Open Font License.
+Cite this repository using [CITATION.cff](CITATION.cff), with the concept DOI [10.5281/zenodo.25237044](https://doi.org/10.5281/zenodo.25237044), which always resolves to the latest version. Code and documentation are released under the [MIT License](LICENSE), copyright International Plant Genetic Resources Institute (Bioversity International). Each report belongs to its authors and states its own citation. The trial data keep their licence, CC0 1.0 for tricot-data. The logos in [logos/](logos/) belong to their organisations and are not covered by this licence. The Barlow fonts in `template/fonts/` are under the SIL Open Font License.
