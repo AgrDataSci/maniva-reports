@@ -363,3 +363,43 @@ body.tech tbody tr:nth-child(even) td { background: var(--tint); }
   color: var(--ink); break-inside: avoid; }
 .closing p { margin: 0 0 1.6mm 0; }
 .closing strong { color: var(--ink); }
+
+/* ------------------------------------------------------------------ policy brief
+   type: policy_brief. Two pages, a maniva layout after the CGIAR Brand Guidelines and the CGIAR report
+   template, not an official CGIAR template. The page has no side margins, so the band reaches the edges,
+   and the body keeps 16 mm of padding on each side. tests/check-report.py fails a brief over two pages. */
+body.brief { padding: 0 16mm; font: 9.2pt/1.42 var(--font-body), "Liberation Sans", sans-serif; }
+.briefhead { margin: 0 -16mm; }
+.briefhead .logos { display: flex; gap: 6mm; align-items: center; padding: 9mm 16mm 6mm 16mm; }
+.briefhead .logos img { height: calc(11mm * var(--logo-scale, 1)); width: auto; max-width: 60mm; object-fit: contain; }
+.briefhead .band { background: var(--deep); color: var(--cover-text); padding: 9mm 16mm 8mm 16mm; }
+.briefhead .kicker { font: 700 8pt var(--font-body), sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--cover-subtext); margin-bottom: 3mm; }
+.briefhead h1 { font: 400 24pt/1.15 var(--font-display), "Liberation Serif", serif; color: var(--highlight); margin: 0 0 3mm 0; max-width: 165mm; }
+.briefhead .sub { font: 400 11.5pt/1.35 var(--font-body), sans-serif; color: #fff; max-width: 160mm; margin-bottom: 3mm; }
+.briefhead .meta { font: 8.5pt var(--font-body), sans-serif; color: var(--cover-subtext); }
+.briefhead .status { display: inline-block; margin-top: 2.5mm; font: 600 7pt var(--font-body), sans-serif; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--highlight); border: 0.3mm solid var(--highlight); border-radius: 1.2mm; padding: .6mm 2mm; }
+.keyrow { display: grid; grid-template-columns: 1fr 50mm; gap: 0; margin: 0 0 5mm 0; }
+.keymsg { background: var(--year-tint); padding: 5mm 7mm 4mm 16mm; }
+.keymsg h3 { font: 700 11pt var(--font-body), sans-serif; color: var(--primary); margin: 0 0 2mm 0; }
+.keymsg ul { margin: 0; padding-left: 4.5mm; }
+.keymsg li { margin-bottom: 1.6mm; font-size: 9.4pt; line-height: 1.38; }
+.keymsg li::marker { color: var(--primary); }
+.stat { background: var(--primary); color: #fff; padding: 6mm 16mm 5mm 6mm; display: flex; flex-direction: column; justify-content: center; }
+.stat .n { font: 400 38pt/1 var(--font-display), "Liberation Serif", serif; color: var(--highlight); margin-bottom: 2.5mm; }
+.stat .l { font: 8.6pt/1.35 var(--font-body), sans-serif; }
+body.brief h2 { font: 700 13pt/1.25 var(--font-body), sans-serif; color: var(--primary); margin: 5mm 0 2mm 0; padding: 0; }
+body.brief h2::before { content: none; }
+body.brief p { margin-bottom: 2mm; }
+body.brief figure { margin: 2mm 0 3mm 0; }
+ol.recs { list-style: none; counter-reset: rec; padding: 0; margin: 2mm 0 3mm 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+ol.recs li { counter-increment: rec; border-top: 1mm solid var(--accent); background: var(--tint); padding: 2.5mm 3.5mm 3mm 3.5mm; margin: 0; font-size: 8.8pt; line-height: 1.38; break-inside: avoid; }
+ol.recs li::before { content: counter(rec); display: block; font: 400 17pt/1 var(--font-display), "Liberation Serif", serif; color: var(--primary); margin-bottom: 1.2mm; }
+.briefclose { margin: 5mm -16mm 0 -16mm; background: var(--deep); color: #fff; padding: 5mm 16mm 4mm 16mm; break-inside: avoid;
+  font: 6.8pt/1.38 var(--font-body), sans-serif; }
+.briefclose .grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 7mm; }
+.briefclose h4 { font: 700 7.5pt var(--font-body), sans-serif; color: var(--highlight); margin: 0 0 1mm 0; }
+.briefclose p { margin: 0 0 1.4mm 0; }
+.briefclose strong { color: #fff; }
+body.brief figure img { width: auto !important; max-width: 100%; max-height: 62mm; }
+body.brief figure figcaption { margin-top: 1mm; }

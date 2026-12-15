@@ -1,0 +1,45 @@
+# Template for a policy brief of two pages. Not a report.
+# Copy this folder to reports/<topic>-<year>/, all lowercase, delete the template block, and replace every
+# {placeholder}. Leave a field empty when you do not know it. Never invent an author, funder or DOI.
+# A maniva layout that follows the CGIAR Brand Guidelines and the CGIAR report template. CGIAR has no
+# template for policy briefs, so this is not an official CGIAR format. Built by script/render.py only.
+template:
+  id: policy-brief
+  type: policy_brief
+  origin: maniva
+  acknowledgement: "maniva template, following the CGIAR Brand Guidelines (version 1.0, July 2025) and the CGIAR report template."
+
+type: policy_brief
+theme: cgiar          # cgiar-dta for a brief of the Accelerator on Digital Transformation
+kicker: "Policy brief"
+title: "{title that states the message}"
+subtitle: "{one sentence on who should act and why}"
+date: ""
+language: en
+
+authors: []           # names, or {name, institution}
+institutions: []
+contacts: []          # {name, institution, email}, email only with the person's agreement
+
+logos: []             # ids of logos/registry.json. One CGIAR logo at most, the cgiar logo or a programme's short logo
+
+# the headline number, set large beside the key messages. It comes from a file in output/.
+statement:
+  value: ""           # for example "70%"
+  label: ""           # what the number counts, with its n, in one or two lines
+
+colophon:
+  citation: ""
+  handle: ""          # CGSpace handle, empty until issued
+  licence: "CC BY 4.0"
+  ai_statement: ""
+  generated_by: ""
+approved: false
+
+data:
+  source: ""          # the reports and datasets the brief draws on, with their handles or DOIs
+  trial_ids: []
+
+figure_widths: {}
+output_name: null
+analysis_level: null  # the level of the analysis behind the numbers, or none when the brief only cites published results

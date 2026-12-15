@@ -44,6 +44,15 @@ elif level not in ('r-workflow', 'python-checked', 'none') and cfg.get('approved
     # as docs/report-standard.md says; any other level needs computed results
     fail(f'approved is true but the analysis level is {level}. Only a report computed with the R workflow, '
          'or python-checked, or a paper with no analysis that its authors approved, leaves draft.')
+# a policy brief holds two pages at most
+if cfg.get('type') == 'policy_brief' and os.path.exists(pdf):
+    try:
+        import pypdf
+        n_pages = len(pypdf.PdfReader(pdf).pages)
+        if n_pages > 2:
+            fail(f'The policy brief has {n_pages} pages. It holds two at most. Cut text, not type size.')
+    except ImportError:
+        notes.append('pypdf not installed, the page count of the policy brief was not checked.')
 if level == 'python-checked':
     # python-checked needs its proof. report.yml names a CSV of reference values computed in R, with an
     # ok column, and every row must pass.
