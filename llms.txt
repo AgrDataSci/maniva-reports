@@ -1,6 +1,6 @@
 # maniva-reports
 
-> A report standard, a page layout and an R workflow with a Python mirror, which agents run by default, that turn on-farm trial data in the tricot-data format into a technical report, an annual report for CGIAR and PRMS, or a key result story.
+> AI-assisted reproducible reports from research data. Standards, templates, layouts and code, in R with a Python mirror that agents run by default, that turn research data, such as tricot trials, climate data or a programme's own results, into technical reports, annual reports for CGIAR and PRMS, key result stories, working papers, technical reports of the CGIAR Accelerator on Digital Transformation and two-page policy briefs. Concept DOI 10.5281/zenodo.25237044.
 
 Write maniva and tricot in lowercase, always, including at the start of a sentence. tricot stands for triadic comparison of technology options.
 
