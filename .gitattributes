@@ -1,8 +1,0 @@
-# What goes into a release archive (GitHub release zip, and the Zenodo record built from it).
-#
-# The archive holds the standard, the template, the code, the logos and the synthetic example.
-# Reports on real data stay on GitHub only. They are worked examples the data teams agreed to keep
-# public, not part of the citable release. Add every new report on real data here before a release.
-reports/india-icar-bioversity-annual-workplan-2025 export-ignore
-reports/tanzania-pabra-bean-2024 export-ignore
-reports/environment-data-dta-2026 export-ignore

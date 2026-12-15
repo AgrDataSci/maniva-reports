@@ -1,0 +1,22 @@
+# Themes for the reasons farmers gave for their most and least preferred entry.
+# One regular expression per theme, matched on the lowercased answer. An answer can match several themes.
+# Template. Add the words farmers use in each language of the trials, and have a native speaker
+# review the list before publication.
+language_note: ""
+themes:
+- name: Yield and production
+  pattern: yield|production|more grain|less grain
+- name: Maturity time
+  pattern: early|late|maturity|duration
+- name: Taste and eating quality
+  pattern: taste|tasty|sweet|cook|flavour|flavor|aroma
+- name: Disease and pests
+  pattern: disease|pest|insect|rot|wilt
+- name: Lodging
+  pattern: lodg|fall
+- name: Water and local adaptation
+  pattern: water|rain|drought|suitable|suit|soil|land
+- name: Plant type (panicle, tillers, pods, height, grain size)
+  pattern: tiller|panicle|cob|pod|height|size|grain|straw
+- name: Market price and appearance
+  pattern: market|price|sell|colour|color|appearance|attractive

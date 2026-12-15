@@ -13,7 +13,7 @@ library("gosset")
 library("qvcalc")
 
 args = commandArgs(trailingOnly = TRUE)
-report = if (length(args) > 0) args[1] else stop("give the report folder, for example reports/_template")
+report = if (length(args) > 0) args[1] else stop("give the report folder, for example reports/<folder>")
 
 source("script/helper/read-trials.R")
 source("script/helper/workflows.R")

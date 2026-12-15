@@ -53,4 +53,4 @@ The tricot rules in `docs/annual-report-standard.md` read trial data. For text i
 
 ## Private data
 
-Most programme data are internal. A report on internal or unpublished data lives in `reports/private/<folder>/`, which `.gitignore` keeps out of this public repository. Its scripts find the repository root by walking up to the folder that holds `themes/`, so they run at any depth. Drop emails, phone numbers and other personal data at conversion. Names of leads may appear in a private report when the team agrees.
+Most programme data are internal. Every report lives in `reports/<folder>/`, which `.gitignore` keeps out of this public repository, or in the repository of the work it describes. Its scripts find the repository root by walking up to the folder that holds `themes/`, so they run at any depth. Drop emails, phone numbers and other personal data at conversion. Names of leads may appear in a private report when the team agrees.

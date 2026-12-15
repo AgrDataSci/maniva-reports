@@ -1,6 +1,6 @@
 # Result tables of the annual report type
 # Status: reviewed-not-executed (written 2026-11-23). Mirrors the Python draft that produced
-#   reports/tanzania-pabra-bean-2024 (script/other-language/analysis.py), where R was not available.
+#   tests/synthetic-example-annual (script/other-language/analysis.py), where R was not available.
 # Standard: docs/annual-report-standard.md. Decision records: ranking.md in tricot-analysis-workflows.
 #
 # Intent

@@ -1,6 +1,6 @@
 """Check a rendered report before it is delivered.
 
-Status: tested on the synthetic example, the worked examples and an internal pilot in November 2026.
+Status: tested on the synthetic example, the reports later turned into templates and an internal pilot in November 2026.
 
 Why
     The feedback of 23 November 2026 asked that an assistant verify every advertised file exists

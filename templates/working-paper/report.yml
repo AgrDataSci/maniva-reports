@@ -1,0 +1,55 @@
+# Template for a working paper. Not a report.
+# Copy this folder to reports/<topic>-<year>/, all lowercase, delete the template block,
+# and replace every {placeholder}. Leave a field empty when you do not know it.
+# Never invent an author, funder, grant number or DOI. Contacts go on the back cover, with an
+# email only when the person agreed to print it.
+template:
+  id: working-paper
+  type: working_paper
+  derived_from:
+    title: "Environmental data access for research. AI-ready tools for weather, soil and elevation"
+    handle: ""                          # CGSpace handle, once issued
+    doi: "10.5281/zenodo.25092615"      # the DOI the working paper cites for itself in its colophon
+  acknowledgement: >-
+    Structure and wording adapted from the working paper Environmental data access for research.
+    AI-ready tools for weather, soil and elevation (Youngberg B, de Sousa K. 2026. CGIAR Accelerator
+    for Digital Transformation). No data, figures or results of that paper are kept here.
+
+type: working_paper
+cover_style: working_paper
+theme: cgiar-dta         # cgiar-dta for working papers of the Digital Transformation Accelerator, else cgiar
+title: "{title}"
+subtitle: "{subtitle}"
+kicker: "Working Paper"
+date: ""
+language: en
+content: content/report.md
+
+authors: []              # {name, institution}, or plain names
+institutions: []
+contacts: []             # {name, institution, email}, email only with the person's agreement
+
+logos: []                # ids of logos/registry.json, only for organisations that took part
+highlights: []
+
+colophon:
+  title: ""
+  citation: ""
+  handle: ""             # CGSpace handle, empty until issued
+  licence: "CC BY 4.0"
+  acknowledgements: ""   # funder, package and deliverable, with their IDs from the programme
+  ai_statement: ""
+  generated_by: ""
+approved: false
+
+cover_photo: null        # {file, credit}, a photograph, screenshot or a map drawn by a script of the paper
+figure_widths: {}
+page_break_before: []
+exclude_sections: []
+output_name: null
+analysis_level: null     # r-workflow, python-checked, draft or none (a paper that computes nothing)
+parity_check: null       # output/tables/<file>.csv with an ok column, for python-checked
+
+data:
+  source: ""             # every source, with its version and the date it was read
+  trial_ids: []

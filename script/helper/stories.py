@@ -1,6 +1,6 @@
 """The stories layout of maniva-reports, for the Python renderers.
 
-Status: tested-on-synthetic-data, with reports/synthetic-example-annual/stories.yml, 2026-12-05.
+Status: tested-on-synthetic-data, with tests/synthetic-example-annual/stories.yml, 2026-12-05.
 script/helper/stories.R mirrors it for the R renderer and has not been executed yet.
 
 Intent

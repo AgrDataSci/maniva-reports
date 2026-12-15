@@ -1,6 +1,6 @@
 # Lay out a report, from content/report.md to HTML and PDF
 # Status: not executed yet (written 2026-11-19, annual type added 2026-11-23). The same steps
-#   run in Python in reports/tanzania-pabra-bean-2024/script/other-language/render.py, which
+#   run in Python in tests/synthetic-example-annual/script/other-language/render.py, which
 #   produced the first annual PDF.
 #
 # Intent

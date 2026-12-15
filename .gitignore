@@ -6,14 +6,13 @@
 __pycache__/
 *.pyc
 renv/library/
-reports/*/report.html
 
-# The zip that tests/check-report.py writes for delivery
-reports/*/output/*.zip
+# Reports are built here and never committed. A published report comes back only as a template
+# in templates/, with its data taken out (templates/README.md). tests/check-templates.py checks it.
+reports/*
+!reports/README.md
 
-# Reports on unpublished or internal data stay local, never in this public repository
-reports/private/
-
-# Photos the stories layout copies from tricot-workshop at render time
-reports/*/output/photos/
-reports/*/*/output/photos/
+# Outputs of the synthetic test case, rebuilt by its scripts and by the check-synthetic workflow
+tests/synthetic-example-annual/output/*
+!tests/synthetic-example-annual/output/.gitkeep
+tests/synthetic-example-annual/report.html

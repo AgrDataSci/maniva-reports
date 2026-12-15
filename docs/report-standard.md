@@ -1,6 +1,6 @@
 # Report standard
 
-What a maniva technical report contains, what each section must show, and how it is worded. The standard comes from the first report built this way, on the 2025 tricot trials of the ICAR-Bioversity Annual Workplan in India ([`reports/india-icar-bioversity-annual-workplan-2025/`](https://github.com/AgrDataSci/maniva-reports/tree/main/reports/india-icar-bioversity-annual-workplan-2025), on GitHub only).
+What a maniva technical report contains, what each section must show, and how it is worded. The standard comes from the first report built this way, on the 2025 tricot trials of the ICAR-Bioversity Annual Workplan in India. Its structure and wording, without its data, are the template `templates/technical-report/`.
 
 Status: first version by Kauê de Sousa (Bioversity International), 2026-11-19. It records how the team writes reports. It is guidance, and authors adapt it to their reader.
 
@@ -19,7 +19,7 @@ How CGIAR reports are built, and which parts maniva fills from data, is in [cgia
 
 ### Working paper
 
-A working paper argues one thing from evidence, for colleagues and partners, and is shorter and freer than an annual report. Its sections are unnumbered. Start from `reports/_template/content/working-paper.md`.
+A working paper argues one thing from evidence, for colleagues and partners, and is shorter and freer than an annual report. Its sections are unnumbered. Start from `templates/working-paper/`, or the bare skeleton in `templates/blank/content/working-paper.md`.
 
 1. **Key highlights.** Four to six bullets, each a finding with its number.
 2. **Background.** Why the topic matters and what the paper reads.

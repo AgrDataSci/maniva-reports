@@ -195,7 +195,7 @@ figure_reasons = function(rt, theme) {
 
 # ---------------------------------------------------------------- annual report
 # Status: reviewed-not-executed (written 2026-11-23). Mirrors
-#   reports/tanzania-pabra-bean-2024/script/other-language/figs.py.
+#   tests/synthetic-example-annual/script/other-language/figs.py.
 # The reporting year takes the primary green of the theme and earlier years its mint,
 # as year against cumulative.
 

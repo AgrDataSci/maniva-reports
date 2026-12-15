@@ -1,8 +1,8 @@
 """Render a maniva report folder to HTML and PDF, technical or annual type, in the standard or the stories layout.
 
 Python mirror of script/03-render.R, for agents and people without R. It follows the same steps
-and reads the same report.yml, theme and stylesheet. Promoted on 11 Dec 2026 from the copy in
-reports/environment-data-dta-2026/script/other-language/, the newest of the per-report copies.
+and reads the same report.yml, theme and stylesheet. Promoted on 11 Dec 2026 from the copy of the
+environment-data working paper, the newest of the per-report copies.
 A change to the layout starts in the R renderer and then comes here.
 
 Usage, from the repository root
