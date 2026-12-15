@@ -1,7 +1,7 @@
 {
   "title": "maniva-reports. Technical reports from on-farm trial data in the maniva commons",
   "upload_type": "software",
-  "description": "<p>A report standard, a page layout and an R workflow, with a Python mirror that AI agents run by default, that turn trial data in the tricot-data format into a technical report, an annual report in the structure of CGIAR annual technical reports, or a key result story. The standard sets the sections, what each must show and how it is worded. The methods come from tricot-analysis-workflows. The repository works as a Claude skill and is readable by people and other AI tools. It is part of the analysis layer of maniva.</p><p>The repository holds the rules and the inputs to produce reports, and no report. This archive holds the standard, the report templates, the code, the logo library, the themes and a synthetic test case with known answers. Each template keeps the structure and wording of a published report, without its data, and credits that report by its handle or DOI.</p>",
+  "description": "<p>A report standard, page layouts and an R workflow with a Python mirror that turn on-farm trial data in the tricot-data format, and a programme's own results, into technical reports, annual reports in the structure of CGIAR annual technical reports, key result stories, working papers and two-page policy briefs. Each report comes as a PDF and an editable Word file, machine-readable for CGIAR reporting tools, and cites maniva. The methods come from tricot-analysis-workflows. The layouts follow the CGIAR Brand Guidelines and report templates. The repository holds the rules, templates, code and logos to produce reports, and no report. It works as a skill for AI assistants and is readable by people.</p><p>This archive holds the report standard and its documentation, the report templates (technical report, annual report, working paper, technical report of the CGIAR Accelerator on Digital Transformation and policy brief), the R and Python code, the themes, the logo library and a synthetic test case with known answers. Each template keeps structure and model wording without data, and credits its source.</p>",
   "creators": [
     {
       "name": "de Sousa, Kauê",
@@ -19,7 +19,9 @@
     "technical report",
     "annual report",
     "CGIAR",
-    "reproducible research"
+    "reproducible research",
+    "policy brief",
+    "working paper"
   ],
   "related_identifiers": [
     {
@@ -33,5 +35,6 @@
       "resource_type": "software"
     }
   ],
-  "notes": "Code and documentation under the MIT License, copyright International Plant Genetic Resources Institute (Bioversity International). The logos in logos/ belong to their organisations and are not covered by this licence. The Barlow fonts in template/fonts/ are under the SIL Open Font License."
+  "notes": "Code and documentation under the MIT License, copyright International Plant Genetic Resources Institute (Bioversity International). The logos in logos/ belong to their organisations and are not covered by this licence. The Barlow fonts in template/fonts/ are under the SIL Open Font License.",
+  "version": "0.3.0"
 }

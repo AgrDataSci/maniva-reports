@@ -26,9 +26,8 @@ maniva_citation: >-
   An open commons for agricultural research.
   Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.24011051
 example: >-
-  This document is a worked example of the maniva-reports standard, built on open data
-  published in tricot-data. It is not a report of the programme and does not speak for it.
-  The team that produced the data agreed that it can stay public as an example.
+  This document is an example of the maniva-reports standard. It is not a report of the
+  programme and does not speak for it.
 synthetic: >-
   This document is built on synthetic data. The programme, crop, districts, entries and
   people are invented, and no number in it describes a real trial.

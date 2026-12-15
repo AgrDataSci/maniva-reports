@@ -45,6 +45,8 @@ The assistant runs the analysis and writes the report as a PDF to read and a Wor
 | Technical report | Results of a set of trials, for partners and CGSpace | [templates/technical-report/](templates/technical-report/) |
 | Annual report | One year of a programme and its record since the start, in the seven sections of the CGIAR annual technical report, with candidate results for PRMS and a key result story | [templates/annual-report/](templates/annual-report/) |
 | Working paper | One point argued from evidence, for colleagues and partners | [templates/working-paper/](templates/working-paper/) |
+| Technical report of the CGIAR Accelerator on Digital Transformation | One piece of work of the Accelerator, in the layout of its technical report template | [templates/dta-technical-report/](templates/dta-technical-report/) |
+| Policy brief | One message from the evidence for decision makers, in two pages | [templates/policy-brief/](templates/policy-brief/) |
 | Key result story | One result on one or two pages | Section 7 of the annual report |
 
 How CGIAR reports are built, and which parts maniva fills from the data, is in [docs/cgiar-reporting.md](docs/cgiar-reporting.md).
@@ -103,7 +105,8 @@ Each report folder follows the layout of [template-repo-data-analysis](https://g
 
 Under construction.
 
-- The report standard, the style guide, the theme and the layout are in use.
+- The report standard, the style guide, the themes and the layouts are in use. The themes follow the CGIAR Brand Guidelines and report templates, summarised in `logos/brands/cgiar.md`.
+- The working paper, the technical report of the Accelerator on Digital Transformation and the policy brief are built by `script/render.py` only, not by the R renderer yet.
 - The R scripts are written and **not executed yet**. They mirror the Python drafts that produced the first reports where R was not available. The annual draft is kept in the synthetic test case under `tests/synthetic-example-annual/script/other-language/`.
 - The Python draft passes every check on the synthetic example. It was written before the Python ports of maniva existed. New drafts use pyPlackettLuce, pygosset and pyclimatrends.
 - `script/render.py` renders any report folder without R. It is the newest of the per-report renderers, from the environment-data working paper, and renders the synthetic example so that `tests/check-report.py` passes.
