@@ -7,7 +7,7 @@
 - **Test fixture.** The trials in `tests/fixtures/tricot-data/` are drawn from a model with known answers, written to `tests/fixtures/expected.json`. `tests/check-synthetic.py` (Python) and `tests/test-synthetic.R` (R) compare the result tables with those answers. The GitHub workflow `check-synthetic` runs both on demand.
 - **Layout without a real programme.** It shows every section of the annual report on data that speak for nobody.
 
-To learn how a real report reads, with its gaps and judgement calls, use the worked examples on open data, `reports/india-icar-bioversity-annual-workplan-2025/` (technical) and `reports/tanzania-pabra-bean-2024/` (annual).
+To learn how a real report reads, with its gaps and judgement calls, use the worked examples on open data, [`reports/india-icar-bioversity-annual-workplan-2025/`](https://github.com/AgrDataSci/maniva-reports/tree/main/reports/india-icar-bioversity-annual-workplan-2025) (technical) and [`reports/tanzania-pabra-bean-2024/`](https://github.com/AgrDataSci/maniva-reports/tree/main/reports/tanzania-pabra-bean-2024) (annual), both on GitHub only.
 
 ## Run it
 

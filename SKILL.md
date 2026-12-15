@@ -25,8 +25,8 @@ Once per conversation, before the first report, read the files you need from `ht
 | [docs/cgiar-reporting.md](docs/cgiar-reporting.md) | Same, to see which parts of the CGIAR formats maniva fills from data and which stay with the programme |
 | [docs/inputs.md](docs/inputs.md) | The data are not tricot trials. Modules, the results.csv format, tag rules for text, private reports |
 | [reports/_template/](reports/_template/) | You start a new report |
-| [reports/india-icar-bioversity-annual-workplan-2025/](reports/india-icar-bioversity-annual-workplan-2025/) | You want a worked example of a technical report, on real open data |
-| [reports/tanzania-pabra-bean-2024/](reports/tanzania-pabra-bean-2024/) | You want a worked example of an annual report, on real open data |
+| [reports/india-icar-bioversity-annual-workplan-2025/](https://github.com/AgrDataSci/maniva-reports/tree/main/reports/india-icar-bioversity-annual-workplan-2025) | You want a worked example of a technical report, on real open data. On GitHub only, not in the release archive |
+| [reports/tanzania-pabra-bean-2024/](https://github.com/AgrDataSci/maniva-reports/tree/main/reports/tanzania-pabra-bean-2024) | You want a worked example of an annual report, on real open data. On GitHub only, not in the release archive |
 | [reports/synthetic-example-annual/](reports/synthetic-example-annual/) | You change or test the code. Synthetic data with known answers, checked by `tests/check-synthetic.py` and `tests/test-synthetic.R` |
 
 ## How to work

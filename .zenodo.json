@@ -1,0 +1,37 @@
+{
+  "title": "maniva-reports. Technical reports from on-farm trial data in the maniva commons",
+  "upload_type": "software",
+  "description": "<p>A report standard, a page layout and an R workflow, with a Python mirror that AI agents run by default, that turn trial data in the tricot-data format into a technical report, an annual report in the structure of CGIAR annual technical reports, or a key result story. The standard sets the sections, what each must show and how it is worded. The methods come from tricot-analysis-workflows. The repository works as a Claude skill and is readable by people and other AI tools. It is part of the analysis layer of maniva.</p><p>This archive holds the standard, the report template, the code, the logo library, the themes and a synthetic example with known answers. It holds no report on real data. The worked examples on open data stay on GitHub only.</p>",
+  "creators": [
+    {
+      "name": "de Sousa, Kauê",
+      "affiliation": "Bioversity International",
+      "orcid": "0000-0002-7571-7845"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "maniva",
+    "tricot",
+    "on-farm testing",
+    "citizen science",
+    "technical report",
+    "annual report",
+    "CGIAR",
+    "reproducible research"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/AgrDataSci/maniva-reports",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.24011051",
+      "relation": "isPartOf",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Code and documentation under the MIT License, copyright International Plant Genetic Resources Institute (Bioversity International). The logos in logos/ belong to their organisations and are not covered by this licence. The Barlow fonts in template/fonts/ are under the SIL Open Font License."
+}

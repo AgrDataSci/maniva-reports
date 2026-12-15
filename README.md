@@ -50,10 +50,10 @@ How CGIAR reports are built, and which parts maniva fills from the data, is in [
 
 ## See it
 
-Two worked examples show the standard on real, open data from tricot-data. They are examples of the standard, not reports of the programmes, and the teams that produced the data agreed that they stay public.
+Two worked examples show the standard on real, open data from tricot-data. They are examples of the standard, not reports of the programmes, and the teams that produced the data agreed that they stay public. They live on GitHub only. The release archive on Zenodo holds the standard, the template, the code, the logos and the synthetic example, and no report on real data.
 
-- **Technical report.** The 2025 tricot trials of the ICAR-Bioversity Annual Workplan in India, 646 farmers, 13 trials and eight crops. [PDF](reports/india-icar-bioversity-annual-workplan-2025/output/india-tricot-2025-technical-report.pdf), [folder](reports/india-icar-bioversity-annual-workplan-2025/).
-- **Annual report.** The PABRA bean trials in Tanzania, 2024 with the record since 2021, 25 trials and 2,866 farmers. [PDF](reports/tanzania-pabra-bean-2024/output/tanzania-pabra-bean-annual-report-2024.pdf), [Word](reports/tanzania-pabra-bean-2024/output/tanzania-pabra-bean-annual-report-2024.docx), [folder](reports/tanzania-pabra-bean-2024/).
+- **Technical report.** The 2025 tricot trials of the ICAR-Bioversity Annual Workplan in India, 646 farmers, 13 trials and eight crops. [PDF](https://github.com/AgrDataSci/maniva-reports/blob/main/reports/india-icar-bioversity-annual-workplan-2025/output/india-tricot-2025-technical-report.pdf), [folder](https://github.com/AgrDataSci/maniva-reports/tree/main/reports/india-icar-bioversity-annual-workplan-2025).
+- **Annual report.** The PABRA bean trials in Tanzania, 2024 with the record since 2021, 25 trials and 2,866 farmers. [PDF](https://github.com/AgrDataSci/maniva-reports/blob/main/reports/tanzania-pabra-bean-2024/output/tanzania-pabra-bean-annual-report-2024.pdf), [Word](https://github.com/AgrDataSci/maniva-reports/blob/main/reports/tanzania-pabra-bean-2024/output/tanzania-pabra-bean-annual-report-2024.docx), [folder](https://github.com/AgrDataSci/maniva-reports/tree/main/reports/tanzania-pabra-bean-2024).
 
 One synthetic example tests the code. It runs on an invented programme in `tests/fixtures/`, drawn from a model with known answers, and `tests/check-synthetic.py` and `tests/test-synthetic.R` compare its result tables with those answers. [PDF](reports/synthetic-example-annual/output/synthetic-example-annual-report-2024.pdf), [folder](reports/synthetic-example-annual/).
 
@@ -94,7 +94,7 @@ With an AI assistant, start from [maniva](https://github.com/AgrDataSci/maniva) 
 | [template/reference.docx](template/reference.docx) | The styles of the Word version |
 | [script/](script/) | R workflow, three numbered scripts and their helpers, and `render.py`, the Python mirror of the renderer |
 | [reports/_template/](reports/_template/) | Start a new report from here |
-| [reports/](reports/) | One folder per report, the worked examples and the synthetic example |
+| [reports/](reports/) | One folder per report, the worked examples (GitHub only) and the synthetic example |
 | [tests/](tests/) | Synthetic trials with known answers, and the checks that use them |
 | [.github/workflows/check-synthetic.yml](.github/workflows/check-synthetic.yml) | Runs the checks on GitHub, on demand for now |
 
@@ -135,4 +135,4 @@ The report standard records how the team writes reports. Authors adapt it to the
 
 ## Citation and license
 
-Cite this repository using [CITATION.cff](CITATION.cff). Code and documentation are released under the [MIT License](LICENSE), copyright International Plant Genetic Resources Institute (Bioversity International). Each report belongs to its authors and states its own citation. The trial data keep their licence, CC0 1.0 for tricot-data.
+Cite this repository using [CITATION.cff](CITATION.cff). Code and documentation are released under the [MIT License](LICENSE), copyright International Plant Genetic Resources Institute (Bioversity International). Each report belongs to its authors and states its own citation. The trial data keep their licence, CC0 1.0 for tricot-data. The logos in [logos/](logos/) belong to their organisations and are not covered by this licence. The Barlow fonts in `template/fonts/` are under the SIL Open Font License.

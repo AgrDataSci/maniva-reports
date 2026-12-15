@@ -12,7 +12,7 @@ type: software
 authors:
   - family-names: "de Sousa"
     given-names: "Kauê"
-    affiliation: "Bioversity International (CGIAR); University of Inland Norway"
+    affiliation: "Bioversity International"
     orcid: "https://orcid.org/0000-0002-7571-7845"
 license: MIT
 repository-code: "https://github.com/AgrDataSci/maniva-reports"

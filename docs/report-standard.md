@@ -1,6 +1,6 @@
 # Report standard
 
-What a maniva technical report contains, what each section must show, and how it is worded. The standard comes from the first report built this way, on the 2025 tricot trials of the ICAR-Bioversity Annual Workplan in India (`reports/india-icar-bioversity-annual-workplan-2025/`).
+What a maniva technical report contains, what each section must show, and how it is worded. The standard comes from the first report built this way, on the 2025 tricot trials of the ICAR-Bioversity Annual Workplan in India ([`reports/india-icar-bioversity-annual-workplan-2025/`](https://github.com/AgrDataSci/maniva-reports/tree/main/reports/india-icar-bioversity-annual-workplan-2025), on GitHub only).
 
 Status: first version by Kauê de Sousa (Bioversity International), 2026-11-19. It records how the team writes reports. It is guidance, and authors adapt it to their reader.
 

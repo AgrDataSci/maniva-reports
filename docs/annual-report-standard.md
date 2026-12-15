@@ -2,7 +2,7 @@
 
 What a maniva annual report contains, for programmes that report a year of on-farm testing to CGIAR, PRMS and CGSpace. It follows the structure of the CGIAR annual technical report (`docs/cgiar-reporting.md`) and fills it with evidence from the trial data. Wording, method defaults and checks of `docs/report-standard.md` apply here too.
 
-Status: first version by Kauê de Sousa (Bioversity International), 2026-11-23. Tested on the PABRA bean trials in Tanzania (`reports/tanzania-pabra-bean-2024/`). It is guidance, and authors adapt it to their reader.
+Status: first version by Kauê de Sousa (Bioversity International), 2026-11-23. Tested on the PABRA bean trials in Tanzania ([`reports/tanzania-pabra-bean-2024/`](https://github.com/AgrDataSci/maniva-reports/tree/main/reports/tanzania-pabra-bean-2024), on GitHub only). It is guidance, and authors adapt it to their reader.
 
 ## Who it is for
 
