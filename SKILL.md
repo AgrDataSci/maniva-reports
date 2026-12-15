@@ -72,7 +72,7 @@ Every report generated with this repository cites both maniva and maniva-reports
 > This report was generated with artificial intelligence through maniva (de Sousa et al. 2026), an open commons of evidence, protocols, data and analysis for agricultural research, following the maniva-reports standard (de Sousa and Youngberg 2026).
 
 - Write the statement in the language of the report, and adapt the wording to the report. It always says that the report was generated with AI through maniva, and cites maniva and maniva-reports in the text.
-- Put both full citations of `template/colophon.yml` in the references, with their DOIs, in every language. maniva is https://doi.org/10.5281/zenodo.24011051 and maniva-reports is https://doi.org/10.5281/zenodo.25237044.
+- Put both full citations of `template/colophon.yml` in the references, with their concept DOIs, in every language. Always the concept DOI, never a version DOI. maniva is https://doi.org/10.5281/zenodo.24011051 and maniva-reports is https://doi.org/10.5281/zenodo.25237044.
 - Set a translated or reworded statement in `colophon.generated_by` of `report.yml`, and the renderer uses it. The colophon of an annual report, the inside cover of a working paper, the closing statement of a technical report of the Accelerator and the closing band of a policy brief carry the statement and both citations. Other types get them as a short section before the references. The R renderer adds missing references.
 - A key result story or a text the user pastes elsewhere carries the statement and both citations at its end.
 - Never leave out either citation. `tests/check-report.py` fails a report whose PDF or Word file lacks the maniva DOI or the maniva-reports DOI.

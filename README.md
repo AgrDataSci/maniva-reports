@@ -145,7 +145,7 @@ maniva-reports is the reporting layer of [maniva](https://github.com/AgrDataSci/
 >
 > de Sousa K, Laporte M-A, Youngberg B, Cremaschi A, Chase R, Rouard M, Guignon V, van Etten J. 2026. maniva. An open commons for agricultural research. Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.24011051
 
-The DOI of maniva-reports is the concept DOI, which always resolves to the latest version. To cite one release exactly, use its version DOI from the Zenodo record. The same citations are in [CITATION.cff](CITATION.cff) and, for LaTeX and reference managers, in [CITATION.bib](CITATION.bib).
+Always cite the concept DOIs above, which resolve to the latest version of each. The same citations are in [CITATION.cff](CITATION.cff) and, for LaTeX and reference managers, in [CITATION.bib](CITATION.bib).
 
 ```bibtex
 @software{desousa_maniva_reports_2026,
