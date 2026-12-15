@@ -5,6 +5,12 @@
 # official brand template.
 name: blue
 
+source:
+  documents:
+    - {title: "Annual Report 2025", publisher: "Alliance of Bioversity International and CIAT", handle: "", doi: "", url: ""}
+  received: "Supplied by the team, December 2026"
+  note: "Colours and font read from that report. The theme is the team's choice, not an official brand template."
+
 colours:
   primary: "#275B9B"         # headings, table headers, bars. White text on it reads at 6.9 to 1
   primary_dark: "#173F6E"    # tiles, bold text

@@ -6,14 +6,26 @@ These marks belong to their organisations. They are not covered by the licence o
 
 ## What is here
 
-38 variants of 26 organisations, in 88 files. Organisations with their own rules for their name and logo have a file in [`brands/`](brands/), named in the registry under `brand_guide`.
+50 variants of 38 organisations, in 98 files. Organisations with their own rules for their name and logo have a file in [`brands/`](brands/), named in the registry under `brand_guide`. CGIAR and its Science Programs and Accelerators follow [`brands/cgiar.md`](brands/cgiar.md).
 
 | Variant | Mark | Files | Type | Background | Source |
 |---|---|---|---|---|---|
-| `cgiar` | CGIAR. With the tagline "Science for a food-secure future" | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, cover |
+| `cgiar` | CGIAR. With the tagline "Science for a food-secure future" | .svg, .pdf, .png | Vector | Light | Official file from CGIAR communications, supplied by the team, December 2026 |
 | `cgiar-no-tagline` | CGIAR. Without the tagline, for small sizes | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, cover |
 | `cgiar-white` | CGIAR. Reversed, for dark covers and bands | .png | PNG only | Dark | Name tag of the Opportunity Crops India Workshop, 2026 |
-| `cgiar-digital-transformation` | CGIAR Digital Transformation. Lockup with the CGIAR mark | .svg, .pdf, .png | Traced | Light | Traced from a PNG supplied by the team, 2026 |
+| `cgiar-better-diets-nutrition` | CGIAR Better Diets and Nutrition. Short logo, the CGIAR logo with the programme block | .png | PNG only | Light | Official PNG from CGIAR communications, supplied by the team, December 2026, 972 pixels high |
+| `cgiar-breeding-for-tomorrow` | CGIAR Breeding for Tomorrow. Short logo, the CGIAR logo with the programme block | .png | PNG only | Light | Official PNG from CGIAR communications, supplied by the team, December 2026, 972 pixels high |
+| `cgiar-capacity-sharing` | CGIAR Capacity Sharing. Short logo, the CGIAR logo with the programme block | .png | PNG only | Light | Official PNG from CGIAR communications, supplied by the team, December 2026, 972 pixels high |
+| `cgiar-climate-action` | CGIAR Climate Action. Short logo, the CGIAR logo with the programme block | .png | PNG only | Light | Official PNG from CGIAR communications, supplied by the team, December 2026, 972 pixels high |
+| `cgiar-digital-transformation` | CGIAR Digital Transformation. Short logo, the CGIAR logo with the programme block | .png | PNG only | Light | Official PNG from CGIAR communications, supplied by the team, December 2026, 972 pixels high |
+| `cgiar-food-frontiers-security` | CGIAR Food Frontiers and Security. Short logo, the CGIAR logo with the programme block | .png | PNG only | Light | Official PNG from CGIAR communications, supplied by the team, December 2026, 972 pixels high |
+| `cgiar-gender-equality-inclusion` | CGIAR Gender Equality and Inclusion. Short logo, the CGIAR logo with the programme block | .png | PNG only | Light | Official PNG from CGIAR communications, supplied by the team, December 2026, 972 pixels high |
+| `cgiar-genebanks` | CGIAR Genebanks. Short logo, the CGIAR logo with the programme block | .png | PNG only | Light | Official PNG from CGIAR communications, supplied by the team, December 2026, 972 pixels high |
+| `cgiar-multifunctional-landscapes` | CGIAR Multifunctional Landscapes. Short logo, the CGIAR logo with the programme block | .png | PNG only | Light | Official PNG from CGIAR communications, supplied by the team, December 2026, 972 pixels high |
+| `cgiar-policy-innovations` | CGIAR Policy Innovations. Short logo, the CGIAR logo with the programme block | .png | PNG only | Light | Official PNG from CGIAR communications, supplied by the team, December 2026, 972 pixels high |
+| `cgiar-scaling-for-impact` | CGIAR Scaling for Impact. Short logo, the CGIAR logo with the programme block | .png | PNG only | Light | Official PNG from CGIAR communications, supplied by the team, December 2026, 972 pixels high |
+| `cgiar-sustainable-animal-aquatic-foods` | CGIAR Sustainable Animal and Aquatic Foods. Short logo, the CGIAR logo with the programme block | .png | PNG only | Light | Official PNG from CGIAR communications, supplied by the team, December 2026, 972 pixels high |
+| `cgiar-sustainable-farming` | CGIAR Sustainable Farming. Short logo, the CGIAR logo with the programme block | .png | PNG only | Light | Official PNG from CGIAR communications, supplied by the team, December 2026, 972 pixels high |
 | `alliance-bioversity-ciat` | Alliance of Bioversity International and CIAT | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, back cover |
 | `alliance-bioversity-ciat-white` | Alliance of Bioversity International and CIAT. Reversed, for dark covers and bands | .png | PNG only | Dark | Name tag of the Opportunity Crops India Workshop, 2026 |
 | `africarice` | AfricaRice | .svg, .pdf, .png | Vector, extracted | Light | CGIAR Portfolio Narrative 2025, back cover |
@@ -52,7 +64,7 @@ These marks belong to their organisations. They are not covered by the licence o
 The type says what the file holds, whatever its format.
 
 - **Vector.** A vector file supplied by the organisation or the team.
-- **Vector, extracted.** Vector shapes cut from an official publication, here the CGIAR Portfolio Narrative 2025.
+- **Vector, extracted.** Vector shapes cut from an official publication, here the CGIAR Portfolio Narrative 2025. They stay until the organisation sends its file.
 - **Traced.** Shapes rebuilt from the pixels of a PNG. They scale but lose fine detail, so they are provisional until the organisation sends its file.
 - **PNG only.** No vector file yet. Keep these small on the page.
 - **Image in SVG.** An SVG and PDF that wrap a picture and hold no vector shapes. `icrisat` is the only one, a 321-pixel image.
@@ -70,7 +82,7 @@ The library works without these, and each stays listed until the organisation se
 | Landscape Alliance | Positive stacked mark as a 459-pixel PNG from a JPEG, negative horizontal mark as PNG | Both marks as vector, and a horizontal positive mark for light backgrounds |
 | ICRISAT | A 321-pixel image inside the SVG and PDF | Current logo as vector |
 | World Vegetable Center | PNG, 180 pixels high | Current logo as vector |
-| CGIAR Digital Transformation | Traced from a PNG | Official lockup as vector |
+| CGIAR Science Programs and Accelerators | Official short logos as PNG, 972 pixels high | The short logos as vector, and the stacked versions |
 | PABRA | Traced from a PNG, also the 30 years badge | Current logo and the anniversary logo as vector |
 | CGIAR | Reversed mark as a 203-pixel PNG cut from a name tag | Official negative logo as vector |
 | Alliance of Bioversity International and CIAT | Reversed mark as a 244-pixel PNG cut from a name tag | Official negative logo as vector |

@@ -42,7 +42,7 @@ This repository holds the report standard, the page layout and the R workflow th
 - R is the source of truth for the methods of the suite, and Python is what agents run. Use `=` for assignment in R.
 - Use sf and ggplot2 for maps and figures.
 - Draw every map in the Equal Earth projection (EPSG:8857, `+proj=eqearth`). Keep coordinates in WGS84 (EPSG:4326) for storage and calculations, and project only to draw, with `coord_sf(crs = sf::st_crs("EPSG:8857"), default_crs = sf::st_crs(4326))`.
-- Charts take their colours from the theme, which follows the CGIAR reports the team supplied. Never a green and red pair for two opposed series.
+- Pages take their colours and type from the theme, which follows the CGIAR Brand Guidelines and report templates (`logos/brands/cgiar.md`). Data figures follow the colour-blind safe rule of the suite. Never a green and red pair for two opposed series.
 - Paths are relative to the repository root. A script takes the report folder as its first argument.
 - Comments explain intent, choices and limits, not only the mechanics.
 - Mark each script with a status label from tricot-analysis-workflows (historical, reviewed-not-executed, tested-on-synthetic-data, validated-against-original-results).

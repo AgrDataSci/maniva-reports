@@ -16,6 +16,7 @@ What it checks
        A template the maniva team developed sets template.origin to maniva.
     3. No template holds rendered or derived files (PDF, Word, images, JSON outputs), a script
        folder, or a CSV with data rows.
+    4. Every theme in themes/ names the documents it follows in its source block.
 
 Usage, from the repository root
     python3 tests/check-templates.py      # exit status 1 when a check fails
@@ -74,7 +75,16 @@ for name in sorted(os.listdir(T)):
                     if len(list(csv.reader(fh))) > 1:
                         fails.append(f'{path} has data rows. A template keeps the header only.')
 
+# 4. every theme names its source documents
+for name in sorted(os.listdir(os.path.join(root, 'themes'))):
+    if not name.endswith('.yml'):
+        continue
+    theme = yaml.safe_load(open(os.path.join(root, 'themes', name), encoding='utf-8')) or {}
+    docs = ((theme.get('source') or {}).get('documents')) or []
+    if not docs or not all((d.get('title') or '').strip() for d in docs):
+        fails.append(f'themes/{name}: name the documents the theme follows in source.documents.')
+
 for f in fails:
     print('FAIL', f)
-print(f'{len(fails)} problem(s)' if fails else 'templates ok, no report tracked')
+print(f'{len(fails)} problem(s)' if fails else 'templates and themes ok, no report tracked')
 sys.exit(1 if fails else 0)

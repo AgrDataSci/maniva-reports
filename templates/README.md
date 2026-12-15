@@ -11,6 +11,16 @@ maniva-reports holds the rules and the inputs to produce reports, and no report.
 
 `tests/synthetic-example-annual/` is the test case of the annual workflow, on synthetic data with known answers. It is not a template.
 
+## Themes
+
+The look of a report comes from a theme in `themes/`. Each theme names the documents it follows in its `source` block.
+
+| Theme | For | Source |
+|---|---|---|
+| `cgiar` | Every report, the default | CGIAR Brand Guidelines, version 1.0 (July 2025), and the CGIAR report template, from CGIAR communications. Rules in `logos/brands/cgiar.md` |
+| `cgiar-dta` | Working papers and reports of the CGIAR Accelerator on Digital Transformation | The same, with the Digital Transformation version of the report template and the Accelerator's draft template for technical reports, version 1 |
+| `blue` | The stories layout | Annual Report 2025 of the Alliance of Bioversity International and CIAT. Handle or DOI to be added |
+
 ## Use a template
 
 1. Copy the folder to `reports/<country>-<programme>-<year>/`, all lowercase.

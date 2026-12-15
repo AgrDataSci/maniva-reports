@@ -31,22 +31,26 @@ How a maniva report looks. The layout lives in `template/report.css` and the col
 
 ## Theme
 
-A theme is a YAML file with colours, fonts and chart colours. `themes/cgiar.yml` is the default. Every colour in it comes from the vector fills of two CGIAR reports the team supplied, the Portfolio Narrative 2025 (greens, mint, greys) and the RTB Breeding Annual Technical Report 2024 (yellow, status colours, chart palette). It is the team's choice of colours, not an official brand template.
+A theme is a YAML file with colours, fonts and chart colours, and a `source` block that names the documents it follows. `themes/cgiar.yml` is the default. Its colours and type follow the CGIAR Brand Guidelines (version 1.0, July 2025) and the CGIAR report template, which CGIAR communications shared with the team in December 2026. Their rules for CGIAR and its programmes are summarised in [`logos/brands/cgiar.md`](../logos/brands/cgiar.md). The theme is the team's application of those documents, not an official CGIAR template.
 
-| Token | Role | cgiar theme | From |
+| Token | Role | cgiar theme | From the guidelines |
 |---|---|---|---|
-| `primary` | Headings, table headers, main series | `#065F4A` | Portfolio Narrative |
-| `primary_dark` | Tiles, bold text | `#033529` | Portfolio Narrative |
-| `deep` | Cover band | `#02211A` | Portfolio Narrative |
-| `highlight` | Title on the cover band | `#17F1BD` | Portfolio Narrative |
-| `accent` | Bars above headings, numbers on tiles, caption rules | `#FCC72E` | RTB |
-| `accent_dark` | Subheadings, standfirst, status tag | `#494D5A` | RTB |
-| `tint` | Even table rows, panels | `#F0F0F0` | RTB |
-| `year_tint` | The reporting year in the year box | `#FEF1CB` | RTB |
-| `ink` | Body text | `#010D09` | Portfolio Narrative |
-| `muted` | Captions, footer | `#545454` | RTB |
-| `rule` | Table lines and dividers | `#E2E0DF` | Portfolio Narrative |
-| `status` (on_track, delayed, off_track) | Dots of the status chips | `#88C445`, `#F1D71B`, `#EA4636` | RTB |
+| `primary` | Headings, table headers, main series | `#033529` | Primary Green |
+| `primary_dark` | Tiles, bold text | `#02211A` | Dark Green |
+| `deep` | Cover band and back cover | `#033529` | Primary Green, as on the template cover |
+| `highlight` | Title on the cover band | `#17F1BD` | Primary Accent Green, as on the template cover |
+| `accent` | Bars above headings, numbers on tiles, caption rules | `#17F1BD` | Primary Accent Green |
+| `accent_dark` | Subheadings, standfirst, status tag | `#393939` | Gray 7 |
+| `tint` | Even table rows, panels | `#E2E0DF` | Primary Light, the grey highlight row of the template tables |
+| `year_tint` | The reporting year in the year box | `#57FAD3` | Highlight Green |
+| `ink` | Body text | `#010D09` | Primary Dark |
+| `muted` | Captions, footer | `#555554` | Gray 6 |
+| `rule` | Table lines and dividers | `#C6C4C3` | Gray 2 |
+| `status` (on_track, delayed, off_track) | Dots of the status chips | `#88C445`, `#F1D71B`, `#EA4636` | None in the guidelines. The team's choice from the RTB Annual Technical Report 2024 |
+
+Type follows the guidelines too. Noto Sans for text and headings and Noto Serif for the cover title and statements in the PDF, Arial in the Word file. The guidelines leave chart colours to be announced, so data figures follow the colour-blind safe rule of the suite below.
+
+`themes/cgiar-dta.yml` is the `cgiar` theme for the CGIAR Accelerator on Digital Transformation. It adds the pink of the Digital Transformation report template (`#FF8DDF`, also the block of the Accelerator's short logo) and the accent colour the guidelines assign to Digital Transformation (`#93216D`) for the pattern, and uses Arial and Times New Roman as the Digital Transformation templates do.
 
 `themes/blue.yml` is a second theme, for the stories layout above all. Its colours are read from the vector fills of the 2025 annual report of the Alliance of Bioversity International and CIAT, which the team supplied. Navy `#173F6E`, dark blue `#275B9B` as `primary` and the bright blue `#2893D1` as `ground`, the colour of the full-page contents. Its story colours are the blue, purple, green, orange, olive and red of that report, and its font is Barlow. Like every theme it is the team's choice of colours, not an official brand template. `ground` is optional in any theme. Without it the contents page of the stories layout takes `primary`.
 
@@ -59,8 +63,8 @@ To add a theme, copy `themes/cgiar.yml`, rename it, change the values and name i
 | Style | Use | Look |
 |---|---|---|
 | `band` | Technical reports. The default | Full-width band in the primary colour with the title, headline tiles below |
-| `annual` | Annual reports | After the Portfolio Narrative. Logos on white at the top, then a deep green band with the programme label, "Annual technical report" and the year, and the title in mint. A photograph below when the authors supply one, headline tiles for the year and since the start at the foot |
-| `working_paper` | Working papers, with the `cgiar-dta` theme for the Digital Transformation Accelerator | After the DTA working paper of October 2026. CGIAR logo and "Working Paper" on white with a patterned strip at the left, the title in a serif in mint on a deep green band with authors and date, and a patterned field below that holds the cover photograph. A patterned strip runs down the right edge of every text page. The back cover has the pattern, a deep green band with the CGIAR statement and the contacts, and the CGIAR and DTA logo lockup. The pattern is drawn by the renderer from the theme colours `pattern` and `pattern_mark`, never copied from the paper's artwork |
+| `annual` | Annual reports | Close to the cover of the CGIAR report template. Logos on white at the top, then a deep green band with the programme label, "Annual technical report" and the year, and the title in mint. A photograph below when the authors supply one, headline tiles for the year and since the start at the foot |
+| `working_paper` | Working papers, with the `cgiar-dta` theme for the Digital Transformation Accelerator | Close to the Digital Transformation version of the CGIAR report template. CGIAR logo and "Working Paper" on white with a patterned strip at the left, the title in a serif in mint on a deep green band with authors and date, and a patterned field below that holds the cover photograph. A patterned strip runs down the right edge of every text page. The back cover has the pattern, a deep green band with the CGIAR statement and the contacts, and the short logo of the Accelerator. The pattern is drawn by the renderer from the theme colours `pattern` and `pattern_mark`, never copied from the CGIAR artwork |
 | `stories` | Annual reports and key result stories led by photographs, with `style: stories` | A full-bleed photograph with the kicker, title, subtitle, headline tiles and date over a dark shade at the foot, and the logos on a white tab at the top. See "Stories layout" below |
 | `event` | Reports made for a workshop or event. Planned, not built yet | Dark green band with partner logos at top right, a two-tone title, a black-and-white photograph when supplied, date and place in bold |
 
