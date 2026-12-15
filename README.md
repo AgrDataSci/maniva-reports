@@ -10,7 +10,7 @@
 
 *Technical and annual reports from on-farm trial data in the maniva commons*
 
-> Kauê de Sousa
+> Kauê de Sousa, Brayden Youngberg
 
 A report standard, a page layout and an R workflow that turn trial data into a technical report people want to read. Trial files in the [tricot-data](https://github.com/AgrDataSci/tricot-data) format go in. A PDF with a cover, key findings, variety rankings, figures and a data statement comes out, ready for CGSpace, PRMS or a donor report, with a Word version of the same report for comments and edits.
 
@@ -134,6 +134,7 @@ The report standard records how the team writes reports. Authors adapt it to the
 ## Authors
 
 - Kauê de Sousa, Bioversity International and University of Inland Norway
+- Brayden Youngberg, Bioversity International. The environment-data working paper, from which the working paper layout and template come
 
 ## Citation and license
 
