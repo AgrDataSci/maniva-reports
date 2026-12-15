@@ -106,8 +106,9 @@ Name the packages and versions behind every computed value, the analysis level a
 
 ## References
 
-<!-- Every report cites maniva. The renderer adds the statement of template/colophon.yml and keeps this reference. -->
+<!-- Every report cites maniva and maniva-reports. The renderer adds the statement of template/colophon.yml and keeps these references. -->
 
 - de Sousa K, Laporte M-A, Youngberg B, Cremaschi A, Chase R, Rouard M, Guignon V, van Etten J. 2026. maniva. An open commons for agricultural research. Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.24011051
+- de Sousa K, Youngberg B. 2026. maniva-reports. AI-assisted reproducible reports from research data. Version 0.1.0. Zenodo. https://doi.org/10.5281/zenodo.25237044
 - Wilkinson MD, Dumontier M, Aalbersberg IJ, Appleton G, Axton M, Baak A, et al. 2016. The FAIR Guiding Principles for scientific data management and stewardship. Scientific Data 3, 160018. https://doi.org/10.1038/sdata.2016.18
 - Only the works cited in the text.

@@ -148,7 +148,9 @@ if os.path.exists(docx):
         texts['Word file'] = re.sub(r'<[^>]+>', '', z.read('word/document.xml').decode('utf-8'))
 for label, t in texts.items():
     if squash(shared['maniva_doi']) not in squash(t):
-        fail(f'The {label} lacks the maniva reference with its DOI. Every report cites maniva (SKILL.md, Cite maniva).')
+        fail(f'The {label} lacks the maniva reference with its DOI. Every report cites maniva (SKILL.md, Cite maniva and maniva-reports).')
+    elif squash(shared['maniva_reports_doi']) not in squash(t):
+        fail(f'The {label} lacks the maniva-reports reference with its DOI. Every report generated with this repository cites it beside maniva (SKILL.md).')
     elif squash(shared['maniva_intext']) not in squash(t) and not (cfg.get('colophon') or {}).get('generated_by'):
         notes.append(f'The {label} has the maniva reference but not the English statement. Check that it says, in its own language, that the report was generated with AI through maniva and cites it.')
 

@@ -65,18 +65,18 @@ Once per conversation, before the first report, read the files you need from `ht
 - Make every report machine-readable. Each figure writes the numbers it draws to `output/figure-data/`. The PDF carries them as hidden text beside the figure and, with `output/report-data.json` and the result tables, as attached files. The Word file carries them as a visible annex.
 - The colophon of an annual report states that an AI assistant drafted it and which steps it did.
 
-## Cite maniva
+## Cite maniva and maniva-reports
 
-Every report generated with this skill cites maniva, whatever its type, length or language. That holds for technical and annual reports, working papers, key result stories, PRMS text and any draft you hand over, rendered or not. Use this sentence from `template/colophon.yml` as the model. It is a guide, not a fixed text.
+Every report generated with this repository cites both maniva and maniva-reports, whatever its type, length or language. That holds for technical and annual reports, working papers, technical reports of the Accelerator on Digital Transformation, policy briefs, key result stories, PRMS text and any draft you hand over, rendered or not. maniva is the commons the report draws on, and maniva-reports is the standard, templates and code that produced it. Use this sentence from `template/colophon.yml` as the model. It is a guide, not a fixed text.
 
-> This report was generated with artificial intelligence through maniva (de Sousa et al. 2026), an open commons of evidence, protocols, data and analysis for agricultural research, following the maniva-reports standard.
+> This report was generated with artificial intelligence through maniva (de Sousa et al. 2026), an open commons of evidence, protocols, data and analysis for agricultural research, following the maniva-reports standard (de Sousa and Youngberg 2026).
 
-- Write the statement in the language of the report, and adapt the wording to the report. It always says that the report was generated with AI through maniva and cites maniva in the text.
-- Put the full maniva citation of `template/colophon.yml` in the references, with its DOI, in every language.
-- Set a translated or reworded statement in `colophon.generated_by` of `report.yml`, and the renderer uses it. The colophon of an annual report and the inside cover of a working paper carry the statement, and other types get it as a short section before the references. The renderer adds the reference when the text lacks it.
-- A key result story or a text the user pastes elsewhere carries the statement and the citation at its end.
-- Never leave out the citation of maniva. `tests/check-report.py` fails a report whose PDF or Word file lacks the maniva DOI.
+- Write the statement in the language of the report, and adapt the wording to the report. It always says that the report was generated with AI through maniva, and cites maniva and maniva-reports in the text.
+- Put both full citations of `template/colophon.yml` in the references, with their DOIs, in every language. maniva is https://doi.org/10.5281/zenodo.24011051 and maniva-reports is https://doi.org/10.5281/zenodo.25237044.
+- Set a translated or reworded statement in `colophon.generated_by` of `report.yml`, and the renderer uses it. The colophon of an annual report, the inside cover of a working paper, the closing statement of a technical report of the Accelerator and the closing band of a policy brief carry the statement and both citations. Other types get them as a short section before the references. The R renderer adds missing references.
+- A key result story or a text the user pastes elsewhere carries the statement and both citations at its end.
+- Never leave out either citation. `tests/check-report.py` fails a report whose PDF or Word file lacks the maniva DOI or the maniva-reports DOI.
 
 ## Credit
 
-Cite maniva in every report as "Cite maniva" above says. Cite this repository with `CITATION.cff`, the data with the concept DOI of tricot-data (https://doi.org/10.5281/zenodo.17112491) and the methods as tricot-analysis-workflows asks. Credit the data producer of each trial by name. The report belongs to its authors. This skill gives the structure and the layout, and it does not speak for them.
+Cite maniva and maniva-reports in every report as "Cite maniva and maniva-reports" above says, using `CITATION.cff` of each repository. Cite the data with the concept DOI of tricot-data (https://doi.org/10.5281/zenodo.17112491) and the methods as tricot-analysis-workflows asks. Credit the data producer of each trial by name. The report belongs to its authors. This skill gives the structure and the layout, and it does not speak for them.

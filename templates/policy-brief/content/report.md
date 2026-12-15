@@ -39,3 +39,4 @@ What the evidence does not show, in one or two sentences. Keep this section, whi
 
 - The full report or dataset behind each number, with its CGSpace handle or DOI.
 - maniva, https://github.com/AgrDataSci/maniva, where any AI assistant reaches the data, methods and protocols behind this brief.
+- This brief was generated with maniva-reports. Cite maniva (https://doi.org/10.5281/zenodo.24011051) and maniva-reports (https://doi.org/10.5281/zenodo.25237044).

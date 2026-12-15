@@ -34,8 +34,8 @@ This repository holds the report standard, the page layout and the R workflow th
 - Write the data of every figure to `output/figure-data/`. The PDF embeds them as hidden text and attachments, and the Word file prints them in an annex.
 - Never count trial participants as people trained.
 - Mark a report built on synthetic data with `synthetic: true` in `report.yml` and say so in its folder name, title and cover. Never mix synthetic and real data in one report.
-- Every report generated with this repository cites maniva, whatever its type, length or language. It says that the report was generated with AI through maniva, with an in-text citation, and lists the maniva citation with its DOI in the references. The model sentence in `template/colophon.yml` is a guide. Translate it into the language of the report or adapt its wording, and set it in `colophon.generated_by`. See "Cite maniva" in `SKILL.md`.
-- The colophon of every annual report carries that statement with the maniva citation, and adds that the authors reviewed it once `approved` is true in `report.yml`.
+- Every report generated with this repository cites maniva and maniva-reports, whatever its type, length or language. It says that the report was generated with AI through maniva, following the maniva-reports standard, with in-text citations of both, and lists both citations with their DOIs in the references (maniva 10.5281/zenodo.24011051, maniva-reports 10.5281/zenodo.25237044). The model sentence in `template/colophon.yml` is a guide. Translate it into the language of the report or adapt its wording, and set it in `colophon.generated_by`. See "Cite maniva and maniva-reports" in `SKILL.md`. `tests/check-report.py` fails a report that lacks either DOI.
+- The colophon of every annual report carries that statement with both citations, and adds that the authors reviewed it once `approved` is true in `report.yml`.
 
 ## Conventions for new code
 
