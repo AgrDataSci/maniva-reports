@@ -133,8 +133,8 @@ The report standard records how the team writes reports. Authors adapt it to the
 
 ## Authors
 
-- Kauê de Sousa, Bioversity International and University of Inland Norway
-- Brayden Youngberg, Bioversity International. The environment-data working paper, from which the working paper layout and template come
+- Kauê de Sousa, Bioversity International
+- Brayden Youngberg, Bioversity International
 
 ## Citation and license
 
