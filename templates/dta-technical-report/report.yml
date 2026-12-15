@@ -1,0 +1,51 @@
+# Template for a technical report of the CGIAR Accelerator on Digital Transformation. Not a report.
+# Copy this folder to reports/<topic>-<year>/, all lowercase, delete the template block, and replace every
+# {placeholder}. Leave a field empty when you do not know it. Never invent an author, funder or DOI.
+# The layout follows the draft template for technical reports of the Accelerator (version 1). It is built
+# by script/render.py only, not by the R renderer yet.
+template:
+  id: dta-technical-report
+  type: technical
+  origin: maniva     # a maniva template, the layout after the draft template of the Accelerator
+  acknowledgement: "maniva template, with the layout of the draft template for technical reports of the CGIAR Accelerator on Digital Transformation, version 1."
+
+type: technical
+cover_style: dta_technical
+theme: cgiar-dta
+kicker: "Technical report"
+title: "{long title}"
+subtitle: ""
+date: ""
+language: en
+running_head: ""        # "Surname, I et al" at the top of pages 2 onwards, taken from the first author when empty
+
+# Each author with the institution of the affiliation, written "Organisation, City, Country".
+# The renderer letters the affiliations in order.
+authors: []
+#  - {name: "", institution: "Organisation, City, Country"}
+institutions: []
+
+logos: [cgiar-digital-transformation]   # the short logo of the Accelerator, never next to the cgiar logo
+
+# The info column beside the executive summary. Keys print as labels, in this order.
+info:
+  submitted: ""
+  keywords: []
+  area_of_work: ""
+
+colophon:
+  citation: ""
+  handle: ""           # CGSpace handle, empty until issued
+  licence: "CC BY 4.0"
+  ai_statement: ""
+  generated_by: ""
+approved: false
+
+data:
+  source: ""           # every source, with its version and the date it was read
+  trial_ids: []
+
+figure_widths: {}
+exclude_sections: []
+output_name: null
+analysis_level: null   # r-workflow, python-checked, draft or none

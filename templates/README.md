@@ -7,6 +7,7 @@ maniva-reports holds the rules and the inputs to produce reports, and no report.
 | [blank/](blank/) | Any | You want the bare skeleton of every type, with no model wording | None |
 | [technical-report/](technical-report/) | `technical` | You report the results of a set of trials to partners and CGSpace | maniva |
 | [annual-report/](annual-report/) | `annual` | You report one year of a programme to CGIAR and PRMS | maniva |
+| [dta-technical-report/](dta-technical-report/) | `technical`, `cover_style: dta_technical` | You report one piece of work of the CGIAR Accelerator on Digital Transformation | maniva, with the layout of the Accelerator's draft template for technical reports |
 | [working-paper/](working-paper/) | `working_paper` | You argue one point from evidence, such as what a tool does | Youngberg and de Sousa 2026, https://doi.org/10.5281/zenodo.25092615 |
 
 `tests/synthetic-example-annual/` is the test case of the annual workflow, on synthetic data with known answers. It is not a template.

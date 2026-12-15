@@ -43,7 +43,10 @@ if stories_style:
     sys.path.insert(0, os.path.join(root, 'script', 'helper'))
     import stories
     photos = stories.Photos(cfg, root, report)
-wp = cfg.get('type') == 'working_paper'  # working paper, after the DTA working paper of October 2026
+wp = cfg.get('type') == 'working_paper'  # working paper, after the Digital Transformation report template
+# technical report of the CGIAR Accelerator on Digital Transformation, after its draft template for technical
+# reports (version 1). Header and footer on every page, no cover page, two columns. Python renderer only.
+tech = cfg.get('cover_style') == 'dta_technical'
 # analysis level, from report.yml or from output/preflight.json written by tests/preflight.py
 _pf = os.path.join(report, 'output', 'preflight.json')
 level = cfg.get('analysis_level') or (json.load(open(_pf)).get('analysis_level') if os.path.exists(_pf) else 'draft')
@@ -167,6 +170,16 @@ if wp:
     body = re.sub(r'<h([23])((?: class="[^"]*")?)>(.*?)</h\1>', wp_head, body)
 else:
     body = re.sub(r'<h2((?: class="newpage")?)>(?:(Section \d+): )?(.*?)</h2>', section, body)
+exsum = ''
+if tech:
+    # the executive summary sits beside the info column on the first page, the other sections are numbered
+    # in two columns, except the closing ones
+    exs = re.search(r'<h2 id="sec-\d+"[^>]*>Executive summary</h2>(.*?)(?=<h2|$)', body, flags=re.S)
+    if exs:
+        exsum, body = exs.group(1), body.replace(exs.group(0), '', 1)
+    unnumbered = {'References', 'Acknowledgements', 'Data availability', 'Data and code availability', 'Contributors', 'Use of artificial intelligence'}
+    body = re.sub(r'<h2 id="(sec-\d+)"[^>]*>(.*?)</h2>',
+                  lambda m: f'<h2 id="{m.group(1)}" class="{"unnum" if m.group(2) in unnumbered else "num"}">{m.group(2)}</h2>', body)
 
 
 def wide(m):
@@ -265,7 +278,24 @@ def logo_img(l):
 logos = ''.join(logo_img(l) for l in logo_list)
 status = f'<div class="status">{esc(cfg["status"])}</div>' if cfg.get('status') else ''
 hl = cfg.get('highlights') or []
-if wp:
+if tech:
+    # authors with lettered affiliations, an info column and the executive summary, then the text
+    affs = list(dict.fromkeys(a['institution'] for a in people if a.get('institution')))
+    letter = {x: 'abcdefghijklmnopqrstuvwxyz'[k] for k, x in enumerate(affs)}
+    names = [esc(a['name']) + (f'<sup>{letter[a["institution"]]}</sup>' if a.get('institution') else '') for a in people]
+    by = ', '.join(names[:-1]) + (', and ' if len(names) > 2 else (' and ' if len(names) == 2 else '')) + (names[-1] if names else '')
+    info = cfg.get('info') or {}
+    def info_val(v):
+        return esc(', '.join(str(x) for x in v) if isinstance(v, list) else str(v or ''))
+    rows = ''.join(f'<dt>{esc(k.replace("_", " ").capitalize())}</dt><dd>{info_val(v)}</dd>' for k, v in info.items())
+    cover = f'''<section class="techhead">{f'<div class="logos">{logos}</div>' if logo_list else ''}
+<h1>{esc(cfg["title"])}</h1>{f'<div class="sub">{esc(cfg["subtitle"])}</div>' if cfg.get("subtitle") else ""}{status}
+<div class="authors">{by or esc(cfg.get("corporate_author", ""))}</div>
+<ol class="aff">{"".join(f"<li><sup>{letter[x]}</sup>{esc(x)}</li>" for x in affs)}</ol>
+<div class="infosum"><aside class="info"><h3>Info</h3><dl>{rows}</dl></aside>
+<div class="exsum"><h3>Executive summary</h3>{exsum}</div></div></section>'''
+    body = f'<div class="cols">{body}</div>'
+elif wp:
     photo = cfg.get('cover_photo')
     # cover_photo.width_mm widens a wide image, such as a world map, past the 120 mm the stylesheet allows a photograph
     width = f' style="max-width: {float(photo["width_mm"])}mm"' if photo and photo.get('width_mm') else ''
@@ -336,6 +366,15 @@ if wp:
     back = f'''<section class="back"><div class="field">{f'<img src="{esc(bf["file"])}" alt="">' if bf else ""}</div>
 <div class="band"><p>{esc(shared["cgiar_about"])}</p>{f'<h4>Contact</h4>{contacts}' if contacts else ""}</div>
 <div class="foot">{f'<img src="{esc(os.path.relpath(os.path.join(root, lockup), report))}" alt="">' if lockup else ""}</div></section>'''
+if tech:
+    co = cfg.get('colophon') or {}
+    unit = theme.get('unit') or {}
+    back = f'''<section class="closing"><p>{esc(unit.get("statement", ""))}</p>
+<p><strong>Citation.</strong> {esc(co.get("citation", ""))}{(" " + esc(co["handle"])) if co.get("handle") else ""}</p>
+<p><strong>Use of artificial intelligence.</strong> {esc(shared["generated_by"])} {esc(shared["reviewed"] if cfg.get("approved") else shared["not_reviewed"])} {esc(co.get("ai_statement") or "")} {esc(level_text)}
+Cite maniva as {esc(shared["maniva_citation"])}</p>
+{f'<p><strong>About this document.</strong> {esc(shared["synthetic"] if cfg.get("synthetic") else shared["example"])}</p>' if (cfg.get("example") or cfg.get("synthetic")) else ""}
+{f'<p><strong>Machine-readable content.</strong> {esc(shared["machine_readable"])}</p>' if has_figure_data else ""}</section>'''
 if annual:
     co = cfg.get('colophon') or {}
     fund_path = os.path.join(report, 'output', 'tables', 'funders.csv')
@@ -408,6 +447,18 @@ if wp and 'pattern' in c:
     page_css = ('@page { margin: 21mm 9mm 20mm 19mm; ' + ' '.join(f'@{b} {{ {strip} }}' for b in boxes) + ' }\n' +
                 '@page :first { ' + ' '.join(f'@{b} {{ content: none; background: none; }}' for b in boxes) + ' }\n' +
                 '@page full { ' + ' '.join(f'@{b} {{ content: none; background: none; }}' for b in boxes) + ' }\n')
+if tech:
+    unit = theme.get('unit') or {}
+    def css_str(t):
+        return '"' + str(t).replace('\\', '').replace('"', "'") + '"'
+    first = people[0]['name'].split() if people else []
+    rh = cfg.get('running_head') or (f'{first[-1]}, {first[0][0]} et al' if len(people) > 1 else (f'{first[-1]}, {first[0][0]}' if first else ''))
+    box = 'font: 7.5pt var(--font-body), "Liberation Sans", sans-serif; color: var(--ink);'
+    head = (f'@top-right {{ content: {css_str(cfg.get("kicker", "Technical report").upper())}; font: 400 8pt var(--font-body), "Liberation Sans", sans-serif; letter-spacing: .04em; color: var(--ink); }} '
+            f'@bottom-left {{ content: {css_str(unit.get("name", "") + (" | " + unit["web"] if unit.get("web") else ""))}; {box} }} '
+            f'@bottom-right {{ content: counter(page); {box} }} ')
+    page_css = (f'@page {{ margin: 22mm 17mm 20mm 17mm; @top-left {{ content: {css_str(rh)}; font: italic 8pt var(--font-display), "Liberation Serif", serif; color: var(--ink); }} {head}}}\n'
+                f'@page :first {{ margin: 22mm 17mm 20mm 17mm; @top-left {{ content: none; }} {head}}}\n')
 if 'pattern' in c:
     extra = f' --pattern: {pattern_svg(120, 120, 34, 7, c["pattern"], c["pattern_mark"])} 0 0 / 34mm 34mm; --strip: {strip_svg(c["pattern"], c["pattern_mark"])} 0 0 / 100% 100%;'
 variables = ':root {' + ''.join(f' --{k.replace("_", "-")}: {v};' for k, v in c.items()) + \
@@ -424,7 +475,7 @@ css = open(os.path.join(root, 'template', 'report.css'), encoding='utf-8').read(
 doc = f'''<!DOCTYPE html><html lang="{cfg.get("language", "en")}"><head><meta charset="utf-8">
 <title>{esc(cfg["title"])}. {esc(cfg.get("subtitle", ""))}</title><style>{variables}
 {css}
-{page_css}</style></head><body{' class="wp"' if wp else (' class="stories"' if stories_style else '')}>
+{page_css}</style></head><body{' class="wp"' if wp else (' class="tech"' if tech else (' class="stories"' if stories_style else ''))}>
 {cover}
 {front}
 {body}
@@ -595,6 +646,42 @@ if wp:
 {"**Machine-readable content.** " + shared["machine_readable"] + " In this Word file the figure data are in the annex." if has_figure_data else ""}
 '''
     md = re.sub(r'(?m)^## Section \d+: ', '## ', md)
+if tech:
+    unit = theme.get('unit') or {}
+    affs = list(dict.fromkeys(a['institution'] for a in people if a.get('institution')))
+    letter = {x: 'abcdefghijklmnopqrstuvwxyz'[k] for k, x in enumerate(affs)}
+    by_md = ', '.join(a['name'] + (f'^{letter[a["institution"]]}^' if a.get('institution') else '') for a in people)
+    info_md = '\n'.join(f'| {k.replace("_", " ").capitalize()} | {", ".join(map(str, v)) if isinstance(v, list) else v} |' for k, v in (cfg.get('info') or {}).items())
+    front_md = f'''{logo_md}
+
+**{cfg.get("kicker", "Technical report").upper()}** {unit.get("name", "")} | {unit.get("web", "")}
+
+{styled("Title", cfg["title"])}
+{styled("Subtitle", cfg.get("subtitle", ""))}
+{styled("Author", by_md)}
+
+''' + '\n\n'.join(f'^{letter[x]}^{x}' for x in affs) + f'''
+
+{"**" + cfg["status"] + "**" if cfg.get("status") else ""}
+
+| Info | |
+|---|---|
+{info_md}
+'''
+    md += f'''
+
+---
+
+{unit.get("statement", "")}
+
+**Citation.** {co.get("citation", "")} {co.get("handle") or ""}
+
+**Use of artificial intelligence.** {shared["generated_by"]} {shared["reviewed"] if cfg.get("approved") else shared["not_reviewed"]} {co.get("ai_statement") or ""} {level_text}
+
+**Cite maniva as** {shared["maniva_citation"]}
+
+{"**Machine-readable content.** " + shared["machine_readable"] + " In this Word file the figure data are in the annex." if has_figure_data else ""}
+'''
 if annual:
     front_md += PAGE + f'''**Author.** {cfg.get("corporate_author", "")}
 

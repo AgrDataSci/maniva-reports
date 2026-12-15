@@ -27,6 +27,7 @@ Once per conversation, before the first report, read the files you need from `ht
 | [templates/](templates/) | You start a new report. A blank skeleton and one template per type, with model wording and no data |
 | [templates/technical-report/](templates/technical-report/) | The report gives the results of a set of trials to partners and CGSpace |
 | [templates/annual-report/](templates/annual-report/) | The report is an annual report of a programme for CGIAR and PRMS |
+| [templates/dta-technical-report/](templates/dta-technical-report/) | The report is a technical report of the CGIAR Accelerator on Digital Transformation |
 | [templates/working-paper/](templates/working-paper/) | The report is a working paper that argues one point from evidence |
 | [tests/synthetic-example-annual/](tests/synthetic-example-annual/) | You change or test the code. Synthetic data with known answers, checked by `tests/check-synthetic.py` and `tests/test-synthetic.R` |
 
