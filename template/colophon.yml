@@ -2,8 +2,8 @@
 # Keep the maniva citation in step with CITATION.cff of AgrDataSci/maniva, and the author-year
 # in the first sentence of generated_by in step with the citation.
 #
-# Every report generated with maniva-reports cites maniva, whatever its type or language
-# (SKILL.md, Cite maniva). The first sentence of generated_by is the model statement, a guide and
+# Every report generated with maniva-reports cites maniva and maniva-reports, whatever its type or
+# language (SKILL.md, Cite maniva and maniva-reports). The first sentence of generated_by is the model statement, a guide and
 # not a fixed text. A report in another language, or one that needs other wording, sets
 # colophon.generated_by in report.yml. The agent writes it in the language of the report and keeps
 # what matters, that the report was generated with AI through maniva, with the in-text citation.
@@ -11,7 +11,7 @@
 generated_by: >-
   This report was generated with artificial intelligence through maniva (de Sousa et al. 2026),
   an open commons of evidence, protocols, data and analysis for agricultural research, following
-  the maniva-reports standard. maniva is developed under the CGIAR Digital Transformation
+  the maniva-reports standard (de Sousa and Youngberg 2026). maniva is developed under the CGIAR Digital Transformation
   Accelerator. An AI assistant read the data and documents named in this report, ran the
   analysis code, drew the figures and drafted the text from the result tables. Every number
   comes from a result table that is published with the report, and the code that produced it
@@ -25,6 +25,14 @@ maniva_citation: >-
   de Sousa K, Laporte M-A, Youngberg B, Cremaschi A, Chase R, Rouard M, Guignon V, van Etten J. 2026. maniva.
   An open commons for agricultural research.
   Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.24011051
+# maniva-reports is cited beside maniva in every report it generates, always with the concept DOI
+# (SKILL.md, Cite maniva and
+# maniva-reports). Keep it in step with CITATION.cff of this repository, and the version with each release.
+maniva_reports_intext: "maniva-reports (de Sousa and Youngberg 2026)"
+maniva_reports_doi: "10.5281/zenodo.25237044"
+maniva_reports_citation: >-
+  de Sousa K, Youngberg B. 2026. maniva-reports. AI-assisted reproducible reports from research data.
+  Version 0.1.0. Zenodo. https://doi.org/10.5281/zenodo.25237044
 example: >-
   This document is an example of the maniva-reports standard. It is not a report of the
   programme and does not speak for it.

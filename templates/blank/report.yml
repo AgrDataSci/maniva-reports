@@ -51,7 +51,20 @@ reporting:
   readiness_level: null
   innovation_use: null
   policy_change: null
-  capacity_sharing: {short_term_women: null, short_term_men: null, long_term_women: null, long_term_men: null, degree_students: null}
+  capacity_sharing:          # completed trainings only, by the four PRMS gender categories
+    short_term_women: null
+    short_term_men: null
+    short_term_non_binary: null
+    short_term_unknown: null
+    long_term_women: null
+    long_term_men: null
+    long_term_non_binary: null
+    long_term_unknown: null
+    degree_students: null
+    learned: ""             # what the trainees learned, not only that an event took place
+  cgspace:                   # CGSpace handles. A knowledge product needs a record dated in the reporting year
+    dataset: ""
+    report: ""               # only once the report is approved and deposited
   budget: {previous_year: null, reporting_year: null}
   outcomes: []              # list of {name, status: on track | delayed | off track, narrative}
   linkages: []              # CGIAR programmes and accelerators

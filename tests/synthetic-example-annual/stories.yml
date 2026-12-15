@@ -67,7 +67,12 @@ reporting:
     short_term_men: null
     long_term_women: null
     long_term_men: null
+    short_term_non_binary: null
+    short_term_unknown: null
+    long_term_non_binary: null
+    long_term_unknown: null
     degree_students: null
+    learned: ""
   budget:
     previous_year: null
     reporting_year: null

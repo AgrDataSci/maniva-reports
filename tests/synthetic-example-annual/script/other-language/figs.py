@@ -97,7 +97,7 @@ by = pd.read_csv(os.path.join(TAB, 'by-year.csv'))
 fig, ax = plt.subplots(figsize=(W, W * 0.33))
 ys = by.year.astype(str)[::-1]
 left = np.zeros(len(by))
-for col, lab, c in [('women', 'Women', CH['positive']), ('men', 'Men', CH['negative']), ('not_stated', 'Not stated', CH['missing'])]:
+for col, lab, c in [('women', 'Women', CH['positive']), ('men', 'Men', CH['negative']), ('not_stated', 'Gender unknown', CH['missing'])]:
     v = by[col].values[::-1]
     ax.barh(ys, v, left=left, color=c, height=0.62, label=lab)
     for i, (l, w) in enumerate(zip(left, v)):

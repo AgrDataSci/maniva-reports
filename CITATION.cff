@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this report standard, layout or workflow, please cite it as below."
+message: "If you use maniva-reports, or a report generated with it, please cite it as below together with maniva, listed under references."
 title: "maniva-reports. AI-assisted reproducible reports from research data"
 abstract: >-
   Standards, templates, page layouts and code that let an AI assistant, or a person, turn research
@@ -44,3 +44,19 @@ keywords:
   - working paper
   - CGIAR
   - reproducible research
+references:
+  - type: software
+    title: "maniva. An open commons for agricultural research"
+    authors:
+      - {family-names: "de Sousa", given-names: "Kauê"}
+      - {family-names: "Laporte", given-names: "Marie-Angélique"}
+      - {family-names: "Youngberg", given-names: "Brayden"}
+      - {family-names: "Cremaschi", given-names: "Almendra"}
+      - {family-names: "Chase", given-names: "Rachel"}
+      - {family-names: "Rouard", given-names: "Mathieu"}
+      - {family-names: "Guignon", given-names: "Valentin"}
+      - {family-names: "van Etten", given-names: "Jacob"}
+    version: "1.0.0"
+    year: 2026
+    doi: "10.5281/zenodo.24011051"
+    repository-code: "https://github.com/AgrDataSci/maniva"

@@ -53,7 +53,11 @@ maniva suggests three kinds of tag from the data, with fixed rules. It never sug
 | SDGs | One per Impact Area scored 1 or 2, and SDG 17 always | Nutrition SDG 2, poverty SDG 1, gender SDG 5, climate SDG 13, environment SDG 15. SDG 17 Partnerships for the goals for all tricot and maniva work |
 | Innovation readiness of the entries | 8, uncontrolled testing | Entries tested by farmers on their own farms. Level 9, proven innovation, needs evidence of validated impact such as a release and its use, from the programme |
 
-The other fields have no suggestion. Capacity sharing (short- and long-term trainees by gender, degree students), innovation use, policy change, budget, outcomes and their status, and CGIAR linkages come only from the programme. Trial participants are never counted as trainees.
+The other fields have no suggestion. Capacity sharing, innovation use, policy change, budget, outcomes and their status, and CGIAR linkages come only from the programme. Trial participants are never counted as trainees.
+
+Capacity sharing follows PRMS. It counts people trained in a completed training, short- and long-term, in four gender categories, women, men, non-binary and unknown, and students supervised for a degree. `learned` in `report.yml` says what the trainees learned, the knowledge or skills they gained, never only that an event took place. A training still running is reported once it ends.
+
+Participants in trials use the same words. tricot-data records women, men and not stated, and the report prints not stated as gender unknown, the PRMS category. tricot-data has no non-binary category, so the report never prints one for participants.
 
 The CGIAR innovation readiness scale runs 0 Idea, 1 Basic research, 2 Formulation, 3 Proof of concept, 4 Controlled testing, 5 Model or early prototype, 6 Semi-controlled testing, 7 Prototype, 8 Uncontrolled testing, 9 Proven innovation.
 
@@ -67,7 +71,16 @@ A status is the programme's judgement. Use three levels with the CGIAR wording, 
 
 ## PRMS result candidates
 
-Write `output/prms-results.csv` with one row per candidate result and the columns `type`, `title`, `description`, `evidence`, `countries`, `doi`, `readiness_level`, `impact_areas`. Fill `type`, `title`, `description`, `evidence`, `countries` and `doi` from the data. Fill `readiness_level` and `impact_areas` with the suggestions of the reporting fields, marked as suggested, unless the authors give them in `report.yml`. Print the table in section 4 and say that the PRMS focal point reviews it before submission.
+Write `output/prms-results.csv` with one row per candidate result and the columns `type`, `title`, `description`, `evidence`, `source_files`, `countries`, `doi`, `cgspace_handle`, `readiness_level`, `impact_areas` and `note`. Fill `readiness_level` and `impact_areas` with the suggestions of the reporting fields, marked as suggested, unless the authors give them in `report.yml`. Print the table in section 4 and say that the PRMS focal point reviews it before submission. Each result goes under one type only.
+
+Every candidate is written for a reader who does not know the work, as the CGIAR Accelerator on Digital Transformation asked of PRMS entries in December 2026.
+
+1. **Plain title.** At most 30 words, with no acronyms. Name the crop, the place and what farmers did, not a programme or project code. A variety code such as SYN-01 is a name, not an acronym.
+2. **Plain description.** At most 300 words. Say what was done and what it showed, with the numbers. Spell out an acronym the first time it appears.
+3. **Public evidence only.** `evidence` holds links anyone can open, the DOI of the dataset and the CGSpace handle of the report or the dataset. Never a SharePoint, OneDrive or Teams link, a shared drive or a local path. The files the candidate was computed from go to `source_files`, for the focal point.
+4. **No draft as a knowledge product.** A knowledge product is finished and has a CGSpace record dated in the reporting year. The report itself becomes a candidate only once `approved` is true and CGSpace has issued its handle, which goes in `reporting.cgspace.report`. A dataset with a DOI but no CGSpace record stays a candidate with the note that it needs a record dated in the reporting year. Finish and deposit a report within its reporting year, so that its CGSpace date matches.
+
+`tests/check-report.py` fails a candidate that breaks rules 1 to 4.
 
 ## Check before delivery
 
@@ -75,7 +88,7 @@ Run the checklist of `docs/report-standard.md`, and also these.
 
 1. Every number shows whether it is for the reporting year or cumulative.
 2. The year and cumulative totals on the cover, the fact sheet and section 4 agree.
-3. Every reporting field is printed. Suggested tags are labelled as suggestions and follow the rules above. No status, budget, trainee count, innovation use or policy change appears unless the authors gave it.
+3. Every reporting field is printed. Suggested tags are labelled as suggestions and follow the rules above. No status, budget, trainee count, innovation use or policy change appears unless the authors gave it. Trainees are counted in the four PRMS gender categories, for completed trainings only.
 4. The colophon carries the statement that the report was generated with AI through maniva, modelled on `template/colophon.yml` and written in the language of the report, with the maniva citation, and adds that the authors reviewed it once `approved` is true. The references list maniva too. A key result story ends with the same statement and citation.
 7. Every figure has its data in `output/figure-data/`, the PDF lists them as attachments (`qpdf --list-attachments`), and the Word file has the annex.
 5. The suggested citation names the corporate author and leaves the handle empty until CGSpace issues one.

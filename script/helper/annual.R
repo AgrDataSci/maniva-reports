@@ -171,23 +171,50 @@ annual_partners = function(trials) {
 
 #' Candidate results for PRMS, reviewed by the programme's focal point before submission
 #'
-#' Readiness level and Impact Areas stay empty unless report.yml gives them.
+#' Rules of docs/annual-report-standard.md. Plain titles with no acronyms, at most 30 words,
+#' and descriptions of at most 300 words. Evidence is public links only (DOI, CGSpace
+#' handle), and local files go to source_files. A knowledge product needs a finished item
+#' with a CGSpace record dated in the reporting year, and the report itself is a candidate
+#' only once the authors approve it and CGSpace has issued its handle. Readiness level and
+#' Impact Areas stay empty unless report.yml gives them.
 annual_prms = function(trials, ov, record, cfg) {
 
   doi = trials[[1]]$metadata$identifier
+  if (is.null(doi)) doi = ""
   cum = stats::setNames(ov$cumulative, ov$metric)
-  out = data.frame(type = "Knowledge product",
-                   title = paste("Open trial data of the", cfg$title, "trials,", cfg$period_label),
-                   description = paste(cum["trials"], "tricot trials with", cum["participants"], "registered participants, CC0 1.0"),
-                   evidence = "datasets.csv of tricot-data", countries = paste(unique(vapply(trials, function(x) x$metadata$study$country_name, character(1))), collapse = "; "),
-                   doi = doi, readiness_level = "", impact_areas = "")
-  cand = record[record$trials_ranked >= 3 & record$share_top3 >= 0.5, ]
-  if (nrow(cand) > 0) {
-    out = rbind(out, data.frame(type = "Innovation development",
-                                title = paste("Entry", cand$genotype, "evaluated on-farm"),
-                                description = paste("Top three for overall preference in", cand$top3, "of", cand$trials_ranked, "trials"),
-                                evidence = "entries-record.csv, worth.csv", countries = out$countries[1], doi = doi,
-                                readiness_level = "", impact_areas = ""))
+  cn = sort(unique(sub("United Republic of Tanzania", "Tanzania",
+                       vapply(trials, function(x) x$metadata$study$country_name, character(1)))))
+  where = paste(cn, collapse = " and ")
+  crop = tolower(trials[[1]]$crop)
+  cg = cfg$reporting$cgspace
+  approved = isTRUE(cfg$approved)
+  hdl = function(h) if (is.null(h) || !nzchar(h)) "" else paste0("https://hdl.handle.net/", sub(".*hdl.handle.net/", "", h))
+  links = function(...) { x = c(...); paste(x[nzchar(x)], collapse = "; ") }
+  doi_url = if (!nzchar(doi)) "" else paste0("https://doi.org/", doi)
+  has_ds = !is.null(cg$dataset) && nzchar(cg$dataset)
+  cand = function(type, title, description, evidence, source_files, doi, handle, note)
+    data.frame(type = type, title = title, description = description, evidence = evidence, source_files = source_files,
+               countries = paste(cn, collapse = "; "), doi = doi, cgspace_handle = handle,
+               readiness_level = "", impact_areas = "", note = note)
+  out = cand("Knowledge product",
+             sprintf("Open data from %s on-farm trials in which farmers in %s compared %s varieties, %s",
+                     cum["trials"], where, crop, if (is.null(cfg$period_label)) "" else cfg$period_label),
+             sprintf("Data from %s trials in which %s farmers (%s women, %s men, %s with gender unknown) tested and ranked %s varieties on their own farms. The data are open under a CC0 1.0 licence, with the protocol and the metadata of each trial.",
+                     cum["trials"], cum["participants"], cum["women"], cum["men"], cum["not_stated"], crop),
+             links(doi_url, hdl(cg$dataset)), "datasets.csv of tricot-data", doi, if (has_ds) cg$dataset else "",
+             if (has_ds) "" else paste("Needs a CGSpace record dated", cfg$reporting_year, "before it can be reported"))
+  if (approved && !is.null(cg$report) && nzchar(cg$report)) {
+    out = rbind(out, cand("Knowledge product", paste(c(cfg$title, cfg$kicker), collapse = ", "), if (is.null(cfg$subtitle)) "" else cfg$subtitle,
+                          hdl(cg$report), "content/report.md", "", cg$report, ""))
+  }
+  e = record[record$trials_ranked >= 3 & record$share_top3 >= 0.5, ]
+  for (i in seq_len(nrow(e))) {
+    out = rbind(out, cand("Innovation development",
+                          sprintf("%s variety %s preferred by farmers in on-farm trials in %s", trials[[1]]$crop, e$genotype[i], where),
+                          sprintf("Farmers ranked %s among the three best entries for overall preference in %s of the %s trials that tested it.",
+                                  e$genotype[i], e$top3[i], e$trials_ranked[i]),
+                          links(doi_url, if (approved) hdl(cg$report) else ""),
+                          "output/tables/entries-record.csv; output/tables/worth.csv", doi, "", ""))
   }
   out
 
@@ -236,6 +263,13 @@ annual_reporting_fields = function(trials, ov, cfg) {
   on = on[order(as.integer(sub("SDG ([0-9]+).*", "\\1", on)))]
   cs = rep$capacity_sharing
   bud = rep$budget
+  # PRMS counts trainees as women, men, non-binary and unknown, for completed trainings only
+  tg = expand.grid(g = c("women", "men", "non_binary", "unknown"), t = c("short_term", "long_term"), stringsAsFactors = FALSE)
+  gl = c(women = "women", men = "men", non_binary = "non-binary", unknown = "gender unknown")
+  tl = c(short_term = "Short-term", long_term = "Long-term")
+  trainees = do.call(rbind, lapply(seq_len(nrow(tg)), function(i)
+    row("Capacity sharing for development", paste0(tl[[tg$t[i]]], " trainees, ", gl[[tg$g[i]]]), cs[[paste0(tg$t[i], "_", tg$g[i])]], NULL,
+        "Completed trainings recorded by the programme. Trial participants are not trainees", NULL)))
   out = rbind(out,
     row("SDGs", "Sustainable Development Goals", rep$sdgs, paste(on, collapse = "; "),
         "One SDG per Impact Area scored 1 or 2, and SDG 17 always for tricot and maniva work",
@@ -245,11 +279,10 @@ annual_reporting_fields = function(trials, ov, cfg) {
         paste(cum["entries"], "entries in", cum["trials"], "farmer-managed trials")),
     row("Innovation", "Innovation use", rep$innovation_use, NULL, "Set by the programme, for example a release or seed multiplication that used the trial evidence", NULL),
     row("Policy", "Policy change", rep$policy_change, NULL, "Set by the programme", NULL),
-    row("Capacity sharing for development", "Short-term trainees, women", cs$short_term_women, NULL, "Recorded by the programme. Trial participants are not trainees", NULL),
-    row("Capacity sharing for development", "Short-term trainees, men", cs$short_term_men, NULL, "Recorded by the programme. Trial participants are not trainees", NULL),
-    row("Capacity sharing for development", "Long-term trainees, women", cs$long_term_women, NULL, "Recorded by the programme. Trial participants are not trainees", NULL),
-    row("Capacity sharing for development", "Long-term trainees, men", cs$long_term_men, NULL, "Recorded by the programme. Trial participants are not trainees", NULL),
+    trainees,
     row("Capacity sharing for development", "Students supervised for a degree", cs$degree_students, NULL, "Recorded by the programme. Trial participants are not trainees", NULL),
+    row("Capacity sharing for development", "What the trainees learned", cs$learned, NULL,
+        "The knowledge or skills participants gained, written by the programme, not only that an event took place", NULL),
     row("Budget", "Approved budget, previous year", bud$previous_year, NULL, "Set by the programme", NULL),
     row("Budget", "Approved budget, reporting year", bud$reporting_year, NULL, "Set by the programme", NULL),
     row("Outcomes", "End-of-project outcomes and their status", vapply(rep$outcomes, function(o) o$name, character(1)), NULL,

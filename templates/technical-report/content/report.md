@@ -167,9 +167,10 @@ Thank the {n_farmers} farmers who grew, observed and ranked the varieties. Name 
 
 ## References
 
-<!-- Every report cites maniva. The renderer adds the statement of template/colophon.yml and keeps this reference. -->
+<!-- Every report cites maniva and maniva-reports. The renderer adds the statement of template/colophon.yml and keeps these references. -->
 
 - de Sousa K, Laporte M-A, et al. Global multi-crop agricultural trial data supported by citizen science. Zenodo. https://doi.org/10.5281/zenodo.17112491
 - de Sousa K, Laporte M-A, Youngberg B, Cremaschi A, Chase R, Rouard M, Guignon V, van Etten J. 2026. maniva. An open commons for agricultural research. Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.24011051
+- de Sousa K, Youngberg B. 2026. maniva-reports. AI-assisted reproducible reports from research data. Version 0.1.0. Zenodo. https://doi.org/10.5281/zenodo.25237044
 - de Sousa K, van Etten J, Manners R, et al. (2024). The tricot approach. An agile framework for decentralized on-farm testing supported by citizen science. A retrospective. Agronomy for Sustainable Development 44, 8. https://doi.org/10.1007/s13593-023-00937-1
 - Turner HL, van Etten J, Firth D, Kosmidis I (2020). Modelling rankings in R. The PlackettLuce package. Computational Statistics 35, 1027-1057. https://doi.org/10.1007/s00180-020-00959-3

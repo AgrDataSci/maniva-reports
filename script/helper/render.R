@@ -230,6 +230,7 @@ render_report = function(report, settings = "report.yml") {
                    "<h4>Use of artificial intelligence</h4><p>", esc(shared$generated_by), " ",
                    esc(if (isTRUE(cfg$approved)) shared$reviewed else shared$not_reviewed), " ", esc(if (is.null(co$ai_statement)) "" else co$ai_statement), " ", esc(cfg$level_text), "</p>",
                    "<p><strong>Cite maniva as</strong> ", esc(shared$maniva_citation), "</p>",
+                   "<p><strong>Cite maniva-reports as</strong> ", esc(shared$maniva_reports_citation), "</p>",
                    "<h4>Machine-readable content</h4><p>", esc(shared$machine_readable), "</p>",
                    "<div class=\"ack\"><h4>Acknowledgements</h4><p>", esc(ack), "</p></div></section>")
     items = paste0("<li><a><span class=\"lab\">", heads$lab, "</span><span class=\"nm\">", heads$nm,
@@ -393,6 +394,10 @@ cite_maniva = function(lines, cfg, shared) {
     at = grep("^## +References\\s*$", lines)[1]
     lines = append(lines, c("", paste0("- ", trimws(shared$maniva_citation))), after = at)
   }
+  if (!any(grepl(shared$maniva_reports_doi, lines, fixed = TRUE))) {
+    at = grep("^## +References\\s*$", lines)[1]
+    lines = append(lines, c("", paste0("- ", trimws(shared$maniva_reports_citation))), after = at)
+  }
   lines
 
 }
@@ -499,6 +504,7 @@ render_docx = function(report, cfg, lines, out_docx) {
                    "**Use of artificial intelligence.** ", shared$generated_by, " ",
                    if (isTRUE(cfg$approved)) shared$reviewed else shared$not_reviewed, " ", if (is.null(co$ai_statement)) "" else co$ai_statement, " ", cfg$level_text,
                    "\n\n**Cite maniva as** ", shared$maniva_citation,
+                   "\n\n**Cite maniva-reports as** ", shared$maniva_reports_citation,
                    "\n\n**Machine-readable content.** ", shared$machine_readable, " In this Word file the figure data are in the annex.\n")
   }
 
@@ -574,7 +580,7 @@ attach_data = function(report, cfg, shared, out_pdf) {
                  type = if (is.null(cfg$type)) "technical" else cfg$type, reporting_year = cfg$reporting_year,
                  period = cfg$period_label, corporate_author = cfg$corporate_author, authors = unlist(cfg$authors),
                  institutions = unlist(cfg$institutions), status = cfg$status, data_source = cfg$data$source,
-                 generated_with = "maniva-reports", maniva_citation = shared$maniva_citation,
+                 generated_with = "maniva-reports", maniva_citation = shared$maniva_citation, maniva_reports_citation = shared$maniva_reports_citation,
                  overview = rd(file.path(out, "tables", "overview.csv")),
                  reporting_fields = rd(file.path(out, "tables", "reporting-fields.csv")),
                  prms_candidates = rd(file.path(out, "tables", "prms-results.csv")),

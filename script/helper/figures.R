@@ -211,8 +211,8 @@ figure_participants_year = function(by, cfg, theme) {
 
   d = rbind(data.frame(year = by$year, group = "Women", n = by$women),
             data.frame(year = by$year, group = "Men", n = by$men),
-            data.frame(year = by$year, group = "Not stated", n = by$not_stated))
-  d$group = factor(d$group, c("Not stated", "Men", "Women"))
+            data.frame(year = by$year, group = "Gender unknown", n = by$not_stated))
+  d$group = factor(d$group, c("Gender unknown", "Men", "Women"))
   d$year = factor(d$year, rev(sort(unique(d$year))))
   tot = data.frame(year = factor(by$year, levels(d$year)), n = by$participants)
   ggplot2::ggplot(d, ggplot2::aes(n, year, fill = group)) +
@@ -220,7 +220,7 @@ figure_participants_year = function(by, cfg, theme) {
     ggplot2::geom_text(data = tot, ggplot2::aes(n, year, label = format(n, big.mark = ",")), inherit.aes = FALSE,
                        hjust = -0.15, size = 2.6) +
     ggplot2::scale_fill_manual(values = c("Women" = theme$charts$positive, "Men" = theme$charts$negative,
-                                          "Not stated" = theme$charts$missing), breaks = c("Women", "Men", "Not stated"), name = NULL) +
+                                          "Gender unknown" = theme$charts$missing), breaks = c("Women", "Men", "Gender unknown"), name = NULL) +
     ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = c(0, 0.1))) +
     ggplot2::labs(x = "Participants registered", y = NULL) +
     theme_report()

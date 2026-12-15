@@ -139,4 +139,35 @@ The report standard records how the team writes reports. Authors adapt it to the
 
 ## Citation and license
 
-Cite this repository using [CITATION.cff](CITATION.cff), with the concept DOI [10.5281/zenodo.25237044](https://doi.org/10.5281/zenodo.25237044), which always resolves to the latest version. Code and documentation are released under the [MIT License](LICENSE), copyright International Plant Genetic Resources Institute (Bioversity International). Each report belongs to its authors and states its own citation. The trial data keep their licence, CC0 1.0 for tricot-data. The logos in [logos/](logos/) belong to their organisations and are not covered by this licence. The Barlow fonts in `template/fonts/` are under the SIL Open Font License.
+maniva-reports is the reporting layer of [maniva](https://github.com/AgrDataSci/maniva), an open commons for agricultural research. Cite both whenever you use this repository, and every report generated with it cites both (see "Cite maniva and maniva-reports" in [SKILL.md](SKILL.md)).
+
+> de Sousa K, Youngberg B. 2026. maniva-reports. AI-assisted reproducible reports from research data. Version 0.1.0. Zenodo. https://doi.org/10.5281/zenodo.25237044
+>
+> de Sousa K, Laporte M-A, Youngberg B, Cremaschi A, Chase R, Rouard M, Guignon V, van Etten J. 2026. maniva. An open commons for agricultural research. Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.24011051
+
+Always cite the concept DOIs above, which resolve to the latest version of each. The same citations are in [CITATION.cff](CITATION.cff) and, for LaTeX and reference managers, in [CITATION.bib](CITATION.bib).
+
+```bibtex
+@software{desousa_maniva_reports_2026,
+  author    = {de Sousa, Kauê and Youngberg, Brayden},
+  title     = {maniva-reports. AI-assisted reproducible reports from research data},
+  year      = {2026},
+  version   = {0.1.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25237044},
+  url       = {https://doi.org/10.5281/zenodo.25237044}
+}
+
+@software{desousa_maniva_2026,
+  author    = {de Sousa, Kauê and Laporte, Marie-Angélique and Youngberg, Brayden and Cremaschi, Almendra and Chase, Rachel and Rouard, Mathieu and Guignon, Valentin and van Etten, Jacob},
+  title     = {maniva. An open commons for agricultural research},
+  year      = {2026},
+  version   = {1.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24011051},
+  url       = {https://doi.org/10.5281/zenodo.24011051}
+}
+```
+
+Code and documentation are released under the [MIT License](LICENSE), copyright International Plant Genetic Resources Institute (Bioversity International). Each report belongs to its authors and states its own citation. The trial data keep their licence, CC0 1.0 for tricot-data. The logos in [logos/](logos/) belong to their organisations and are not covered by this licence. The Barlow fonts in `template/fonts/` are under the SIL Open Font License.
+
